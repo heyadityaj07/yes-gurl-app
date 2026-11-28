@@ -1,0 +1,1055 @@
+[
+  {
+    "city": "greater london",
+    "sub_city": "london",
+    "accepted": [
+      "berkshire",
+      "buckinghamshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "surrey"
+    ]
+  },
+  {
+    "city": "london",
+    "sub_city": "london",
+    "accepted": [
+      "berkshire",
+      "buckinghamshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "surrey"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "berkshire",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "buckinghamshire",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "east sussex",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "hampshire",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "isle of wight",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "kent",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "oxfordshire",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "surrey",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south east england",
+    "sub_city": "west sussex",
+    "accepted": [
+      "bedfordshire",
+      "berkshire",
+      "buckinghamshire",
+      "east sussex",
+      "hampshire",
+      "hertfordshire",
+      "isle of wight",
+      "kent",
+      "london",
+      "northamptonshire",
+      "oxfordshire",
+      "surrey",
+      "west sussex"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "bristol",
+    "accepted": [
+      "bristol",
+      "cardiff",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "newport",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "cornwall",
+    "accepted": [
+      "bristol",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "devon",
+    "accepted": [
+      "bristol",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "dorset",
+    "accepted": [
+      "bristol",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "gloucestershire",
+    "accepted": [
+      "bristol",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "newport",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "somerset",
+    "accepted": [
+      "bristol",
+      "cardiff",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "south west england",
+    "sub_city": "wiltshire",
+    "accepted": [
+      "bristol",
+      "cornwall",
+      "devon",
+      "gloucestershire",
+      "herefordshire",
+      "newport",
+      "somerset",
+      "wiltshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "bedfordshire",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "cambridgeshire",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "essex",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "hertfordshire",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "norfolk",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "east of england",
+    "sub_city": "suffolk",
+    "accepted": [
+      "bedfordshire",
+      "buckinghamshire",
+      "cambridgeshire",
+      "essex",
+      "hertfordshire",
+      "kent",
+      "london",
+      "northamptonshire",
+      "rutland",
+      "suffolk"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "herefordshire",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "newport",
+      "northamptonshire",
+      "powys",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "shropshire",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "flintshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "northamptonshire",
+      "powys",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "staffordshire",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "northamptonshire",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "warwickshire",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "northamptonshire",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "birmingham",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "northamptonshire",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "west midlands",
+    "sub_city": "worcestershire",
+    "accepted": [
+      "birmingham",
+      "cheshire",
+      "derbyshire",
+      "gloucestershire",
+      "herefordshire",
+      "leicestershire",
+      "northamptonshire",
+      "shropshire",
+      "staffordshire",
+      "warwickshire",
+      "worcestershire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "derbyshire",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "leicestershire",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "lincolnshire",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "northamptonshire",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "nottinghamshire",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "east midlands",
+    "sub_city": "rutland",
+    "accepted": [
+      "bedfordshire",
+      "birmingham",
+      "buckinghamshire",
+      "derbyshire",
+      "leicestershire",
+      "lincolnshire",
+      "northamptonshire",
+      "nottinghamshire",
+      "oxfordshire",
+      "rutland",
+      "south yorkshire",
+      "staffordshire",
+      "warwickshire"
+    ]
+  },
+  {
+    "city": "north west england",
+    "sub_city": "cheshire",
+    "accepted": [
+      "cheshire",
+      "cumbria",
+      "flintshire",
+      "greater manchester",
+      "lancashire",
+      "merseyside",
+      "shropshire",
+      "south yorkshire",
+      "west yorkshire",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "north west england",
+    "sub_city": "cumbria",
+    "accepted": [
+      "cheshire",
+      "cumbria",
+      "greater manchester",
+      "lancashire",
+      "merseyside",
+      "shropshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "north west england",
+    "sub_city": "greater manchester",
+    "accepted": [
+      "cheshire",
+      "cumbria",
+      "greater manchester",
+      "lancashire",
+      "merseyside",
+      "shropshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "north west england",
+    "sub_city": "lancashire",
+    "accepted": [
+      "cheshire",
+      "cumbria",
+      "greater manchester",
+      "lancashire",
+      "merseyside",
+      "shropshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "north west england",
+    "sub_city": "merseyside",
+    "accepted": [
+      "cheshire",
+      "conwy",
+      "cumbria",
+      "flintshire",
+      "greater manchester",
+      "lancashire",
+      "merseyside",
+      "shropshire",
+      "south yorkshire",
+      "west yorkshire",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "yorkshire and the humber",
+    "sub_city": "east riding of yorkshire",
+    "accepted": [
+      "county durham",
+      "derbyshire",
+      "east riding of yorkshire",
+      "greater manchester",
+      "north yorkshire",
+      "nottinghamshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "yorkshire and the humber",
+    "sub_city": "north yorkshire",
+    "accepted": [
+      "county durham",
+      "derbyshire",
+      "east riding of yorkshire",
+      "greater manchester",
+      "north yorkshire",
+      "nottinghamshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "yorkshire and the humber",
+    "sub_city": "south yorkshire",
+    "accepted": [
+      "county durham",
+      "derbyshire",
+      "east riding of yorkshire",
+      "greater manchester",
+      "north yorkshire",
+      "nottinghamshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "yorkshire and the humber",
+    "sub_city": "west yorkshire",
+    "accepted": [
+      "county durham",
+      "derbyshire",
+      "east riding of yorkshire",
+      "greater manchester",
+      "north yorkshire",
+      "nottinghamshire",
+      "south yorkshire",
+      "west yorkshire"
+    ]
+  },
+  {
+    "city": "north east england",
+    "sub_city": "county durham",
+    "accepted": [
+      "county durham",
+      "north yorkshire",
+      "northumberland",
+      "tyne and wear"
+    ]
+  },
+  {
+    "city": "north east england",
+    "sub_city": "northumberland",
+    "accepted": [
+      "county durham",
+      "north yorkshire",
+      "northumberland",
+      "tyne and wear"
+    ]
+  },
+  {
+    "city": "north east england",
+    "sub_city": "tyne and wear",
+    "accepted": [
+      "county durham",
+      "north yorkshire",
+      "northumberland",
+      "tyne and wear"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "aberdeen",
+    "accepted": [
+      "aberdeen",
+      "aberdeenshire"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "aberdeenshire",
+    "accepted": [
+      "aberdeen",
+      "aberdeenshire"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "dundee",
+    "accepted": [
+      "dundee",
+      "edinburgh",
+      "fife",
+      "perth and kinross"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "edinburgh",
+    "accepted": [
+      "dundee",
+      "edinburgh",
+      "fife",
+      "perth and kinross",
+      "scottish borders",
+      "stirling"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "glasgow",
+    "accepted": [
+      "glasgow",
+      "stirling"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "highlands (inverness)",
+    "accepted": [
+      "highlands (inverness)"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "fife",
+    "accepted": [
+      "dundee",
+      "edinburgh",
+      "fife",
+      "perth and kinross",
+      "stirling"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "perth and kinross",
+    "accepted": [
+      "dundee",
+      "edinburgh",
+      "fife",
+      "perth and kinross",
+      "stirling"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "scottish borders",
+    "accepted": [
+      "edinburgh",
+      "scottish borders"
+    ]
+  },
+  {
+    "city": "scotland",
+    "sub_city": "stirling",
+    "accepted": [
+      "edinburgh",
+      "fife",
+      "glasgow",
+      "perth and kinross",
+      "stirling"
+    ]
+  },
+  {
+    "city": "south wales",
+    "sub_city": "cardiff",
+    "accepted": [
+      "bristol",
+      "cardiff",
+      "newport",
+      "somerset",
+      "swansea"
+    ]
+  },
+  {
+    "city": "south wales",
+    "sub_city": "swansea",
+    "accepted": [
+      "cardiff",
+      "carmarthenshire",
+      "swansea"
+    ]
+  },
+  {
+    "city": "south wales",
+    "sub_city": "newport",
+    "accepted": [
+      "bristol",
+      "cardiff",
+      "gloucestershire",
+      "herefordshire",
+      "newport",
+      "wiltshire"
+    ]
+  },
+  {
+    "city": "north wales",
+    "sub_city": "wrexham",
+    "accepted": [
+      "cheshire",
+      "conwy",
+      "flintshire",
+      "merseyside",
+      "shropshire",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "north wales",
+    "sub_city": "gwynedd",
+    "accepted": [
+      "conwy",
+      "gwynedd"
+    ]
+  },
+  {
+    "city": "north wales",
+    "sub_city": "conwy",
+    "accepted": [
+      "conwy",
+      "flintshire",
+      "gwynedd",
+      "merseyside",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "north wales",
+    "sub_city": "flintshire",
+    "accepted": [
+      "cheshire",
+      "conwy",
+      "flintshire",
+      "merseyside",
+      "shropshire",
+      "wrexham"
+    ]
+  },
+  {
+    "city": "west and mid wales",
+    "sub_city": "pembrokeshire",
+    "accepted": [
+      "carmarthenshire",
+      "pembrokeshire"
+    ]
+  },
+  {
+    "city": "west and mid wales",
+    "sub_city": "carmarthenshire",
+    "accepted": [
+      "carmarthenshire",
+      "ceredigion",
+      "pembrokeshire",
+      "swansea"
+    ]
+  },
+  {
+    "city": "west and mid wales",
+    "sub_city": "ceredigion",
+    "accepted": [
+      "carmarthenshire",
+      "ceredigion",
+      "powys"
+    ]
+  },
+  {
+    "city": "west and mid wales",
+    "sub_city": "powys",
+    "accepted": [
+      "ceredigion",
+      "herefordshire",
+      "powys",
+      "shropshire"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "belfast",
+    "accepted": [
+      "belfast",
+      "county antrim",
+      "county armagh",
+      "county down"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county antrim",
+    "accepted": [
+      "belfast",
+      "county antrim",
+      "county armagh",
+      "county down",
+      "county londonderry"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county down",
+    "accepted": [
+      "belfast",
+      "county antrim",
+      "county armagh",
+      "county down"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county armagh",
+    "accepted": [
+      "belfast",
+      "county antrim",
+      "county armagh",
+      "county down",
+      "county tyrone"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county tyrone",
+    "accepted": [
+      "county armagh",
+      "county fermanagh",
+      "county londonderry",
+      "county tyrone"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county fermanagh",
+    "accepted": [
+      "county fermanagh",
+      "county tyrone"
+    ]
+  },
+  {
+    "city": "northern ireland",
+    "sub_city": "county londonderry",
+    "accepted": [
+      "county antrim",
+      "county londonderry",
+      "county tyrone"
+    ]
+  }
+]

@@ -48,3 +48,4 @@ export '/custom_code/functions/get_poll_progress.dart';
 export '/custom_code/functions/chat_list_has_records.dart';
 export '/custom_code/functions/chat_search_visibility.dart';
 export '/custom_code/functions/uk_locations.dart';
+export '/custom_code/functions/location_within_30_miles.dart';
