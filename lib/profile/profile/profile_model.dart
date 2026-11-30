@@ -26,6 +26,8 @@ import 'package:provider/provider.dart';
 class ProfileModel extends FlutterFlowModel<ProfileWidget> {
   ///  State fields for stateful widgets in this page.
 
+  // Stores action output result for [Custom Action - getClubPrice] action in profile widget.
+  String? clubPrice;
   // Model for navbar.
   late NavbarModel navbarModel;
   // Model for commonAppbar component.

@@ -89,41 +89,52 @@ Future<List<DocumentReference>> getMatchingTodayUserProfiles(
     } else if (preferredLocation == 'only my location') {
       locationPass = resolvedCurrentUser.subCity == candidate.subCity;
     } else if (preferredLocation == 'locations within a 30 mile radius') {
-      final city = resolvedCurrentUser.city;
-      if (city == 'london') {
-        locationPass =
-            FFAppState().within30milesLondon.contains(candidate.subCity);
-      } else if (city == 'south east england') {
-        locationPass = FFAppState()
-            .within30milesSouthEastEngland
-            .contains(candidate.subCity);
-      } else if (city == 'south west england') {
-        locationPass = FFAppState()
-            .within30milesSouthWestEngland
-            .contains(candidate.subCity);
-      } else if (city == 'east of england') {
-        locationPass =
-            FFAppState().within30milesEastofEngland.contains(candidate.subCity);
-      } else if (city == 'west midlands') {
-        locationPass =
-            FFAppState().within30milesWestMidlands.contains(candidate.subCity);
-      } else if (city == 'east midlands') {
-        locationPass =
-            FFAppState().within30milesEastMidlands.contains(candidate.subCity);
-      } else if (city == 'north west england') {
-        locationPass = FFAppState()
-            .within30milesNorthWestEngland
-            .contains(candidate.subCity);
-      } else if (city == 'yorkshire and the humber') {
-        locationPass = FFAppState()
-            .within30milesYorkshireandtheHumber
-            .contains(candidate.subCity);
-      } else if (city == 'north east england') {
-        locationPass = FFAppState()
-            .within30milesNorthEastEngland
-            .contains(candidate.subCity);
-      }
+      locationPass = locationWithin30Miles(
+        resolvedCurrentUser.city,
+        resolvedCurrentUser.subCity,
+        candidate.subCity,
+      );
     }
+    // if (preferredLocation == 'anywhere in the uk') {
+    //   locationPass = true;
+    // } else if (preferredLocation == 'only my location') {
+    //   locationPass = resolvedCurrentUser.subCity == candidate.subCity;
+    // } else if (preferredLocation == 'locations within a 30 mile radius') {
+    //   final city = resolvedCurrentUser.city;
+    //   if (city == 'london') {
+    //     locationPass =
+    //         FFAppState().within30milesLondon.contains(candidate.subCity);
+    //   } else if (city == 'south east england') {
+    //     locationPass = FFAppState()
+    //         .within30milesSouthEastEngland
+    //         .contains(candidate.subCity);
+    //   } else if (city == 'south west england') {
+    //     locationPass = FFAppState()
+    //         .within30milesSouthWestEngland
+    //         .contains(candidate.subCity);
+    //   } else if (city == 'east of england') {
+    //     locationPass =
+    //         FFAppState().within30milesEastofEngland.contains(candidate.subCity);
+    //   } else if (city == 'west midlands') {
+    //     locationPass =
+    //         FFAppState().within30milesWestMidlands.contains(candidate.subCity);
+    //   } else if (city == 'east midlands') {
+    //     locationPass =
+    //         FFAppState().within30milesEastMidlands.contains(candidate.subCity);
+    //   } else if (city == 'north west england') {
+    //     locationPass = FFAppState()
+    //         .within30milesNorthWestEngland
+    //         .contains(candidate.subCity);
+    //   } else if (city == 'yorkshire and the humber') {
+    //     locationPass = FFAppState()
+    //         .within30milesYorkshireandtheHumber
+    //         .contains(candidate.subCity);
+    //   } else if (city == 'north east england') {
+    //     locationPass = FFAppState()
+    //         .within30milesNorthEastEngland
+    //         .contains(candidate.subCity);
+    //   }
+    // }
     if (!locationPass) {
       continue;
     }

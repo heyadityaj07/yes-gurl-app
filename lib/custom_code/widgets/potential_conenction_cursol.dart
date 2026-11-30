@@ -19,7 +19,7 @@ import 'index.dart';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/revenue_cat_util.dart' as revenue_cat;
+import 'package:yes_gurl/flutter_flow/revenue_cat_util.dart' as revenue_cat;
 import '/custom_code/widgets/image_view.dart';
 import '/index.dart';
 import 'dart:async';
@@ -530,16 +530,11 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
                         ),
                   ),
                   const SizedBox(height: 4),
-                  Builder(
-                    builder: (context) {
-                      final monthlyPackage =
-                          revenue_cat.offerings?.current?.monthly;
-                      final clubPrice = monthlyPackage != null
-                          ? valueOrDefault<String>(
-                              revenue_cat.pricePerMonthString(monthlyPackage),
-                              '£2.99',
-                            )
-                          : '£2.99';
+                  FutureBuilder<String>(
+                    future: actions.getClubPrice(),
+                    initialData: '£2.99',
+                    builder: (context, snapshot) {
+                      final clubPrice = snapshot.data ?? '£2.99';
                       return Text(
                         'try it for $clubPrice',
                         style: FlutterFlowTheme.of(context).bodyLarge.override(

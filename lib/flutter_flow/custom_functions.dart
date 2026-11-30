@@ -47,4 +47,5 @@ export '/custom_code/functions/filter_community.dart';
 export '/custom_code/functions/get_poll_progress.dart';
 export '/custom_code/functions/chat_list_has_records.dart';
 export '/custom_code/functions/chat_search_visibility.dart';
+export '/custom_code/functions/location_within30_miles.dart';
 export '/custom_code/functions/uk_locations.dart';

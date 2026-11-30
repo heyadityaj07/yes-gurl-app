@@ -419,7 +419,7 @@ class _SignUp004WidgetState extends State<SignUp004Widget>
                                                 ''),
                                       ),
                                       options: functions.ukLocations('subcity',
-                                          _model.selectCountryValue, 'null'),
+                                          'null', _model.selectCountryValue),
                                       onChanged: (val) => safeSetState(() =>
                                           _model.regioncountryValue = val),
                                       width: MediaQuery.sizeOf(context).width *

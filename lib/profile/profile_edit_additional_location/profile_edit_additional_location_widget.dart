@@ -12,6 +12,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -99,8 +100,6 @@ class _ProfileEditAdditionalLocationWidgetState
 
   @override
   Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -184,17 +183,8 @@ class _ProfileEditAdditionalLocationWidgetState
                             _model.selectCountrymenayValue ??=
                                 valueOrDefault(currentUserDocument?.city, ''),
                           ),
-                          options: [
-                            'london',
-                            'south east england',
-                            'south west england',
-                            'east of england',
-                            'west midlands',
-                            'east midlands',
-                            'north west england',
-                            'yorkshire and the humber',
-                            'north east england'
-                          ],
+                          options: functions.ukLocations('region', '',
+                              valueOrDefault(currentUserDocument?.city, '')),
                           onChanged: (val) => safeSetState(
                               () => _model.selectCountrymenayValue = val),
                           width: MediaQuery.sizeOf(context).width * 0.87,
@@ -239,37 +229,11 @@ class _ProfileEditAdditionalLocationWidgetState
                               _model.regioncountryValue ??= valueOrDefault(
                                   currentUserDocument?.subCity, ''),
                             ),
-                            options: () {
-                              if (_model.selectCountrymenayValue == 'london') {
-                                return FFAppState().londonlist;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'south east england') {
-                                return FFAppState().SouthEastEnglandlist;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'south west england') {
-                                return FFAppState().SouthWestEnglandlist;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'east of england') {
-                                return FFAppState().EastofEnglandlist;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'west midlands') {
-                                return FFAppState().WestMidlands;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'east midlands') {
-                                return FFAppState().EastMidlands;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'north west england') {
-                                return FFAppState().NorthWestEnglandlist;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'yorkshire and the humber') {
-                                return FFAppState().YorkshireandtheHumber;
-                              } else if (_model.selectCountrymenayValue ==
-                                  'north east england') {
-                                return FFAppState().NorthEastEnglandlist;
-                              } else {
-                                return FFAppState().NorthEastEnglandlist;
-                              }
-                            }(),
+                            options: functions.ukLocations(
+                                'subcity',
+                                valueOrDefault(
+                                    currentUserDocument?.subCity, ''),
+                                valueOrDefault(currentUserDocument?.city, '')),
                             onChanged: (val) => safeSetState(
                                 () => _model.regioncountryValue = val),
                             width: MediaQuery.sizeOf(context).width * 0.87,

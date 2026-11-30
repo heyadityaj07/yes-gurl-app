@@ -70,6 +70,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
           await actions.recordUserActivity();
         }(),
       );
+      logFirebaseEvent('profile_custom_action');
+      unawaited(
+        () async {
+          _model.clubPrice = await actions.getClubPrice();
+        }(),
+      );
       if (valueOrDefault<bool>(currentUserDocument?.signup001Done, false) ==
           true) {
         if ((currentUserDisplayName != null && currentUserDisplayName != '') &&
@@ -775,38 +781,28 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                           .titleMediumIsCustom,
                                                 ),
                                           ),
-                                          if (responsiveVisibility(
-                                            context: context,
-                                            phone: false,
-                                          ))
-                                            Text(
-                                              'try it for ${revenue_cat.offerings!.current != null ? valueOrDefault<String>(
-                                                  revenue_cat
-                                                      .pricePerMonthString(
-                                                          revenue_cat
-                                                              .offerings!
-                                                              .current!
-                                                              .monthly!),
-                                                  '0',
-                                                ) : '£2.99'}',
-                                              style: FlutterFlowTheme.of(
-                                                      context)
-                                                  .bodyLarge
-                                                  .override(
-                                                    fontFamily:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyLargeFamily,
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryText,
-                                                    letterSpacing: 0.0,
-                                                    useGoogleFonts:
-                                                        !FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyLargeIsCustom,
-                                                  ),
-                                            ),
+                                          Text(
+                                            'try it for ${valueOrDefault<String>(
+                                              _model.clubPrice,
+                                              '0',
+                                            )}',
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyLarge
+                                                .override(
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyLargeFamily,
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .primaryText,
+                                                  letterSpacing: 0.0,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyLargeIsCustom,
+                                                ),
+                                          ),
                                         ],
                                       ),
                                     ),

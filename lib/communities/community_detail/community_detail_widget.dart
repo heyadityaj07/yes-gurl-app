@@ -1983,31 +1983,6 @@ class _CommunityDetailWidgetState extends State<CommunityDetailWidget>
                                             parentColumnMembersRecord != null,
                                         member: parentColumnMembersRecord,
                                       ),
-                                      if (!(parentColumnMembersRecord != null))
-                                        Align(
-                                          alignment:
-                                              AlignmentDirectional(0.0, 0.0),
-                                          child: Text(
-                                            ' join the group to view the rest of the messages and leave a comment.',
-                                            style: FlutterFlowTheme.of(context)
-                                                .headlineSmall
-                                                .override(
-                                                  fontFamily:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .headlineSmallFamily,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primary,
-                                                  fontSize: 14.0,
-                                                  letterSpacing: 0.0,
-                                                  useGoogleFonts:
-                                                      !FlutterFlowTheme.of(
-                                                              context)
-                                                          .headlineSmallIsCustom,
-                                                ),
-                                          ),
-                                        ),
                                     ],
                                   ),
                                 ).animateOnPageLoad(animationsMap[
@@ -2018,6 +1993,32 @@ class _CommunityDetailWidgetState extends State<CommunityDetailWidget>
                                     thickness: 1.0,
                                     color:
                                         FlutterFlowTheme.of(context).alternate,
+                                  ),
+                                if (!(parentColumnMembersRecord != null))
+                                  Align(
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 0.0, 16.0, 0.0),
+                                      child: Text(
+                                        'you\'re seeing a preview: join to chat and go to meet ups',
+                                        style: FlutterFlowTheme.of(context)
+                                            .headlineSmall
+                                            .override(
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineSmallFamily,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryText,
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .headlineSmallIsCustom,
+                                            ),
+                                      ),
+                                    ),
                                   ),
                               ],
                               controller:

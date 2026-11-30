@@ -90,8 +90,11 @@ class _BroadcastMessagesWidgetState extends State<BroadcastMessagesWidget> {
                     color: FlutterFlowTheme.of(context).accent1,
                     size: 24.0,
                   ),
-                  onPressed: () {
-                    print('IconButton pressed ...');
+                  onPressed: () async {
+                    logFirebaseEvent(
+                        'BROADCAST_MESSAGES_COMP_close_ICN_ON_TAP');
+                    logFirebaseEvent('IconButton_close_dialog_drawer_etc');
+                    Navigator.pop(context);
                   },
                 ),
               ),

@@ -45,3 +45,4 @@ export '/custom_code/actions/fetch_potential_connection_daily.dart'
     show fetchPotentialConnectionDaily;
 export '/custom_code/actions/are_both_users_ready_to_meet.dart'
     show areBothUsersReadyToMeet;
+export '/custom_code/actions/get_club_price.dart' show getClubPrice;

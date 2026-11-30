@@ -18,8 +18,8 @@ import '/auth/firebase_auth/auth_util.dart';
 
 List<String> ukLocations(
   String? type,
-  String? region,
   String? subCity,
+  String? region,
 ) {
   /// All 14 UK regions (9 existing English regions + 5 new regions).
   const List<String> _kAllUkRegions = [
