@@ -231,12 +231,15 @@ const Map<String, List<String>> _kNewRegionLocalities = {
 const Map<String, List<String>> _kExistingLocalityAdditions = {
   'bristol': ['cardiff', 'newport'],
   'gloucestershire': ['newport'],
-  'somerset': ['cardiff'],
+  'somerset': ['cardiff', 'dorset'],
   'wiltshire': ['newport'],
   'herefordshire': ['newport', 'powys'],
   'shropshire': ['wrexham', 'powys', 'flintshire'],
   'cheshire': ['wrexham', 'flintshire'],
   'merseyside': ['wrexham', 'conwy', 'flintshire'],
+  'dorset': ['dorset'],
+  'kent': ['essex'],
+  'norfolk': ['norfolk'],
 };
 
 bool locationWithin30Miles(
