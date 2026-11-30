@@ -179,7 +179,24 @@ void main() {
     );
     expect(
       locationWithin30Miles('south west england', 'somerset', 'dorset'),
-      false,
+      true,
+    );
+
+    expect(
+      locationWithin30Miles('south west england', 'dorset', 'dorset'),
+      true,
+    );
+    expect(
+      locationWithin30Miles('south west england', 'dorset', 'somerset'),
+      true,
+    );
+    expect(
+      locationWithin30Miles('south east england', 'kent', 'essex'),
+      true,
+    );
+    expect(
+      locationWithin30Miles('east of england', 'norfolk', 'norfolk'),
+      true,
     );
 
     expect(
