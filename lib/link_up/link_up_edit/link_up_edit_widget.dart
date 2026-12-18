@@ -260,7 +260,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   : widget!.event!.coverImage,
                             ).image,
                           ),
-                          borderRadius: BorderRadius.circular(14.0),
+                          borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
                             color: FlutterFlowTheme.of(context).secondaryText,
                           ),
@@ -430,28 +430,28 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   color: FlutterFlowTheme.of(context).alternate,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).primary,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               errorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               contentPadding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 0.0, 0.0, 0.0),
@@ -520,28 +520,28 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   color: FlutterFlowTheme.of(context).alternate,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).primary,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               errorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               contentPadding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 0.0, 0.0, 0.0),
@@ -610,28 +610,28 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   color: FlutterFlowTheme.of(context).alternate,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).primary,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               errorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               contentPadding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 0.0, 0.0, 0.0),
@@ -699,28 +699,28 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   color: FlutterFlowTheme.of(context).alternate,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).primary,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               errorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               focusedErrorBorder: OutlineInputBorder(
                                 borderSide: BorderSide(
                                   color: FlutterFlowTheme.of(context).error,
                                   width: 2.0,
                                 ),
-                                borderRadius: BorderRadius.circular(40.0),
+                                borderRadius: BorderRadius.circular(16.0),
                               ),
                               contentPadding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 0.0, 0.0, 0.0),
@@ -878,7 +878,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                           child: Container(
                             height: 50.0,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(40.0),
+                              borderRadius: BorderRadius.circular(16.0),
                               border: Border.all(
                                 color: FlutterFlowTheme.of(context).alternate,
                                 width: 2.0,
@@ -1039,7 +1039,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                           child: Container(
                             height: 50.0,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(40.0),
+                              borderRadius: BorderRadius.circular(16.0),
                               border: Border.all(
                                 color: FlutterFlowTheme.of(context).alternate,
                                 width: 2.0,
@@ -1079,7 +1079,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                   child: Container(
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).tertiary,
-                      borderRadius: BorderRadius.circular(8.0),
+                      borderRadius: BorderRadius.circular(16.0),
                       border: Border.all(
                         color: FlutterFlowTheme.of(context).secondary,
                       ),
@@ -1159,7 +1159,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   .titleSmallIsCustom,
                             ),
                         elevation: 0.0,
-                        borderRadius: BorderRadius.circular(40.0),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ).animateOnPageLoad(
                         animationsMap['buttonOnPageLoadAnimation1']!),
@@ -1360,7 +1360,7 @@ class _LinkUpEditWidgetState extends State<LinkUpEditWidget>
                                   .titleSmallIsCustom,
                             ),
                         elevation: 0.0,
-                        borderRadius: BorderRadius.circular(40.0),
+                        borderRadius: BorderRadius.circular(16.0),
                       ),
                     ).animateOnPageLoad(
                         animationsMap['buttonOnPageLoadAnimation2']!),

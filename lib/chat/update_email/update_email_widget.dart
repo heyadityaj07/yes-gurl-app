@@ -1,4 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -6,6 +7,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:math';
 import 'dart:ui';
 import '/index.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -175,30 +177,29 @@ class _UpdateEmailWidgetState extends State<UpdateEmailWidget>
                     child: FFButtonWidget(
                       onPressed: () async {
                         logFirebaseEvent('UPDATE_EMAIL_COMP_CHANGE_BTN_ON_TAP');
+                        var _shouldSetState = false;
                         logFirebaseEvent('Button_auth');
-                        if (widget!.email!.isEmpty) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Email required!',
-                              ),
-                            ),
+                        _model.emailUpdateError = null;
+                        if (((widget!.email!).trim())!.isEmpty) {
+                          _model.emailUpdateError = 'Email required!';
+                        } else {
+                          await authManager.updateEmail(
+                            email: ((widget!.email!).trim())!,
+                            context: context,
+                            onError: (error) => _model.emailUpdateError = error,
+                            showErrorSnackbar: false,
                           );
-                          return;
                         }
-
-                        await authManager.updateEmail(
-                          email: widget!.email!,
-                          context: context,
-                        );
                         safeSetState(() {});
 
-                        if (widget!.email == currentUserEmail) {
+                        _shouldSetState = true;
+                        if (_model.emailUpdateError != null &&
+                            _model.emailUpdateError != '') {
                           logFirebaseEvent('Button_show_snack_bar');
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                'You email address has been updated',
+                                _model.emailUpdateError!,
                                 style: TextStyle(
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
@@ -206,13 +207,36 @@ class _UpdateEmailWidgetState extends State<UpdateEmailWidget>
                               ),
                               duration: Duration(milliseconds: 4000),
                               backgroundColor:
-                                  FlutterFlowTheme.of(context).secondary,
+                                  FlutterFlowTheme.of(context).error,
                             ),
                           );
+                          if (_shouldSetState) safeSetState(() {});
+                          return;
                         }
-                        logFirebaseEvent('Button_navigate_to');
+                        logFirebaseEvent('Button_backend_call');
 
-                        context.goNamed(ProfileEditWidget.routeName);
+                        await currentUserReference!.update(createUserRecordData(
+                          email: (widget!.email!).trim(),
+                        ));
+                        logFirebaseEvent('Button_show_snack_bar');
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Your email address has been updated.',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primaryText,
+                              ),
+                            ),
+                            duration: Duration(milliseconds: 4000),
+                            backgroundColor:
+                                FlutterFlowTheme.of(context).secondary,
+                          ),
+                        );
+                        logFirebaseEvent('Button_navigate_back');
+                        context.pop();
+                        logFirebaseEvent('Button_navigate_back');
+                        context.pop();
+                        if (_shouldSetState) safeSetState(() {});
                       },
                       text: 'change',
                       options: FFButtonOptions(

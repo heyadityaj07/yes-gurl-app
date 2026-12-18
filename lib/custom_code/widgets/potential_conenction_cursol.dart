@@ -16,7 +16,9 @@ import 'package:flutter/material.dart' hide RepeatMode;
 import 'package:yes_gurl/auth/firebase_auth/auth_util.dart';
 
 import 'index.dart';
-import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/actions/get_club_price.dart' as club_pricing;
+import '/custom_code/actions/sync_user_subscription_and_club_status.dart'
+    as club_subscription;
 import '/flutter_flow/custom_functions.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:yes_gurl/flutter_flow/revenue_cat_util.dart' as revenue_cat;
@@ -336,7 +338,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(left: 15),
+      padding: const EdgeInsets.only(left: 16),
       child: SizedBox(
         width: widget.width,
         height: widget.height,
@@ -407,7 +409,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
             ),
             const SizedBox(height: 8),
             Padding(
-              padding: const EdgeInsets.only(right: 15),
+              padding: const EdgeInsets.only(right: 16),
               child: Row(
                 mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -481,7 +483,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
         revenue_cat.hasActiveSubscription) {
       context.goNamed(BabesClubWidget.routeName);
     } else {
-      await actions.syncUserSubscriptionAndClubStatus();
+      await club_subscription.syncUserSubscriptionAndClubStatus();
       if (!mounted) return;
       if (valueOrDefault<bool>(
               currentUserDocument?.isSubscriptionActive, false) ||
@@ -496,7 +498,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
   Widget _buildYesGurlClubCard(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        right: 15,
+        right: 16,
         top: 5,
         bottom: 5,
       ),
@@ -531,7 +533,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
                   ),
                   const SizedBox(height: 4),
                   FutureBuilder<String>(
-                    future: actions.getClubPrice(),
+                    future: club_pricing.getClubPrice(),
                     initialData: '£2.99',
                     builder: (context, snapshot) {
                       final clubPrice = snapshot.data ?? '£2.99';
@@ -593,7 +595,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
       case 0:
         return Padding(
           padding: const EdgeInsets.only(
-            right: 15,
+            right: 16,
             top: 5,
             bottom: 5,
           ),
@@ -642,7 +644,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
       case 1:
         return Padding(
           padding: const EdgeInsets.only(
-            right: 15,
+            right: 16,
             top: 5,
             bottom: 5,
           ),
@@ -683,7 +685,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
       case 2:
         return Padding(
           padding: const EdgeInsets.only(
-            right: 15,
+            right: 16,
             top: 5,
             bottom: 5,
           ),
@@ -724,7 +726,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
       case 3:
         return Padding(
           padding: const EdgeInsets.only(
-            right: 15,
+            right: 16,
             top: 5,
             bottom: 5,
           ),
@@ -790,7 +792,7 @@ class _PotentialConenctionCursolState extends State<PotentialConenctionCursol> {
 
     return Padding(
       padding: const EdgeInsets.only(
-        right: 15,
+        right: 16,
         top: 5,
         bottom: 5,
       ),

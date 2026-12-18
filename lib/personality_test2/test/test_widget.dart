@@ -2,12 +2,14 @@ import '/auth/base_auth_user_provider.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/loading_questions_widget.dart';
+import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/personality_test2/exit_test/exit_test_widget.dart';
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
@@ -16,6 +18,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -32,10 +35,12 @@ class TestWidget extends StatefulWidget {
   State<TestWidget> createState() => _TestWidgetState();
 }
 
-class _TestWidgetState extends State<TestWidget> {
+class _TestWidgetState extends State<TestWidget> with TickerProviderStateMixin {
   late TestModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
@@ -80,6 +85,21 @@ class _TestWidgetState extends State<TestWidget> {
       logFirebaseEvent('test_update_page_state');
       _model.loading = false;
       safeSetState(() {});
+    });
+
+    animationsMap.addAll({
+      'columnOnPageLoadAnimation': AnimationInfo(
+        trigger: AnimationTrigger.onPageLoad,
+        effectsBuilder: () => [
+          FadeEffect(
+            curve: Curves.easeInOut,
+            delay: 100.0.ms,
+            duration: 600.0.ms,
+            begin: 0.0,
+            end: 1.0,
+          ),
+        ],
+      ),
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -171,31 +191,35 @@ class _TestWidgetState extends State<TestWidget> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            LinearPercentIndicator(
-                              percent: valueOrDefault<double>(
-                                functions.getProgressValue(
-                                    valueOrDefault<int>(
-                                      functions
-                                          .getLengthByIndex(valueOrDefault<int>(
-                                        _model.questions?.length,
+                            Padding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 20.0, 0.0, 0.0),
+                              child: LinearPercentIndicator(
+                                percent: valueOrDefault<double>(
+                                  functions.getProgressValue(
+                                      valueOrDefault<int>(
+                                        functions.getLengthByIndex(
+                                            valueOrDefault<int>(
+                                          _model.questions?.length,
+                                          0,
+                                        )),
+                                        0,
+                                      ),
+                                      valueOrDefault<int>(
+                                        _model.index,
                                         0,
                                       )),
-                                      0,
-                                    ),
-                                    valueOrDefault<int>(
-                                      _model.index,
-                                      0,
-                                    )),
-                                0.0,
+                                  0.0,
+                                ),
+                                lineHeight: 12.0,
+                                animation: true,
+                                animateFromLastPercent: true,
+                                progressColor:
+                                    FlutterFlowTheme.of(context).primary,
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).tertiary,
+                                padding: EdgeInsets.zero,
                               ),
-                              lineHeight: 12.0,
-                              animation: true,
-                              animateFromLastPercent: true,
-                              progressColor:
-                                  FlutterFlowTheme.of(context).primary,
-                              backgroundColor:
-                                  FlutterFlowTheme.of(context).accent4,
-                              padding: EdgeInsets.zero,
                             ),
                             Column(
                               mainAxisSize: MainAxisSize.min,
@@ -508,7 +532,7 @@ class _TestWidgetState extends State<TestWidget> {
                   },
                 ),
               ],
-            ),
+            ).animateOnPageLoad(animationsMap['columnOnPageLoadAnimation']!),
           ),
         ),
       ),

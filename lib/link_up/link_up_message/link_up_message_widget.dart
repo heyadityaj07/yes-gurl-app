@@ -69,7 +69,7 @@ class _LinkUpMessageWidgetState extends State<LinkUpMessageWidget> {
                     Align(
                       alignment: AlignmentDirectional(0.0, 0.0),
                       child: Text(
-                        widget!.title!,
+                        valueOrDefault<String>(widget!.title, ''),
                         textAlign: TextAlign.center,
                         style:
                             FlutterFlowTheme.of(context).displaySmall.override(
@@ -89,7 +89,7 @@ class _LinkUpMessageWidgetState extends State<LinkUpMessageWidget> {
                         padding: EdgeInsetsDirectional.fromSTEB(
                             0.0, 10.0, 0.0, 10.0),
                         child: Text(
-                          widget!.description!,
+                          valueOrDefault<String>(widget!.description, ''),
                           textAlign: TextAlign.center,
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium

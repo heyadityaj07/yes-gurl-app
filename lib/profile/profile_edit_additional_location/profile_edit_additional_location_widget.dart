@@ -185,8 +185,18 @@ class _ProfileEditAdditionalLocationWidgetState
                           ),
                           options: functions.ukLocations('region', '',
                               valueOrDefault(currentUserDocument?.city, '')),
-                          onChanged: (val) => safeSetState(
-                              () => _model.selectCountrymenayValue = val),
+                          onChanged: (val) async {
+                            safeSetState(
+                                () => _model.selectCountrymenayValue = val);
+                            logFirebaseEvent(
+                                'PROFILE_EDIT_ADDITIONAL_LOCATION_selectC');
+                            logFirebaseEvent(
+                                'selectCountrymenay_reset_form_fields');
+                            safeSetState(() {
+                              _model.regioncountryValueController?.reset();
+                              _model.regioncountryValue = null;
+                            });
+                          },
                           width: MediaQuery.sizeOf(context).width * 0.87,
                           height: 45.0,
                           maxHeight: 400.0,
@@ -233,7 +243,7 @@ class _ProfileEditAdditionalLocationWidgetState
                                 'subcity',
                                 valueOrDefault(
                                     currentUserDocument?.subCity, ''),
-                                valueOrDefault(currentUserDocument?.city, '')),
+                                _model.selectCountrymenayValue),
                             onChanged: (val) => safeSetState(
                                 () => _model.regioncountryValue = val),
                             width: MediaQuery.sizeOf(context).width * 0.87,

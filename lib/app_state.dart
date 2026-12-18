@@ -50,6 +50,10 @@ class FFAppState extends ChangeNotifier {
                   (await secureStorage.getInt('ff_lastClubOpenedAt'))!)
               : _lastClubOpenedAt;
     });
+    await _safeInitAsync(() async {
+      _seenChatTip =
+          await secureStorage.getBool('ff_seenChatTip') ?? _seenChatTip;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -982,6 +986,20 @@ class FFAppState extends ChangeNotifier {
       _lastClubOpenedAt = null;
     }
     secureStorage.delete(key: 'ff_lastClubOpenedAt');
+  }
+
+  bool _seenChatTip = false;
+  bool get seenChatTip => _seenChatTip;
+  set seenChatTip(bool value) {
+    _seenChatTip = value;
+    secureStorage.setBool('ff_seenChatTip', value);
+  }
+
+  void deleteSeenChatTip({bool resetState = false}) {
+    if (resetState) {
+      _seenChatTip = false;
+    }
+    secureStorage.delete(key: 'ff_seenChatTip');
   }
 
   final _potentialAdvertiseManager =

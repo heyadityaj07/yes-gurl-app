@@ -52,7 +52,7 @@ class _NoCommentDataWidgetState extends State<NoCommentDataWidget> {
         child: Container(
           decoration: BoxDecoration(
             color: FlutterFlowTheme.of(context).secondaryBackground,
-            borderRadius: BorderRadius.circular(0.0),
+            borderRadius: BorderRadius.circular(16.0),
           ),
           child: Padding(
             padding: EdgeInsetsDirectional.fromSTEB(15.0, 30.0, 15.0, 30.0),

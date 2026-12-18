@@ -16,3 +16,5 @@ export '/custom_code/widgets/babes_club_chat_widget.dart'
     show BabesClubChatWidget;
 export '/custom_code/widgets/babes_club_cards_widget.dart'
     show BabesClubCardsWidget;
+export '/custom_code/widgets/community_locked_preview.dart'
+    show CommunityLockedPreview;

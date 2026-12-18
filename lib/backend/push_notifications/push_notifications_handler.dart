@@ -294,6 +294,20 @@ final parametersBuilderMap =
   'signup008a': ParameterData.none(),
   'profileCopy': ParameterData.none(),
   'profileEditCopy': ParameterData.none(),
+  'communitiesCopy': ParameterData.none(),
+  'communitiesCopy2': ParameterData.none(),
+  'communityDetailCopy': (data) async => ParameterData(
+        allParams: {
+          'communityRef': getParameter<DocumentReference>(data, 'communityRef'),
+        },
+      ),
+  'communityDiscussionsScreen': (data) async => ParameterData(
+        allParams: {
+          'community': await getDocumentParameter<CommunityRecord>(
+              data, 'community', CommunityRecord.fromSnapshot),
+          'messageRef': getParameter<DocumentReference>(data, 'messageRef'),
+        },
+      ),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

@@ -408,7 +408,7 @@ class _SignUp003WidgetState extends State<SignUp003Widget>
                                           .displaySmallFamily,
                                       fontSize: 18.0,
                                       letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w500,
                                       useGoogleFonts:
                                           !FlutterFlowTheme.of(context)
                                               .displaySmallIsCustom,

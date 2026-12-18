@@ -63,7 +63,7 @@ class _ProfileSectionHeadingWidgetState
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          widget!.title!,
+          valueOrDefault<String>(widget!.title, ''),
           style: FlutterFlowTheme.of(context).titleLarge.override(
                 fontFamily: FlutterFlowTheme.of(context).titleLargeFamily,
                 color: FlutterFlowTheme.of(context).primaryText,

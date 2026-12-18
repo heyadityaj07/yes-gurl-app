@@ -64,220 +64,47 @@ class _MessageCardWidgetState extends State<MessageCardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<UserRecord>(
-      future: UserRecord.getDocumentOnce(widget!.message!.userRef!),
-      builder: (context, snapshot) {
-        // Customize what your widget looks like when it's loading.
-        if (!snapshot.hasData) {
-          return Center(
-            child: SizedBox(
-              width: 50,
-              height: 50,
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  Colors.transparent,
+    return Padding(
+      padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 10.0),
+      child: FutureBuilder<UserRecord>(
+        future: UserRecord.getDocumentOnce(widget!.message!.userRef!),
+        builder: (context, snapshot) {
+          // Customize what your widget looks like when it's loading.
+          if (!snapshot.hasData) {
+            return Center(
+              child: SizedBox(
+                width: 50,
+                height: 50,
+                child: CircularProgressIndicator(
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    Colors.transparent,
+                  ),
                 ),
               ),
-            ),
-          );
-        }
+            );
+          }
 
-        final columnUserRecord = snapshot.data!;
+          final columnUserRecord = snapshot.data!;
 
-        return Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 0.0, 10.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Builder(
-                    builder: (context) => InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        logFirebaseEvent(
-                            'MESSAGE_CARD_Container_fqdexlqx_ON_TAP');
-                        if (columnUserRecord.isDeactivated == true) {
-                          logFirebaseEvent('Container_alert_dialog');
-                          await showDialog(
-                            context: context,
-                            builder: (dialogContext) {
-                              return Dialog(
-                                elevation: 0,
-                                insetPadding: EdgeInsets.zero,
-                                backgroundColor: Colors.transparent,
-                                alignment: AlignmentDirectional(0.0, 0.0)
-                                    .resolve(Directionality.of(context)),
-                                child: PausealertWidget(
-                                  name: columnUserRecord.displayName,
-                                ),
-                              );
-                            },
-                          );
-                        } else {
-                          logFirebaseEvent('Container_navigate_to');
-
-                          context.pushNamed(
-                            PotentialMatchesProfileWidget.routeName,
-                            queryParameters: {
-                              'userRef': serializeParam(
-                                columnUserRecord.reference,
-                                ParamType.DocumentReference,
-                              ),
-                              'throughUserProfile': serializeParam(
-                                'yes',
-                                ParamType.String,
-                              ),
-                            }.withoutNulls,
-                          );
-                        }
-                      },
-                      child: Container(
-                        width: 50.0,
-                        height: 50.0,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                        ),
-                        child: Builder(
-                          builder: (context) => InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              logFirebaseEvent(
-                                  'MESSAGE_CARD_Container_apfemi72_ON_TAP');
-                              if (columnUserRecord.isDeactivated == true) {
-                                logFirebaseEvent(
-                                    'ImageViewRadius_alert_dialog');
-                                await showDialog(
-                                  context: context,
-                                  builder: (dialogContext) {
-                                    return Dialog(
-                                      elevation: 0,
-                                      insetPadding: EdgeInsets.zero,
-                                      backgroundColor: Colors.transparent,
-                                      alignment: AlignmentDirectional(0.0, 0.0)
-                                          .resolve(Directionality.of(context)),
-                                      child: PausealertWidget(
-                                        name: columnUserRecord.displayName,
-                                      ),
-                                    );
-                                  },
-                                );
-                              } else {
-                                logFirebaseEvent('ImageViewRadius_navigate_to');
-
-                                context.pushNamed(
-                                  PotentialMatchesProfileWidget.routeName,
-                                  queryParameters: {
-                                    'userRef': serializeParam(
-                                      columnUserRecord.reference,
-                                      ParamType.DocumentReference,
-                                    ),
-                                    'throughUserProfile': serializeParam(
-                                      'yes',
-                                      ParamType.String,
-                                    ),
-                                  }.withoutNulls,
-                                );
-                              }
-                            },
-                            child: Container(
-                              width: double.infinity,
-                              height: double.infinity,
-                              child: custom_widgets.ImageViewRadius(
-                                width: double.infinity,
-                                height: double.infinity,
-                                imagePath: columnUserRecord.displayImage,
-                                topRight: 999.0,
-                                bottomRight: 999.0,
-                                bottomLeft: 999.0,
-                                topLeft: 999.0,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 16.0, 0.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    10.0, 0.0, 0.0, 0.0),
-                                child: Text(
-                                  '${columnUserRecord.displayName}${columnUserRecord.reference == currentUserReference ? ' (you)' : ''}',
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: FlutterFlowTheme.of(context)
-                                            .bodyMediumFamily,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w600,
-                                        useGoogleFonts:
-                                            !FlutterFlowTheme.of(context)
-                                                .bodyMediumIsCustom,
-                                      ),
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    10.0, 0.0, 0.0, 0.0),
-                                child: Text(
-                                  dateTimeFormat(
-                                      "relative", widget!.message!.createdAt!),
-                                  style: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: FlutterFlowTheme.of(context)
-                                            .bodyMediumFamily,
-                                        fontSize: 12.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w300,
-                                        useGoogleFonts:
-                                            !FlutterFlowTheme.of(context)
-                                                .bodyMediumIsCustom,
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  if (widget!.message?.deletedBy == null)
-                    Align(
-                      alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Builder(
-                        builder: (context) => FlutterFlowIconButton(
-                          borderColor: Colors.transparent,
-                          borderRadius: 20.0,
-                          buttonSize: 40.0,
-                          icon: Icon(
-                            Icons.more_vert_rounded,
-                            color: FlutterFlowTheme.of(context).primaryText,
-                            size: 24.0,
-                          ),
-                          onPressed: () async {
-                            logFirebaseEvent(
-                                'MESSAGE_CARD_more_vert_rounded_ICN_ON_TA');
-                            logFirebaseEvent('IconButton_alert_dialog');
+          return Column(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 0.0, 10.0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Builder(
+                      builder: (context) => InkWell(
+                        splashColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () async {
+                          logFirebaseEvent(
+                              'MESSAGE_CARD_Container_fqdexlqx_ON_TAP');
+                          if (columnUserRecord.isDeactivated == true) {
+                            logFirebaseEvent('Container_alert_dialog');
                             await showDialog(
                               context: context,
                               builder: (dialogContext) {
@@ -287,324 +114,512 @@ class _MessageCardWidgetState extends State<MessageCardWidget> {
                                   backgroundColor: Colors.transparent,
                                   alignment: AlignmentDirectional(0.0, 0.0)
                                       .resolve(Directionality.of(context)),
-                                  child: CommunityMessageOptionWidget(
-                                    message: widget!.message!,
-                                    community: widget!.communty!,
+                                  child: PausealertWidget(
+                                    name: columnUserRecord.displayName,
                                   ),
                                 );
                               },
-                            ).then((value) =>
-                                safeSetState(() => _model.option = value));
+                            );
+                          } else {
+                            logFirebaseEvent('Container_navigate_to');
 
-                            if (_model.option == 'report') {
-                              logFirebaseEvent('IconButton_alert_dialog');
-                              await showDialog(
-                                context: context,
-                                builder: (dialogContext) {
-                                  return Dialog(
-                                    elevation: 0,
-                                    insetPadding: EdgeInsets.zero,
-                                    backgroundColor: Colors.transparent,
-                                    alignment: AlignmentDirectional(0.0, 0.0)
-                                        .resolve(Directionality.of(context)),
-                                    child: MessagereportWidget(
-                                      commentName: widget!.message!.text,
-                                      reportuser: columnUserRecord,
-                                      commentevent: widget!.message?.reference,
-                                      linkupName: widget!.communty?.name,
-                                    ),
+                            context.pushNamed(
+                              PotentialMatchesProfileWidget.routeName,
+                              queryParameters: {
+                                'userRef': serializeParam(
+                                  columnUserRecord.reference,
+                                  ParamType.DocumentReference,
+                                ),
+                                'throughUserProfile': serializeParam(
+                                  'yes',
+                                  ParamType.String,
+                                ),
+                              }.withoutNulls,
+                            );
+                          }
+                        },
+                        child: Container(
+                          width: 32.0,
+                          height: 32.0,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                          ),
+                          child: Builder(
+                            builder: (context) => InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                logFirebaseEvent(
+                                    'MESSAGE_CARD_Container_apfemi72_ON_TAP');
+                                if (columnUserRecord.isDeactivated == true) {
+                                  logFirebaseEvent(
+                                      'ImageViewRadius_alert_dialog');
+                                  await showDialog(
+                                    context: context,
+                                    builder: (dialogContext) {
+                                      return Dialog(
+                                        elevation: 0,
+                                        insetPadding: EdgeInsets.zero,
+                                        backgroundColor: Colors.transparent,
+                                        alignment:
+                                            AlignmentDirectional(0.0, 0.0)
+                                                .resolve(
+                                                    Directionality.of(context)),
+                                        child: PausealertWidget(
+                                          name: columnUserRecord.displayName,
+                                        ),
+                                      );
+                                    },
                                   );
-                                },
-                              );
-                            } else if (_model.option == 'delete') {
-                              logFirebaseEvent('IconButton_alert_dialog');
-                              await showDialog(
-                                context: context,
-                                builder: (dialogContext) {
-                                  return Dialog(
-                                    elevation: 0,
-                                    insetPadding: EdgeInsets.zero,
-                                    backgroundColor: Colors.transparent,
-                                    alignment: AlignmentDirectional(0.0, 0.0)
-                                        .resolve(Directionality.of(context)),
-                                    child: ConfirmationDialogueWidget(
-                                      title: 'delete?',
-                                      message:
-                                          'If you delete your message, the message box will show ${widget!.communty?.createdBy == currentUserReference ? 'The host' : currentUserDisplayName} has deleted a message.',
-                                      buttonText: 'delete',
-                                      action: () async {
-                                        logFirebaseEvent('_backend_call');
+                                } else {
+                                  logFirebaseEvent(
+                                      'ImageViewRadius_navigate_to');
 
-                                        await widget!.message!.reference
-                                            .update(createMessagesRecordData(
-                                          deletedAt: getCurrentTimestamp,
-                                          deletedBy: currentUserReference,
-                                          text:
-                                              '${widget!.communty?.createdBy == currentUserReference ? 'The host' : currentUserDisplayName} has deleted a message.',
-                                        ));
-                                      },
-                                    ),
+                                  context.pushNamed(
+                                    PotentialMatchesProfileWidget.routeName,
+                                    queryParameters: {
+                                      'userRef': serializeParam(
+                                        columnUserRecord.reference,
+                                        ParamType.DocumentReference,
+                                      ),
+                                      'throughUserProfile': serializeParam(
+                                        'yes',
+                                        ParamType.String,
+                                      ),
+                                    }.withoutNulls,
                                   );
-                                },
-                              );
-                            } else if (_model.option == 'remove') {
-                              logFirebaseEvent('IconButton_alert_dialog');
-                              await showDialog(
-                                context: context,
-                                builder: (dialogContext) {
-                                  return Dialog(
-                                    elevation: 0,
-                                    insetPadding: EdgeInsets.zero,
-                                    backgroundColor: Colors.transparent,
-                                    alignment: AlignmentDirectional(0.0, 0.0)
-                                        .resolve(Directionality.of(context)),
-                                    child: ConfirmationDialogueWidget(
-                                      title: 'Remove?',
-                                      message:
-                                          'Are you sure you want to remove this member?',
-                                      buttonText: 'Remove',
-                                      action: () async {
-                                        logFirebaseEvent('_backend_call');
-
-                                        await widget!.communty!.reference
-                                            .update({
-                                          ...mapToFirestore(
-                                            {
-                                              'removed_members':
-                                                  FieldValue.arrayUnion([
-                                                columnUserRecord.reference
-                                              ]),
-                                              'members':
-                                                  FieldValue.increment(-(1)),
-                                            },
-                                          ),
-                                        });
-                                        logFirebaseEvent('_firestore_query');
-                                        _model.memberData =
-                                            await queryMembersRecordOnce(
-                                          parent: widget!.communty?.reference,
-                                          queryBuilder: (membersRecord) =>
-                                              membersRecord.where(
-                                            'user_ref',
-                                            isEqualTo:
-                                                columnUserRecord.reference,
-                                          ),
-                                          singleRecord: true,
-                                        ).then((s) => s.firstOrNull);
-                                        logFirebaseEvent('_backend_call');
-                                        await _model.memberData!.reference
-                                            .delete();
-                                        logFirebaseEvent('_show_snack_bar');
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'You removed this member from community',
-                                              style: TextStyle(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                              ),
-                                            ),
-                                            duration:
-                                                Duration(milliseconds: 4000),
-                                            backgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondary,
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  );
-                                },
-                              );
-                            }
-
-                            safeSetState(() {});
-                          },
+                                }
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                height: double.infinity,
+                                child: custom_widgets.ImageViewRadius(
+                                  width: double.infinity,
+                                  height: double.infinity,
+                                  imagePath: columnUserRecord.displayImage,
+                                  topRight: 999.0,
+                                  bottomRight: 999.0,
+                                  bottomLeft: 999.0,
+                                  topLeft: 999.0,
+                                ),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 16.0, 0.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 3.0),
-                      child: Text(
-                        widget!.message!.text,
-                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily:
-                                  FlutterFlowTheme.of(context).bodyMediumFamily,
-                              letterSpacing: 0.0,
-                              useGoogleFonts: !FlutterFlowTheme.of(context)
-                                  .bodyMediumIsCustom,
+                    Expanded(
+                      child: Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 16.0, 0.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      10.0, 0.0, 0.0, 0.0),
+                                  child: Text(
+                                    '${columnUserRecord.displayName}${columnUserRecord.reference == currentUserReference ? ' (you)' : ''}',
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
+                                        ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      10.0, 0.0, 0.0, 0.0),
+                                  child: Text(
+                                    dateTimeFormat("relative",
+                                        widget!.message!.createdAt!),
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
+                                          fontSize: 12.0,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w300,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
+                                        ),
+                                  ),
+                                ),
+                              ],
                             ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  if ((widget!.onReply != null) &&
-                      !widget!.message!.isReply &&
-                      (widget!.member != null))
-                    FlutterFlowIconButton(
-                      borderRadius: 8.0,
-                      buttonSize: 40.0,
-                      icon: Icon(
-                        Icons.reply_sharp,
-                        color: FlutterFlowTheme.of(context).secondaryText,
-                        size: 24.0,
-                      ),
-                      onPressed: () async {
-                        logFirebaseEvent(
-                            'MESSAGE_CARD_COMP_reply_sharp_ICN_ON_TAP');
-                        logFirebaseEvent('IconButton_execute_callback');
-                        await widget.onReply?.call();
-                      },
-                    ),
-                  InkWell(
-                    splashColor: Colors.transparent,
-                    focusColor: Colors.transparent,
-                    hoverColor: Colors.transparent,
-                    highlightColor: Colors.transparent,
-                    onTap: () async {
-                      logFirebaseEvent('MESSAGE_CARD_COMP_Row_13ogfkk4_ON_TAP');
-                      if (widget!.member != null) {
-                        if (widget!.message!.likedBy.isNotEmpty) {
-                          logFirebaseEvent('Row_backend_call');
-
-                          await widget!.message!.reference.update({
-                            ...mapToFirestore(
-                              {
-                                'liked_by': FieldValue.arrayRemove(
-                                    [currentUserReference]),
-                              },
+                    if (widget!.message?.deletedBy == null)
+                      Align(
+                        alignment: AlignmentDirectional(0.0, 0.0),
+                        child: Builder(
+                          builder: (context) => FlutterFlowIconButton(
+                            borderColor: Colors.transparent,
+                            borderRadius: 20.0,
+                            buttonSize: 40.0,
+                            icon: Icon(
+                              Icons.more_vert_rounded,
+                              color: FlutterFlowTheme.of(context).primaryText,
+                              size: 24.0,
                             ),
-                          });
-                        } else {
-                          logFirebaseEvent('Row_backend_call');
-
-                          await widget!.message!.reference.update({
-                            ...mapToFirestore(
-                              {
-                                'liked_by': FieldValue.arrayUnion(
-                                    [currentUserReference]),
-                              },
-                            ),
-                          });
-                          if (columnUserRecord.reference !=
-                              currentUserReference) {
-                            if (columnUserRecord.isNotificationEnabled) {
-                              logFirebaseEvent('Row_trigger_push_notification');
-                              triggerPushNotification(
-                                notificationTitle:
-                                    '${currentUserDisplayName} liked your message',
-                                notificationText:
-                                    '${currentUserDisplayName} liked your message for ${widget!.communty?.name}',
-                                notificationSound: 'default',
-                                userRefs: [columnUserRecord.reference],
-                                initialPageName: 'communityDetail',
-                                parameterData: {
-                                  'communityRef': widget!.communty?.reference,
+                            onPressed: () async {
+                              logFirebaseEvent(
+                                  'MESSAGE_CARD_more_vert_rounded_ICN_ON_TA');
+                              logFirebaseEvent('IconButton_alert_dialog');
+                              await showDialog(
+                                context: context,
+                                builder: (dialogContext) {
+                                  return Dialog(
+                                    elevation: 0,
+                                    insetPadding: EdgeInsets.zero,
+                                    backgroundColor: Colors.transparent,
+                                    alignment: AlignmentDirectional(0.0, 0.0)
+                                        .resolve(Directionality.of(context)),
+                                    child: CommunityMessageOptionWidget(
+                                      message: widget!.message!,
+                                      community: widget!.communty!,
+                                    ),
+                                  );
                                 },
-                              );
-                            }
-                            logFirebaseEvent('Row_backend_call');
+                              ).then((value) =>
+                                  safeSetState(() => _model.option = value));
 
-                            await NotificationRecord.collection
-                                .doc()
-                                .set(createNotificationRecordData(
-                                  title:
-                                      '${currentUserDisplayName} liked your message for ${widget!.communty?.name}',
-                                  sentBy: currentUserReference,
-                                  user: columnUserRecord.reference,
-                                  notificationType: 'community',
-                                  sentAt: getCurrentTimestamp,
-                                  forAdmin: false,
-                                  seen: false,
-                                  community: widget!.communty?.reference,
-                                ));
-                          }
-                        }
-                      } else {
-                        logFirebaseEvent('Row_show_snack_bar');
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Please join the community to like this message.',
-                              style: TextStyle(
-                                color: FlutterFlowTheme.of(context).primaryText,
-                              ),
-                            ),
-                            duration: Duration(milliseconds: 4000),
-                            backgroundColor:
-                                FlutterFlowTheme.of(context).secondary,
-                          ),
-                        );
-                      }
-                    },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      children: [
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 4.0, 0.0),
-                          child: Builder(
-                            builder: (context) {
-                              if (widget!.message?.likedBy
-                                      ?.contains(currentUserReference) ??
-                                  false) {
-                                return Icon(
-                                  Icons.favorite_sharp,
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  size: 24.0,
+                              if (_model.option == 'report') {
+                                logFirebaseEvent('IconButton_alert_dialog');
+                                await showDialog(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return Dialog(
+                                      elevation: 0,
+                                      insetPadding: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      alignment: AlignmentDirectional(0.0, 0.0)
+                                          .resolve(Directionality.of(context)),
+                                      child: MessagereportWidget(
+                                        commentName: widget!.message!.text,
+                                        reportuser: columnUserRecord,
+                                        commentevent:
+                                            widget!.message?.reference,
+                                        linkupName: widget!.communty?.name,
+                                      ),
+                                    );
+                                  },
                                 );
-                              } else {
-                                return Icon(
-                                  Icons.favorite_border_outlined,
-                                  color: FlutterFlowTheme.of(context)
-                                      .secondaryText,
-                                  size: 24.0,
+                              } else if (_model.option == 'delete') {
+                                logFirebaseEvent('IconButton_alert_dialog');
+                                await showDialog(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return Dialog(
+                                      elevation: 0,
+                                      insetPadding: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      alignment: AlignmentDirectional(0.0, 0.0)
+                                          .resolve(Directionality.of(context)),
+                                      child: ConfirmationDialogueWidget(
+                                        title: 'delete?',
+                                        message:
+                                            'If you delete your message, the message box will show ${widget!.communty?.createdBy == currentUserReference ? 'The host' : currentUserDisplayName} has deleted a message.',
+                                        buttonText: 'delete',
+                                        action: () async {
+                                          logFirebaseEvent('_backend_call');
+
+                                          await widget!.message!.reference
+                                              .update(createMessagesRecordData(
+                                            deletedAt: getCurrentTimestamp,
+                                            deletedBy: currentUserReference,
+                                            text:
+                                                '${widget!.communty?.createdBy == currentUserReference ? 'The host' : currentUserDisplayName} has deleted a message.',
+                                          ));
+                                        },
+                                      ),
+                                    );
+                                  },
+                                );
+                              } else if (_model.option == 'remove') {
+                                logFirebaseEvent('IconButton_alert_dialog');
+                                await showDialog(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return Dialog(
+                                      elevation: 0,
+                                      insetPadding: EdgeInsets.zero,
+                                      backgroundColor: Colors.transparent,
+                                      alignment: AlignmentDirectional(0.0, 0.0)
+                                          .resolve(Directionality.of(context)),
+                                      child: ConfirmationDialogueWidget(
+                                        title: 'Remove?',
+                                        message:
+                                            'Are you sure you want to remove this member?',
+                                        buttonText: 'Remove',
+                                        action: () async {
+                                          logFirebaseEvent('_backend_call');
+
+                                          await widget!.communty!.reference
+                                              .update({
+                                            ...mapToFirestore(
+                                              {
+                                                'removed_members':
+                                                    FieldValue.arrayUnion([
+                                                  columnUserRecord.reference
+                                                ]),
+                                                'members':
+                                                    FieldValue.increment(-(1)),
+                                              },
+                                            ),
+                                          });
+                                          logFirebaseEvent('_firestore_query');
+                                          _model.memberData =
+                                              await queryMembersRecordOnce(
+                                            parent: widget!.communty?.reference,
+                                            queryBuilder: (membersRecord) =>
+                                                membersRecord.where(
+                                              'user_ref',
+                                              isEqualTo:
+                                                  columnUserRecord.reference,
+                                            ),
+                                            singleRecord: true,
+                                          ).then((s) => s.firstOrNull);
+                                          logFirebaseEvent('_backend_call');
+                                          await _model.memberData!.reference
+                                              .delete();
+                                          logFirebaseEvent('_show_snack_bar');
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'You removed this member from community',
+                                                style: TextStyle(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .primaryText,
+                                                ),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                              backgroundColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondary,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
                                 );
                               }
+
+                              safeSetState(() {});
                             },
                           ),
                         ),
-                        if (widget!.message?.likedBy != null &&
-                            (widget!.message?.likedBy)!.isNotEmpty)
-                          Text(
-                            valueOrDefault<String>(
-                              widget!.message?.likedBy?.length?.toString(),
-                              '0',
-                            ),
-                            style: FlutterFlowTheme.of(context)
-                                .bodyMedium
-                                .override(
-                                  fontFamily: FlutterFlowTheme.of(context)
-                                      .bodyMediumFamily,
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 16.0, 0.0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 0.0, 16.0, 3.0),
+                        child: Text(
+                          widget!.message!.text,
+                          style: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .override(
+                                fontFamily: FlutterFlowTheme.of(context)
+                                    .bodyMediumFamily,
+                                letterSpacing: 0.0,
+                                useGoogleFonts: !FlutterFlowTheme.of(context)
+                                    .bodyMediumIsCustom,
+                              ),
+                        ),
+                      ),
+                    ),
+                    if ((widget!.onReply != null) &&
+                        !widget!.message!.isReply &&
+                        (widget!.member != null))
+                      FlutterFlowIconButton(
+                        borderRadius: 8.0,
+                        buttonSize: 40.0,
+                        icon: Icon(
+                          Icons.reply_sharp,
+                          color: FlutterFlowTheme.of(context).secondaryText,
+                          size: 24.0,
+                        ),
+                        onPressed: () async {
+                          logFirebaseEvent(
+                              'MESSAGE_CARD_COMP_reply_sharp_ICN_ON_TAP');
+                          logFirebaseEvent('IconButton_execute_callback');
+                          await widget.onReply?.call();
+                        },
+                      ),
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      hoverColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: () async {
+                        logFirebaseEvent(
+                            'MESSAGE_CARD_COMP_Row_13ogfkk4_ON_TAP');
+                        if (widget!.member != null) {
+                          if (widget!.message!.likedBy.isNotEmpty) {
+                            logFirebaseEvent('Row_backend_call');
+
+                            await widget!.message!.reference.update({
+                              ...mapToFirestore(
+                                {
+                                  'liked_by': FieldValue.arrayRemove(
+                                      [currentUserReference]),
+                                },
+                              ),
+                            });
+                          } else {
+                            logFirebaseEvent('Row_backend_call');
+
+                            await widget!.message!.reference.update({
+                              ...mapToFirestore(
+                                {
+                                  'liked_by': FieldValue.arrayUnion(
+                                      [currentUserReference]),
+                                },
+                              ),
+                            });
+                            if (columnUserRecord.reference !=
+                                currentUserReference) {
+                              if (columnUserRecord.isNotificationEnabled) {
+                                logFirebaseEvent(
+                                    'Row_trigger_push_notification');
+                                triggerPushNotification(
+                                  notificationTitle:
+                                      '${currentUserDisplayName} liked your message',
+                                  notificationText:
+                                      '${currentUserDisplayName} liked your message for ${widget!.communty?.name}',
+                                  notificationSound: 'default',
+                                  userRefs: [columnUserRecord.reference],
+                                  initialPageName: 'communityDetail',
+                                  parameterData: {
+                                    'communityRef': widget!.communty?.reference,
+                                  },
+                                );
+                              }
+                              logFirebaseEvent('Row_backend_call');
+
+                              await NotificationRecord.collection
+                                  .doc()
+                                  .set(createNotificationRecordData(
+                                    title:
+                                        '${currentUserDisplayName} liked your message for ${widget!.communty?.name}',
+                                    sentBy: currentUserReference,
+                                    user: columnUserRecord.reference,
+                                    notificationType: 'community',
+                                    sentAt: getCurrentTimestamp,
+                                    forAdmin: false,
+                                    seen: false,
+                                    community: widget!.communty?.reference,
+                                  ));
+                            }
+                          }
+                        } else {
+                          logFirebaseEvent('Row_show_snack_bar');
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'Please join the community to like this message.',
+                                style: TextStyle(
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.bold,
-                                  useGoogleFonts: !FlutterFlowTheme.of(context)
-                                      .bodyMediumIsCustom,
                                 ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).secondary,
+                            ),
+                          );
+                        }
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          Padding(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 4.0, 0.0),
+                            child: Builder(
+                              builder: (context) {
+                                if (widget!.message?.likedBy
+                                        ?.contains(currentUserReference) ??
+                                    false) {
+                                  return Icon(
+                                    Icons.favorite_sharp,
+                                    color: FlutterFlowTheme.of(context).primary,
+                                    size: 24.0,
+                                  );
+                                } else {
+                                  return Icon(
+                                    Icons.favorite_border_outlined,
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    size: 24.0,
+                                  );
+                                }
+                              },
+                            ),
                           ),
-                      ],
+                          if (widget!.message?.likedBy != null &&
+                              (widget!.message?.likedBy)!.isNotEmpty)
+                            Text(
+                              valueOrDefault<String>(
+                                widget!.message?.likedBy?.length?.toString(),
+                                '0',
+                              ),
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
+                                    color: FlutterFlowTheme.of(context)
+                                        .primaryText,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.bold,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
+                                  ),
+                            ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }

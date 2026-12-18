@@ -366,7 +366,7 @@ class _PotentialMatchesProfileWidgetState
                                   width: 18.0,
                                   height: 18.0,
                                   decoration: BoxDecoration(
-                                    color: FlutterFlowTheme.of(context).primary,
+                                    color: FlutterFlowTheme.of(context).accent4,
                                     shape: BoxShape.circle,
                                   ),
                                   alignment: AlignmentDirectional(1.0, -1.0),
@@ -2944,320 +2944,296 @@ class _PotentialMatchesProfileWidgetState
                           builder: (context) => Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 15.0, 0.0, 0.0),
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: [
-                                      Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            15.0, 0.0, 0.0, 0.0),
-                                        child: Container(
-                                          width:
-                                              MediaQuery.sizeOf(context).width *
-                                                  0.75,
-                                          height: 55.0,
-                                          decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .secondaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(40.0),
-                                            border: Border.all(
+                              if (widget!.userRef != currentUserReference)
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 15.0, 0.0, 0.0),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.max,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  15.0, 0.0, 0.0, 0.0),
+                                          child: Container(
+                                            width: MediaQuery.sizeOf(context)
+                                                    .width *
+                                                0.75,
+                                            height: 55.0,
+                                            decoration: BoxDecoration(
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .alternate,
-                                              width: 2.0,
+                                                      .secondaryBackground,
+                                              borderRadius:
+                                                  BorderRadius.circular(40.0),
+                                              border: Border.all(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .alternate,
+                                                width: 2.0,
+                                              ),
                                             ),
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.max,
-                                            children: [
-                                              Expanded(
-                                                child: Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          15.0, 0.0, 8.0, 0.0),
-                                                  child: TextFormField(
-                                                    controller: _model
-                                                        .newTextfeildTextController,
-                                                    focusNode: _model
-                                                        .newTextfeildFocusNode,
-                                                    autofocus: false,
-                                                    obscureText: false,
-                                                    decoration: InputDecoration(
-                                                      labelStyle:
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              children: [
+                                                Expanded(
+                                                  child: Padding(
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(15.0, 0.0,
+                                                                8.0, 0.0),
+                                                    child: TextFormField(
+                                                      controller: _model
+                                                          .newTextfeildTextController,
+                                                      focusNode: _model
+                                                          .newTextfeildFocusNode,
+                                                      autofocus: false,
+                                                      obscureText: false,
+                                                      decoration:
+                                                          InputDecoration(
+                                                        labelStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .override(
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMediumFamily,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primary,
+                                                                  fontSize:
+                                                                      12.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelMediumIsCustom,
+                                                                ),
+                                                        hintText:
+                                                            'say hi or wave ',
+                                                        hintStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .labelMedium
+                                                                .override(
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMediumFamily,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryText,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelMediumIsCustom,
+                                                                ),
+                                                        enabledBorder:
+                                                            InputBorder.none,
+                                                        focusedBorder:
+                                                            InputBorder.none,
+                                                        errorBorder:
+                                                            InputBorder.none,
+                                                        focusedErrorBorder:
+                                                            InputBorder.none,
+                                                      ),
+                                                      style:
                                                           FlutterFlowTheme.of(
                                                                   context)
-                                                              .labelMedium
+                                                              .bodyMedium
                                                               .override(
                                                                 fontFamily: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .labelMediumFamily,
+                                                                    .bodyMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .primary,
+                                                                    .primaryText,
                                                                 fontSize: 12.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 useGoogleFonts:
                                                                     !FlutterFlowTheme.of(
                                                                             context)
-                                                                        .labelMediumIsCustom,
+                                                                        .bodyMediumIsCustom,
                                                               ),
-                                                      hintText:
-                                                          'say hi or wave ',
-                                                      hintStyle:
+                                                      cursorColor:
                                                           FlutterFlowTheme.of(
                                                                   context)
-                                                              .labelMedium
-                                                              .override(
-                                                                fontFamily: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .labelMediumFamily,
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondaryText,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                useGoogleFonts:
-                                                                    !FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .labelMediumIsCustom,
-                                                              ),
-                                                      enabledBorder:
-                                                          InputBorder.none,
-                                                      focusedBorder:
-                                                          InputBorder.none,
-                                                      errorBorder:
-                                                          InputBorder.none,
-                                                      focusedErrorBorder:
-                                                          InputBorder.none,
+                                                              .primary,
+                                                      validator: _model
+                                                          .newTextfeildTextControllerValidator
+                                                          .asValidator(context),
                                                     ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          fontFamily:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMediumFamily,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryText,
-                                                          fontSize: 12.0,
-                                                          letterSpacing: 0.0,
-                                                          useGoogleFonts:
-                                                              !FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .bodyMediumIsCustom,
-                                                        ),
-                                                    cursorColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .primary,
-                                                    validator: _model
-                                                        .newTextfeildTextControllerValidator
-                                                        .asValidator(context),
                                                   ),
                                                 ),
-                                              ),
-                                              if (!(currentUserDocument
-                                                              ?.messageSent
-                                                              ?.toList() ??
-                                                          [])
-                                                      .contains(columnUserRecord
-                                                          .reference) &&
-                                                  !columnUserRecord.messageSent
-                                                      .contains(
-                                                          currentUserReference))
-                                                Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          0.0, 0.0, 12.0, 0.0),
-                                                  child: FlutterFlowIconButton(
-                                                    borderRadius: 30.0,
-                                                    buttonSize: 40.0,
-                                                    fillColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .primary,
-                                                    icon: Icon(
-                                                      Icons.send,
-                                                      color:
+                                                if (!(currentUserDocument
+                                                                ?.messageSent
+                                                                ?.toList() ??
+                                                            [])
+                                                        .contains(
+                                                            columnUserRecord
+                                                                .reference) &&
+                                                    !columnUserRecord
+                                                        .messageSent
+                                                        .contains(
+                                                            currentUserReference))
+                                                  Padding(
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(0.0, 0.0,
+                                                                12.0, 0.0),
+                                                    child:
+                                                        FlutterFlowIconButton(
+                                                      borderRadius: 30.0,
+                                                      buttonSize: 40.0,
+                                                      fillColor:
                                                           FlutterFlowTheme.of(
                                                                   context)
-                                                              .primaryText,
-                                                      size: 20.0,
-                                                    ),
-                                                    onPressed: () async {
-                                                      logFirebaseEvent(
-                                                          'POTENTIAL_MATCHES_PROFILE_send_ICN_ON_TA');
-                                                      if (_model.newTextfeildTextController
-                                                                  .text !=
-                                                              null &&
-                                                          _model.newTextfeildTextController
-                                                                  .text !=
-                                                              '') {
+                                                              .primary,
+                                                      icon: Icon(
+                                                        Icons.send,
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primaryText,
+                                                        size: 20.0,
+                                                      ),
+                                                      onPressed: () async {
                                                         logFirebaseEvent(
-                                                            'IconButton_backend_call');
-
-                                                        await currentUserReference!
-                                                            .update({
-                                                          ...mapToFirestore(
-                                                            {
-                                                              'messageSent':
-                                                                  FieldValue
-                                                                      .arrayUnion([
-                                                                columnUserRecord
-                                                                    .reference
-                                                              ]),
-                                                            },
-                                                          ),
-                                                        });
-                                                        if (widget!.throughUserProfile !=
+                                                            'POTENTIAL_MATCHES_PROFILE_send_ICN_ON_TA');
+                                                        if (_model.newTextfeildTextController
+                                                                    .text !=
                                                                 null &&
-                                                            widget!.throughUserProfile !=
+                                                            _model.newTextfeildTextController
+                                                                    .text !=
                                                                 '') {
                                                           logFirebaseEvent(
                                                               'IconButton_backend_call');
 
                                                           await currentUserReference!
-                                                              .update(
-                                                                  createUserRecordData(
-                                                            todayPotential:
-                                                                true,
-                                                          ));
-                                                        }
-                                                        logFirebaseEvent(
-                                                            'IconButton_backend_call');
-
-                                                        var chatRecordReference =
-                                                            ChatRecord
-                                                                .collection
-                                                                .doc();
-                                                        await chatRecordReference
-                                                            .set(
-                                                                createChatRecordData(
-                                                          userA:
-                                                              currentUserReference,
-                                                          userB:
-                                                              columnUserRecord
-                                                                  .reference,
-                                                          lastMessage: _model
-                                                              .newTextfeildTextController
-                                                              .text,
-                                                          lastmessageTime:
-                                                              getCurrentTimestamp,
-                                                          isRequested: true,
-                                                        ));
-                                                        _model.chat = ChatRecord
-                                                            .getDocumentFromData(
-                                                                createChatRecordData(
-                                                                  userA:
-                                                                      currentUserReference,
-                                                                  userB: columnUserRecord
-                                                                      .reference,
-                                                                  lastMessage:
-                                                                      _model
-                                                                          .newTextfeildTextController
-                                                                          .text,
-                                                                  lastmessageTime:
-                                                                      getCurrentTimestamp,
-                                                                  isRequested:
-                                                                      true,
-                                                                ),
-                                                                chatRecordReference);
-                                                        if (columnUserRecord
-                                                            .isNotificationEnabled) {
-                                                          logFirebaseEvent(
-                                                              'IconButton_trigger_push_notification');
-                                                          triggerPushNotification(
-                                                            notificationTitle:
-                                                                'Someone has reached out',
-                                                            notificationText:
-                                                                '${currentUserDisplayName} wants to connect',
-                                                            notificationSound:
-                                                                'default',
-                                                            userRefs: [
-                                                              widget!.userRef!
-                                                            ],
-                                                            initialPageName:
-                                                                'chatRequest',
-                                                            parameterData: {
-                                                              'chatRef': _model
-                                                                  .chat
-                                                                  ?.reference,
-                                                            },
-                                                          );
-                                                        }
-                                                        logFirebaseEvent(
-                                                            'IconButton_backend_call');
-
-                                                        await NotificationRecord
-                                                            .collection
-                                                            .doc()
-                                                            .set({
-                                                          ...createNotificationRecordData(
-                                                            title:
-                                                                '${currentUserDisplayName} wants to connect',
-                                                            sentBy:
-                                                                currentUserReference,
-                                                            user:
-                                                                widget!.userRef,
-                                                            notificationType:
-                                                                'request',
-                                                            chat: _model.chat
-                                                                ?.reference,
-                                                            seen: false,
-                                                          ),
-                                                          ...mapToFirestore(
-                                                            {
-                                                              'sent_at': FieldValue
-                                                                  .serverTimestamp(),
-                                                            },
-                                                          ),
-                                                        });
-                                                        logFirebaseEvent(
-                                                            'IconButton_show_snack_bar');
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              'You have sent a message',
-                                                              style: TextStyle(
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
-                                                              ),
+                                                              .update({
+                                                            ...mapToFirestore(
+                                                              {
+                                                                'messageSent':
+                                                                    FieldValue
+                                                                        .arrayUnion([
+                                                                  columnUserRecord
+                                                                      .reference
+                                                                ]),
+                                                              },
                                                             ),
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    4000),
-                                                            backgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondary,
-                                                          ),
-                                                        );
-                                                        logFirebaseEvent(
-                                                            'IconButton_navigate_to');
+                                                          });
+                                                          if (widget!.throughUserProfile !=
+                                                                  null &&
+                                                              widget!.throughUserProfile !=
+                                                                  '') {
+                                                            logFirebaseEvent(
+                                                                'IconButton_backend_call');
 
-                                                        context.pushNamed(
-                                                            PotentialConnectionsWidget
-                                                                .routeName);
-                                                      } else {
-                                                        if (_model.newTextfeildTextController
-                                                                    .text ==
-                                                                null ||
-                                                            _model.newTextfeildTextController
-                                                                    .text ==
-                                                                '') {
+                                                            await currentUserReference!
+                                                                .update(
+                                                                    createUserRecordData(
+                                                              todayPotential:
+                                                                  true,
+                                                            ));
+                                                          }
+                                                          logFirebaseEvent(
+                                                              'IconButton_backend_call');
+
+                                                          var chatRecordReference =
+                                                              ChatRecord
+                                                                  .collection
+                                                                  .doc();
+                                                          await chatRecordReference
+                                                              .set(
+                                                                  createChatRecordData(
+                                                            userA:
+                                                                currentUserReference,
+                                                            userB:
+                                                                columnUserRecord
+                                                                    .reference,
+                                                            lastMessage: _model
+                                                                .newTextfeildTextController
+                                                                .text,
+                                                            lastmessageTime:
+                                                                getCurrentTimestamp,
+                                                            isRequested: true,
+                                                          ));
+                                                          _model.chat = ChatRecord
+                                                              .getDocumentFromData(
+                                                                  createChatRecordData(
+                                                                    userA:
+                                                                        currentUserReference,
+                                                                    userB: columnUserRecord
+                                                                        .reference,
+                                                                    lastMessage:
+                                                                        _model
+                                                                            .newTextfeildTextController
+                                                                            .text,
+                                                                    lastmessageTime:
+                                                                        getCurrentTimestamp,
+                                                                    isRequested:
+                                                                        true,
+                                                                  ),
+                                                                  chatRecordReference);
+                                                          if (columnUserRecord
+                                                              .isNotificationEnabled) {
+                                                            logFirebaseEvent(
+                                                                'IconButton_trigger_push_notification');
+                                                            triggerPushNotification(
+                                                              notificationTitle:
+                                                                  'Someone has reached out',
+                                                              notificationText:
+                                                                  '${currentUserDisplayName} wants to connect',
+                                                              notificationSound:
+                                                                  'default',
+                                                              userRefs: [
+                                                                widget!.userRef!
+                                                              ],
+                                                              initialPageName:
+                                                                  'chatRequest',
+                                                              parameterData: {
+                                                                'chatRef': _model
+                                                                    .chat
+                                                                    ?.reference,
+                                                              },
+                                                            );
+                                                          }
+                                                          logFirebaseEvent(
+                                                              'IconButton_backend_call');
+
+                                                          await NotificationRecord
+                                                              .collection
+                                                              .doc()
+                                                              .set({
+                                                            ...createNotificationRecordData(
+                                                              title:
+                                                                  '${currentUserDisplayName} wants to connect',
+                                                              sentBy:
+                                                                  currentUserReference,
+                                                              user: widget!
+                                                                  .userRef,
+                                                              notificationType:
+                                                                  'request',
+                                                              chat: _model.chat
+                                                                  ?.reference,
+                                                              seen: false,
+                                                            ),
+                                                            ...mapToFirestore(
+                                                              {
+                                                                'sent_at':
+                                                                    FieldValue
+                                                                        .serverTimestamp(),
+                                                              },
+                                                            ),
+                                                          });
                                                           logFirebaseEvent(
                                                               'IconButton_show_snack_bar');
                                                           ScaffoldMessenger.of(
@@ -3265,7 +3241,140 @@ class _PotentialMatchesProfileWidgetState
                                                               .showSnackBar(
                                                             SnackBar(
                                                               content: Text(
-                                                                'Please write a message',
+                                                                'You have sent a message',
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondary,
+                                                            ),
+                                                          );
+                                                          logFirebaseEvent(
+                                                              'IconButton_navigate_to');
+
+                                                          context.pushNamed(
+                                                              PotentialConnectionsWidget
+                                                                  .routeName);
+                                                        } else {
+                                                          if (_model.newTextfeildTextController
+                                                                      .text ==
+                                                                  null ||
+                                                              _model.newTextfeildTextController
+                                                                      .text ==
+                                                                  '') {
+                                                            logFirebaseEvent(
+                                                                'IconButton_show_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  'Please write a message',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                  ),
+                                                                ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        4000),
+                                                                backgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .secondary,
+                                                              ),
+                                                            );
+                                                          } else {
+                                                            logFirebaseEvent(
+                                                                'IconButton_show_snack_bar');
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  'You\'ve already reached out',
+                                                                  style:
+                                                                      TextStyle(
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                  ),
+                                                                ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        4000),
+                                                                backgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .secondary,
+                                                              ),
+                                                            );
+                                                          }
+                                                        }
+
+                                                        safeSetState(() {});
+                                                      },
+                                                    ),
+                                                  ),
+                                                if ((currentUserDocument
+                                                                ?.messageSent
+                                                                ?.toList() ??
+                                                            [])
+                                                        .contains(
+                                                            columnUserRecord
+                                                                .reference) ||
+                                                    columnUserRecord.messageSent
+                                                        .contains(
+                                                            currentUserReference))
+                                                  Padding(
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(0.0, 0.0,
+                                                                12.0, 0.0),
+                                                    child:
+                                                        FlutterFlowIconButton(
+                                                      borderRadius: 30.0,
+                                                      buttonSize: 40.0,
+                                                      fillColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .warning,
+                                                      icon: Icon(
+                                                        Icons.send,
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .secondaryBackground,
+                                                        size: 20.0,
+                                                      ),
+                                                      onPressed: () async {
+                                                        logFirebaseEvent(
+                                                            'POTENTIAL_MATCHES_PROFILE_send_ICN_ON_TA');
+                                                        if ((currentUserDocument
+                                                                    ?.messageSent
+                                                                    ?.toList() ??
+                                                                [])
+                                                            .contains(
+                                                                columnUserRecord
+                                                                    .reference)) {
+                                                          logFirebaseEvent(
+                                                              'IconButton_show_snack_bar');
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                'You\'ve already reached out to this profile',
                                                                 style:
                                                                     TextStyle(
                                                                   color: FlutterFlowTheme.of(
@@ -3290,7 +3399,7 @@ class _PotentialMatchesProfileWidgetState
                                                               .showSnackBar(
                                                             SnackBar(
                                                               content: Text(
-                                                                'You\'ve already reached out',
+                                                                'This profile has already reached out to you - check your Chat Requests',
                                                                 style:
                                                                     TextStyle(
                                                                   color: FlutterFlowTheme.of(
@@ -3308,423 +3417,334 @@ class _PotentialMatchesProfileWidgetState
                                                             ),
                                                           );
                                                         }
-                                                      }
-
-                                                      safeSetState(() {});
-                                                    },
-                                                  ),
-                                                ),
-                                              if ((currentUserDocument
-                                                              ?.messageSent
-                                                              ?.toList() ??
-                                                          [])
-                                                      .contains(columnUserRecord
-                                                          .reference) ||
-                                                  columnUserRecord.messageSent
-                                                      .contains(
-                                                          currentUserReference))
-                                                Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          0.0, 0.0, 12.0, 0.0),
-                                                  child: FlutterFlowIconButton(
-                                                    borderRadius: 30.0,
-                                                    buttonSize: 40.0,
-                                                    fillColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .warning,
-                                                    icon: Icon(
-                                                      Icons.send,
-                                                      color: FlutterFlowTheme
-                                                              .of(context)
-                                                          .secondaryBackground,
-                                                      size: 20.0,
+                                                      },
                                                     ),
-                                                    onPressed: () async {
-                                                      logFirebaseEvent(
-                                                          'POTENTIAL_MATCHES_PROFILE_send_ICN_ON_TA');
-                                                      if ((currentUserDocument
-                                                                  ?.messageSent
-                                                                  ?.toList() ??
-                                                              [])
-                                                          .contains(
-                                                              columnUserRecord
-                                                                  .reference)) {
-                                                        logFirebaseEvent(
-                                                            'IconButton_show_snack_bar');
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              'You\'ve already reached out to this profile',
-                                                              style: TextStyle(
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
-                                                              ),
-                                                            ),
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    4000),
-                                                            backgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondary,
-                                                          ),
-                                                        );
-                                                      } else {
-                                                        logFirebaseEvent(
-                                                            'IconButton_show_snack_bar');
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                          SnackBar(
-                                                            content: Text(
-                                                              'This profile has already reached out to you - check your Chat Requests',
-                                                              style: TextStyle(
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primaryText,
-                                                              ),
-                                                            ),
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    4000),
-                                                            backgroundColor:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondary,
-                                                          ),
-                                                        );
-                                                      }
-                                                    },
                                                   ),
-                                                ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                      if (!(currentUserDocument?.messageSent
-                                                      ?.toList() ??
-                                                  [])
-                                              .contains(
-                                                  columnUserRecord.reference) &&
-                                          !columnUserRecord.messageSent
-                                              .contains(currentUserReference))
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  10.0, 0.0, 0.0, 0.0),
-                                          child: InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              logFirebaseEvent(
-                                                  'POTENTIAL_MATCHES_PROFILE_Container_2phd');
-                                              if (!(currentUserDocument
-                                                          ?.messageSent
-                                                          ?.toList() ??
-                                                      [])
-                                                  .contains(columnUserRecord
-                                                      .reference)) {
+                                        if (!(currentUserDocument?.messageSent
+                                                        ?.toList() ??
+                                                    [])
+                                                .contains(columnUserRecord
+                                                    .reference) &&
+                                            !columnUserRecord.messageSent
+                                                .contains(currentUserReference))
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    10.0, 0.0, 0.0, 0.0),
+                                            child: InkWell(
+                                              splashColor: Colors.transparent,
+                                              focusColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
+                                              onTap: () async {
                                                 logFirebaseEvent(
-                                                    'Container_backend_call');
-
-                                                await currentUserReference!
-                                                    .update({
-                                                  ...mapToFirestore(
-                                                    {
-                                                      'messageSent': FieldValue
-                                                          .arrayUnion([
-                                                        columnUserRecord
-                                                            .reference
-                                                      ]),
-                                                    },
-                                                  ),
-                                                });
-                                                if (widget!.throughUserProfile !=
-                                                        null &&
-                                                    widget!.throughUserProfile !=
-                                                        '') {
+                                                    'POTENTIAL_MATCHES_PROFILE_Container_2phd');
+                                                if (!(currentUserDocument
+                                                            ?.messageSent
+                                                            ?.toList() ??
+                                                        [])
+                                                    .contains(columnUserRecord
+                                                        .reference)) {
                                                   logFirebaseEvent(
                                                       'Container_backend_call');
 
                                                   await currentUserReference!
-                                                      .update(
-                                                          createUserRecordData(
-                                                    todayPotential: true,
-                                                  ));
-                                                }
-                                                logFirebaseEvent(
-                                                    'Container_backend_call');
+                                                      .update({
+                                                    ...mapToFirestore(
+                                                      {
+                                                        'messageSent':
+                                                            FieldValue
+                                                                .arrayUnion([
+                                                          columnUserRecord
+                                                              .reference
+                                                        ]),
+                                                      },
+                                                    ),
+                                                  });
+                                                  if (widget!.throughUserProfile !=
+                                                          null &&
+                                                      widget!.throughUserProfile !=
+                                                          '') {
+                                                    logFirebaseEvent(
+                                                        'Container_backend_call');
 
-                                                var chatRecordReference =
-                                                    ChatRecord.collection.doc();
-                                                await chatRecordReference
-                                                    .set(createChatRecordData(
-                                                  userA: currentUserReference,
-                                                  userB: columnUserRecord
-                                                      .reference,
-                                                  lastMessage:
-                                                      '${currentUserDisplayName} sent you a wave',
-                                                  lastmessageTime:
-                                                      getCurrentTimestamp,
-                                                  isRequested: true,
-                                                ));
-                                                _model.message = ChatRecord
-                                                    .getDocumentFromData(
-                                                        createChatRecordData(
-                                                          userA:
-                                                              currentUserReference,
-                                                          userB:
-                                                              columnUserRecord
-                                                                  .reference,
-                                                          lastMessage:
-                                                              '${currentUserDisplayName} sent you a wave',
-                                                          lastmessageTime:
-                                                              getCurrentTimestamp,
-                                                          isRequested: true,
-                                                        ),
-                                                        chatRecordReference);
-                                                if (columnUserRecord
-                                                    .isNotificationEnabled) {
+                                                    await currentUserReference!
+                                                        .update(
+                                                            createUserRecordData(
+                                                      todayPotential: true,
+                                                    ));
+                                                  }
                                                   logFirebaseEvent(
-                                                      'Container_trigger_push_notification');
-                                                  triggerPushNotification(
-                                                    notificationTitle:
-                                                        'Someone has reached out',
-                                                    notificationText:
-                                                        '${currentUserDisplayName} wants to connect',
-                                                    notificationSound:
-                                                        'default',
-                                                    userRefs: [
-                                                      columnUserRecord.reference
-                                                    ],
-                                                    initialPageName:
-                                                        'chatRequest',
-                                                    parameterData: {
-                                                      'chatRef': _model
+                                                      'Container_backend_call');
+
+                                                  var chatRecordReference =
+                                                      ChatRecord.collection
+                                                          .doc();
+                                                  await chatRecordReference
+                                                      .set(createChatRecordData(
+                                                    userA: currentUserReference,
+                                                    userB: columnUserRecord
+                                                        .reference,
+                                                    lastMessage:
+                                                        '${currentUserDisplayName} sent you a wave',
+                                                    lastmessageTime:
+                                                        getCurrentTimestamp,
+                                                    isRequested: true,
+                                                  ));
+                                                  _model.message = ChatRecord
+                                                      .getDocumentFromData(
+                                                          createChatRecordData(
+                                                            userA:
+                                                                currentUserReference,
+                                                            userB:
+                                                                columnUserRecord
+                                                                    .reference,
+                                                            lastMessage:
+                                                                '${currentUserDisplayName} sent you a wave',
+                                                            lastmessageTime:
+                                                                getCurrentTimestamp,
+                                                            isRequested: true,
+                                                          ),
+                                                          chatRecordReference);
+                                                  if (columnUserRecord
+                                                      .isNotificationEnabled) {
+                                                    logFirebaseEvent(
+                                                        'Container_trigger_push_notification');
+                                                    triggerPushNotification(
+                                                      notificationTitle:
+                                                          'Someone has reached out',
+                                                      notificationText:
+                                                          '${currentUserDisplayName} wants to connect',
+                                                      notificationSound:
+                                                          'default',
+                                                      userRefs: [
+                                                        columnUserRecord
+                                                            .reference
+                                                      ],
+                                                      initialPageName:
+                                                          'chatRequest',
+                                                      parameterData: {
+                                                        'chatRef': _model
+                                                            .message?.reference,
+                                                      },
+                                                    );
+                                                  }
+                                                  logFirebaseEvent(
+                                                      'Container_backend_call');
+
+                                                  await NotificationRecord
+                                                      .collection
+                                                      .doc()
+                                                      .set({
+                                                    ...createNotificationRecordData(
+                                                      title:
+                                                          '${currentUserDisplayName} wants to connect',
+                                                      sentBy:
+                                                          currentUserReference,
+                                                      user: widget!.userRef,
+                                                      notificationType:
+                                                          'request',
+                                                      chat: _model
                                                           .message?.reference,
+                                                      seen: false,
+                                                    ),
+                                                    ...mapToFirestore(
+                                                      {
+                                                        'sent_at': FieldValue
+                                                            .serverTimestamp(),
+                                                      },
+                                                    ),
+                                                  });
+                                                  logFirebaseEvent(
+                                                      'Container_navigate_to');
+
+                                                  context.pushNamed(
+                                                    PotentialConnectionsWidget
+                                                        .routeName,
+                                                    extra: <String, dynamic>{
+                                                      '__transition_info__':
+                                                          TransitionInfo(
+                                                        hasTransition: true,
+                                                        transitionType:
+                                                            PageTransitionType
+                                                                .fade,
+                                                        duration: Duration(
+                                                            milliseconds: 0),
+                                                      ),
                                                     },
                                                   );
-                                                }
-                                                logFirebaseEvent(
-                                                    'Container_backend_call');
 
-                                                await NotificationRecord
-                                                    .collection
-                                                    .doc()
-                                                    .set({
-                                                  ...createNotificationRecordData(
-                                                    title:
-                                                        '${currentUserDisplayName} wants to connect',
-                                                    sentBy:
-                                                        currentUserReference,
-                                                    user: widget!.userRef,
-                                                    notificationType: 'request',
-                                                    chat: _model
-                                                        .message?.reference,
-                                                    seen: false,
-                                                  ),
-                                                  ...mapToFirestore(
-                                                    {
-                                                      'sent_at': FieldValue
-                                                          .serverTimestamp(),
-                                                    },
-                                                  ),
-                                                });
-                                                logFirebaseEvent(
-                                                    'Container_navigate_to');
-
-                                                context.pushNamed(
-                                                  PotentialConnectionsWidget
-                                                      .routeName,
-                                                  extra: <String, dynamic>{
-                                                    '__transition_info__':
-                                                        TransitionInfo(
-                                                      hasTransition: true,
-                                                      transitionType:
-                                                          PageTransitionType
-                                                              .fade,
+                                                  logFirebaseEvent(
+                                                      'Container_show_snack_bar');
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'You have waved ',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
+                                                      ),
                                                       duration: Duration(
-                                                          milliseconds: 0),
+                                                          milliseconds: 2000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
                                                     ),
-                                                  },
-                                                );
-
-                                                logFirebaseEvent(
-                                                    'Container_show_snack_bar');
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'You have waved ',
-                                                      style: TextStyle(
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
+                                                  );
+                                                } else {
+                                                  logFirebaseEvent(
+                                                      'Container_show_snack_bar');
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'You\'ve already reached out to this profile',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
                                                       ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
                                                     ),
-                                                    duration: Duration(
-                                                        milliseconds: 2000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondary,
-                                                  ),
-                                                );
-                                              } else {
-                                                logFirebaseEvent(
-                                                    'Container_show_snack_bar');
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'You\'ve already reached out to this profile',
-                                                      style: TextStyle(
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                      ),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondary,
-                                                  ),
-                                                );
-                                              }
+                                                  );
+                                                }
 
-                                              safeSetState(() {});
-                                            },
-                                            child: Container(
-                                              width: 40.0,
-                                              height: 40.0,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondary,
-                                                shape: BoxShape.circle,
-                                                border: Border.all(
+                                                safeSetState(() {});
+                                              },
+                                              child: Container(
+                                                width: 40.0,
+                                                height: 40.0,
+                                                decoration: BoxDecoration(
                                                   color: FlutterFlowTheme.of(
                                                           context)
                                                       .secondary,
-                                                  width: 2.5,
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .secondary,
+                                                    width: 2.5,
+                                                  ),
+                                                ),
+                                                child: Icon(
+                                                  Icons.waving_hand,
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .accent1,
+                                                  size: 20.0,
                                                 ),
                                               ),
-                                              child: Icon(
-                                                Icons.waving_hand,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .accent1,
-                                                size: 20.0,
+                                            ),
+                                          ),
+                                        if ((currentUserDocument?.messageSent
+                                                        ?.toList() ??
+                                                    [])
+                                                .contains(columnUserRecord
+                                                    .reference) ||
+                                            columnUserRecord.messageSent
+                                                .contains(currentUserReference))
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    10.0, 0.0, 0.0, 0.0),
+                                            child: InkWell(
+                                              splashColor: Colors.transparent,
+                                              focusColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
+                                              onTap: () async {
+                                                logFirebaseEvent(
+                                                    'POTENTIAL_MATCHES_PROFILE_Container_736o');
+                                                if ((currentUserDocument
+                                                            ?.messageSent
+                                                            ?.toList() ??
+                                                        [])
+                                                    .contains(columnUserRecord
+                                                        .reference)) {
+                                                  logFirebaseEvent(
+                                                      'Container_show_snack_bar');
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'You\'ve already reached out to this profile',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
+                                                    ),
+                                                  );
+                                                } else {
+                                                  logFirebaseEvent(
+                                                      'Container_show_snack_bar');
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'This profile has already reached out to you - check your Chat Requests',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                              child: Container(
+                                                width: 40.0,
+                                                height: 40.0,
+                                                decoration: BoxDecoration(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .warning,
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: Icon(
+                                                  Icons.waving_hand,
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .secondaryBackground,
+                                                  size: 20.0,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      if ((currentUserDocument?.messageSent
-                                                      ?.toList() ??
-                                                  [])
-                                              .contains(
-                                                  columnUserRecord.reference) ||
-                                          columnUserRecord.messageSent
-                                              .contains(currentUserReference))
-                                        Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  10.0, 0.0, 0.0, 0.0),
-                                          child: InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              logFirebaseEvent(
-                                                  'POTENTIAL_MATCHES_PROFILE_Container_736o');
-                                              if ((currentUserDocument
-                                                          ?.messageSent
-                                                          ?.toList() ??
-                                                      [])
-                                                  .contains(columnUserRecord
-                                                      .reference)) {
-                                                logFirebaseEvent(
-                                                    'Container_show_snack_bar');
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'You\'ve already reached out to this profile',
-                                                      style: TextStyle(
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                      ),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondary,
-                                                  ),
-                                                );
-                                              } else {
-                                                logFirebaseEvent(
-                                                    'Container_show_snack_bar');
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                  SnackBar(
-                                                    content: Text(
-                                                      'This profile has already reached out to you - check your Chat Requests',
-                                                      style: TextStyle(
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primaryText,
-                                                      ),
-                                                    ),
-                                                    duration: Duration(
-                                                        milliseconds: 4000),
-                                                    backgroundColor:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .secondary,
-                                                  ),
-                                                );
-                                              }
-                                            },
-                                            child: Container(
-                                              width: 40.0,
-                                              height: 40.0,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .warning,
-                                                shape: BoxShape.circle,
-                                              ),
-                                              child: Icon(
-                                                Icons.waving_hand,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .secondaryBackground,
-                                                size: 20.0,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                         ),

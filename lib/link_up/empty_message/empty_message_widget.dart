@@ -50,12 +50,12 @@ class _EmptyMessageWidgetState extends State<EmptyMessageWidget> {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(0.0),
+          borderRadius: BorderRadius.circular(16.0),
         ),
         child: Padding(
           padding: EdgeInsets.all(20.0),
           child: Text(
-            widget!.title!,
+            valueOrDefault<String>(widget!.title, ''),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,

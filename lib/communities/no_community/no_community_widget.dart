@@ -43,14 +43,14 @@ class _NoCommunityWidgetState extends State<NoCommunityWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(15.0, 30.0, 15.0, 30.0),
+      padding: EdgeInsets.all(16.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 30.0),
+            padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 20.0),
             child: Container(
               width: 60.0,
               height: 60.0,
@@ -121,7 +121,7 @@ class _NoCommunityWidgetState extends State<NoCommunityWidget> {
                 borderSide: BorderSide(
                   color: FlutterFlowTheme.of(context).primary,
                 ),
-                borderRadius: BorderRadius.circular(40.0),
+                borderRadius: BorderRadius.circular(16.0),
               ),
             ),
           ),

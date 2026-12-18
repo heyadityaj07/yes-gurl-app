@@ -314,7 +314,7 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
                                 : '',
                           ),
                         ),
-                        borderRadius: BorderRadius.circular(14.0),
+                        borderRadius: BorderRadius.circular(16.0),
                         border: Border.all(
                           color: FlutterFlowTheme.of(context).secondaryText,
                         ),
@@ -381,28 +381,28 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
                             color: FlutterFlowTheme.of(context).alternate,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).primary,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         contentPadding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
@@ -456,28 +456,28 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
                             color: FlutterFlowTheme.of(context).alternate,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).primary,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         contentPadding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
@@ -489,6 +489,7 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
                             useGoogleFonts: !FlutterFlowTheme.of(context)
                                 .bodyMediumIsCustom,
                           ),
+                      maxLines: 5,
                       maxLength: 150,
                       maxLengthEnforcement: MaxLengthEnforcement.enforced,
                       validator: _model.descriptionTextControllerValidator
@@ -664,7 +665,7 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
 
                             await _model.community!.reference
                                 .update(createCommunityRecordData(
-                              communityId: _model.community?.reference.id,
+                              communityId: _model.community?.reference?.id,
                             ));
                             logFirebaseEvent('Button_backend_call');
 
@@ -702,7 +703,7 @@ class _CommunitiesCreateWidgetState extends State<CommunitiesCreateWidget>
                                 .titleSmallIsCustom,
                           ),
                       elevation: 0.0,
-                      borderRadius: BorderRadius.circular(25.0),
+                      borderRadius: BorderRadius.circular(16.0),
                       disabledColor: FlutterFlowTheme.of(context).warning,
                     ),
                   ).animateOnPageLoad(

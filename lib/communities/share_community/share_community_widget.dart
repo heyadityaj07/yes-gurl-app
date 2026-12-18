@@ -17,6 +17,7 @@ import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -792,31 +793,6 @@ class _ShareCommunityWidgetState extends State<ShareCommunityWidget>
                                                                                   mainAxisAlignment: MainAxisAlignment.center,
                                                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                                                   children: [
-                                                                                    if (false && (containerVarItem.lastMessageuserRef != currentUserReference))
-                                                                                      Align(
-                                                                                        alignment: AlignmentDirectional(1.0, -1.0),
-                                                                                        child: FFButtonWidget(
-                                                                                          onPressed: () {
-                                                                                            print('Button pressed ...');
-                                                                                          },
-                                                                                          text: 'your go',
-                                                                                          options: FFButtonOptions(
-                                                                                            height: 20.0,
-                                                                                            padding: EdgeInsets.all(10.0),
-                                                                                            iconPadding: EdgeInsets.all(0.0),
-                                                                                            color: FlutterFlowTheme.of(context).primary,
-                                                                                            textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                                                                                                  fontFamily: FlutterFlowTheme.of(context).titleSmallFamily,
-                                                                                                  color: FlutterFlowTheme.of(context).primaryText,
-                                                                                                  fontSize: 10.0,
-                                                                                                  letterSpacing: 0.0,
-                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).titleSmallIsCustom,
-                                                                                                ),
-                                                                                            borderRadius: BorderRadius.circular(40.0),
-                                                                                          ),
-                                                                                          showLoadingIndicator: false,
-                                                                                        ),
-                                                                                      ),
                                                                                     if ((columnCommunityRecord.reference != null) && !(containerVarItem.blockBy.isNotEmpty))
                                                                                       Align(
                                                                                         alignment: AlignmentDirectional(1.0, -1.0),
@@ -824,50 +800,74 @@ class _ShareCommunityWidgetState extends State<ShareCommunityWidget>
                                                                                           builder: (context) => FFButtonWidget(
                                                                                             onPressed: () async {
                                                                                               logFirebaseEvent('SHARE_COMMUNITY_Button_b08zxfg7_ON_TAP');
-                                                                                              if ((columnUserRecord.isDeactivated == false) && !columnCommunityRecord.invitedUsers.contains(containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA)) {
-                                                                                                logFirebaseEvent('Button_backend_call');
-
-                                                                                                await ChatMessageRecord.collection.doc().set(createChatMessageRecordData(
-                                                                                                      textTime: getCurrentTimestamp,
-                                                                                                      userRef: currentUserReference,
-                                                                                                      chatRef: containerVarItem.reference,
-                                                                                                      eventImage: columnCommunityRecord.communityImage,
-                                                                                                      chatText: 'Join ${columnCommunityRecord.name}',
-                                                                                                      community: widget!.community,
-                                                                                                      isseen: false,
-                                                                                                      recieverRef: containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA,
-                                                                                                    ));
-                                                                                                logFirebaseEvent('Button_backend_call');
-
-                                                                                                await containerVarItem.reference.update(createChatRecordData(
-                                                                                                  lastMessage: 'sent invitation',
-                                                                                                  lastmessageTime: getCurrentTimestamp,
-                                                                                                  lastMessageuserRef: currentUserReference,
-                                                                                                ));
-                                                                                                logFirebaseEvent('Button_backend_call');
-
-                                                                                                await widget!.community!.update({
-                                                                                                  ...mapToFirestore(
-                                                                                                    {
-                                                                                                      'invited_users': FieldValue.arrayUnion([
-                                                                                                        containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA
-                                                                                                      ]),
-                                                                                                    },
-                                                                                                  ),
-                                                                                                });
-                                                                                                logFirebaseEvent('Button_show_snack_bar');
-                                                                                                ScaffoldMessenger.of(context).showSnackBar(
-                                                                                                  SnackBar(
-                                                                                                    content: Text(
-                                                                                                      'community sent successfully',
-                                                                                                      style: TextStyle(
-                                                                                                        color: FlutterFlowTheme.of(context).secondaryBackground,
-                                                                                                      ),
-                                                                                                    ),
-                                                                                                    duration: Duration(milliseconds: 4000),
-                                                                                                    backgroundColor: FlutterFlowTheme.of(context).primary,
+                                                                                              if ((columnUserRecord.isDeactivated == false) && !columnCommunityRecord.invitedUsers.contains(containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA) && (columnCommunityRecord.createdBy != (containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA))) {
+                                                                                                logFirebaseEvent('Button_firestore_query');
+                                                                                                _model.existingMembers = await queryMembersRecordOnce(
+                                                                                                  parent: widget!.community,
+                                                                                                  queryBuilder: (membersRecord) => membersRecord.where(
+                                                                                                    'user_ref',
+                                                                                                    isEqualTo: containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA,
                                                                                                   ),
                                                                                                 );
+                                                                                                if (((_model.existingMembers!).toList().length > 0)!) {
+                                                                                                  logFirebaseEvent('Button_show_snack_bar');
+                                                                                                  ScaffoldMessenger.of(context).showSnackBar(
+                                                                                                    SnackBar(
+                                                                                                      content: Text(
+                                                                                                        'This person is already a community member',
+                                                                                                        style: TextStyle(
+                                                                                                          color: Color(0x00000000),
+                                                                                                        ),
+                                                                                                      ),
+                                                                                                      duration: Duration(milliseconds: 4000),
+                                                                                                      backgroundColor: FlutterFlowTheme.of(context).primary,
+                                                                                                    ),
+                                                                                                  );
+                                                                                                } else {
+                                                                                                  logFirebaseEvent('Button_backend_call');
+
+                                                                                                  await ChatMessageRecord.collection.doc().set(createChatMessageRecordData(
+                                                                                                        textTime: getCurrentTimestamp,
+                                                                                                        userRef: currentUserReference,
+                                                                                                        chatRef: containerVarItem.reference,
+                                                                                                        eventImage: columnCommunityRecord.communityImage,
+                                                                                                        chatText: 'Join ${columnCommunityRecord.name}',
+                                                                                                        community: widget!.community,
+                                                                                                        isseen: false,
+                                                                                                        recieverRef: containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA,
+                                                                                                      ));
+                                                                                                  logFirebaseEvent('Button_backend_call');
+
+                                                                                                  await containerVarItem.reference.update(createChatRecordData(
+                                                                                                    lastMessage: 'sent invitation',
+                                                                                                    lastmessageTime: getCurrentTimestamp,
+                                                                                                    lastMessageuserRef: currentUserReference,
+                                                                                                  ));
+                                                                                                  logFirebaseEvent('Button_backend_call');
+
+                                                                                                  await widget!.community!.update({
+                                                                                                    ...mapToFirestore(
+                                                                                                      {
+                                                                                                        'invited_users': FieldValue.arrayUnion([
+                                                                                                          containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA
+                                                                                                        ]),
+                                                                                                      },
+                                                                                                    ),
+                                                                                                  });
+                                                                                                  logFirebaseEvent('Button_show_snack_bar');
+                                                                                                  ScaffoldMessenger.of(context).showSnackBar(
+                                                                                                    SnackBar(
+                                                                                                      content: Text(
+                                                                                                        'community sent successfully',
+                                                                                                        style: TextStyle(
+                                                                                                          color: FlutterFlowTheme.of(context).secondaryBackground,
+                                                                                                        ),
+                                                                                                      ),
+                                                                                                      duration: Duration(milliseconds: 4000),
+                                                                                                      backgroundColor: FlutterFlowTheme.of(context).primary,
+                                                                                                    ),
+                                                                                                  );
+                                                                                                }
                                                                                               } else {
                                                                                                 if (columnUserRecord.isDeactivated == true) {
                                                                                                   logFirebaseEvent('Button_alert_dialog');
@@ -893,6 +893,8 @@ class _ShareCommunityWidgetState extends State<ShareCommunityWidget>
                                                                                                   );
                                                                                                 }
                                                                                               }
+
+                                                                                              safeSetState(() {});
                                                                                             },
                                                                                             text: !columnCommunityRecord.invitedUsers.contains(containerVarItem.userA == currentUserReference ? containerVarItem.userB : containerVarItem.userA) ? 'send' : 'sent',
                                                                                             options: FFButtonOptions(

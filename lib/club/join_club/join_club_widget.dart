@@ -63,6 +63,12 @@ class _JoinClubWidgetState extends State<JoinClubWidget>
           );
         }(),
       );
+      logFirebaseEvent('joinClub_custom_action');
+      unawaited(
+        () async {
+          _model.price = await actions.getClubPrice();
+        }(),
+      );
       logFirebaseEvent('joinClub_firestore_query');
       _model.clubFeature = await queryClubFeaturesRecordOnce(
         singleRecord: true,
@@ -357,8 +363,7 @@ class _JoinClubWidgetState extends State<JoinClubWidget>
                               children: [
                                 Text(
                                   valueOrDefault<String>(
-                                    revenue_cat.pricePerMonthString(revenue_cat
-                                        .offerings!.current!.monthly!),
+                                    _model.price,
                                     '0',
                                   ),
                                   style: FlutterFlowTheme.of(context)

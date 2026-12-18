@@ -127,7 +127,8 @@ class _FeatureCardWidgetState extends State<FeatureCardWidget>
                     shape: BoxShape.rectangle,
                   ),
                   alignment: AlignmentDirectional(0.0, 0.0),
-                  child: widget!.icon!,
+                  child: valueOrDefault<Widget>(
+                      widget!.icon, const SizedBox.shrink()),
                 ),
                 Column(
                   mainAxisSize: MainAxisSize.min,

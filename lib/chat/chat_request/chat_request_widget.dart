@@ -423,7 +423,7 @@ class _ChatRequestWidgetState extends State<ChatRequestWidget>
                       alignment: AlignmentDirectional(0.0, -1.0),
                       child: Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
-                            15.0, 0.0, 15.0, 0.0),
+                            16.0, 0.0, 16.0, 0.0),
                         child: ListView(
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
@@ -431,7 +431,7 @@ class _ChatRequestWidgetState extends State<ChatRequestWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  15.0, 15.0, 15.0, 0.0),
+                                  16.0, 15.0, 16.0, 0.0),
                               child: Container(
                                 width: double.infinity,
                                 decoration: BoxDecoration(
@@ -447,10 +447,13 @@ class _ChatRequestWidgetState extends State<ChatRequestWidget>
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        borderRadius:
-                                            BorderRadius.circular(20.0),
+                                        color: Color(0xF0E4E4E4),
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(3.0),
+                                          topRight: Radius.circular(40.0),
+                                          bottomLeft: Radius.circular(40.0),
+                                          bottomRight: Radius.circular(40.0),
+                                        ),
                                       ),
                                       child: Padding(
                                         padding: EdgeInsetsDirectional.fromSTEB(
@@ -694,7 +697,7 @@ class _ChatRequestWidgetState extends State<ChatRequestWidget>
                   ),
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(15.0, 20.0, 20.0, 30.0),
+                        EdgeInsetsDirectional.fromSTEB(16.0, 20.0, 16.0, 30.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

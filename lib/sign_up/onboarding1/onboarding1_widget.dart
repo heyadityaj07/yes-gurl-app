@@ -1,9 +1,11 @@
 import '/auth/base_auth_user_provider.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
@@ -11,6 +13,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'onboarding1_model.dart';
@@ -26,10 +29,13 @@ class Onboarding1Widget extends StatefulWidget {
   State<Onboarding1Widget> createState() => _Onboarding1WidgetState();
 }
 
-class _Onboarding1WidgetState extends State<Onboarding1Widget> {
+class _Onboarding1WidgetState extends State<Onboarding1Widget>
+    with TickerProviderStateMixin {
   late Onboarding1Model _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
@@ -50,6 +56,21 @@ class _Onboarding1WidgetState extends State<Onboarding1Widget> {
           );
         }(),
       );
+    });
+
+    animationsMap.addAll({
+      'columnOnPageLoadAnimation': AnimationInfo(
+        trigger: AnimationTrigger.onPageLoad,
+        effectsBuilder: () => [
+          FadeEffect(
+            curve: Curves.easeInOut,
+            delay: 100.0.ms,
+            duration: 600.0.ms,
+            begin: 0.0,
+            end: 1.0,
+          ),
+        ],
+      ),
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -96,32 +117,35 @@ class _Onboarding1WidgetState extends State<Onboarding1Widget> {
             ),
           ),
           actions: [
-            Align(
-              alignment: AlignmentDirectional(0.0, 0.0),
-              child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 25.0, 0.0),
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  focusColor: Colors.transparent,
-                  hoverColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  onTap: () async {
-                    logFirebaseEvent('ONBOARDING1_PAGE_Text_tk2hchso_ON_TAP');
-                    logFirebaseEvent('Text_navigate_to');
+            Visibility(
+              visible: _model.onboardingSlidesCurrentIndex != 3,
+              child: Align(
+                alignment: AlignmentDirectional(0.0, 0.0),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 25.0, 0.0),
+                  child: InkWell(
+                    splashColor: Colors.transparent,
+                    focusColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onTap: () async {
+                      logFirebaseEvent('ONBOARDING1_PAGE_Text_tk2hchso_ON_TAP');
+                      logFirebaseEvent('Text_navigate_to');
 
-                    context.pushNamed(SignUp001Widget.routeName);
-                  },
-                  child: Text(
-                    'skip',
-                    style: FlutterFlowTheme.of(context).displaySmall.override(
-                          fontFamily:
-                              FlutterFlowTheme.of(context).displaySmallFamily,
-                          color: FlutterFlowTheme.of(context).accent4,
-                          fontSize: 18.0,
-                          letterSpacing: 0.0,
-                          useGoogleFonts: !FlutterFlowTheme.of(context)
-                              .displaySmallIsCustom,
-                        ),
+                      context.pushNamed(SignUp001Widget.routeName);
+                    },
+                    child: Text(
+                      'skip',
+                      style: FlutterFlowTheme.of(context).displaySmall.override(
+                            fontFamily:
+                                FlutterFlowTheme.of(context).displaySmallFamily,
+                            color: FlutterFlowTheme.of(context).accent4,
+                            fontSize: 18.0,
+                            letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .displaySmallIsCustom,
+                          ),
+                    ),
                   ),
                 ),
               ),
@@ -657,7 +681,7 @@ class _Onboarding1WidgetState extends State<Onboarding1Widget> {
                 ),
               ),
             ],
-          ),
+          ).animateOnPageLoad(animationsMap['columnOnPageLoadAnimation']!),
         ),
       ),
     );

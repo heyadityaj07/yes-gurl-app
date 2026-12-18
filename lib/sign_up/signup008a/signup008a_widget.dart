@@ -15,6 +15,7 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'signup008a_model.dart';
@@ -285,13 +286,15 @@ class _Signup008aWidgetState extends State<Signup008aWidget>
                       builder: (context) {
                         final optionsData = _model.options.toList();
 
-                        return ListView.separated(
-                          padding: EdgeInsets.zero,
-                          primary: false,
-                          shrinkWrap: true,
-                          scrollDirection: Axis.vertical,
+                        return MasonryGridView.builder(
+                          gridDelegate:
+                              SliverSimpleGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                          ),
+                          crossAxisSpacing: 12.0,
+                          mainAxisSpacing: 10.0,
                           itemCount: optionsData.length,
-                          separatorBuilder: (_, __) => SizedBox(height: 10.0),
+                          shrinkWrap: true,
                           itemBuilder: (context, optionsDataIndex) {
                             final optionsDataItem =
                                 optionsData[optionsDataIndex];

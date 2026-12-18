@@ -17,7 +17,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:yes_gurl/flutter_flow/flutter_flow_icon_button.dart';
 import 'dart:async';
 import '/auth/firebase_auth/auth_util.dart';
-import 'package:yes_gurl/communities/message_card/message_card_widget.dart';
+import 'package:yes_gurl/communities/messagereport/messagereport_widget.dart';
+import '/index.dart';
 
 class CommunityMessages extends StatefulWidget {
   const CommunityMessages({
@@ -579,7 +580,8 @@ class _CommunityMessagesState extends State<CommunityMessages> {
   /// Returns the SAME widget instance for an unchanged message, so Flutter
   /// short-circuits the whole card subtree instead of rebuilding it every time
   /// anything in this widget calls setState.
-  Widget _cardFor(MessagesRecord message, {bool isReply = false}) {
+  Widget _cardFor(MessagesRecord message,
+      {bool isReply = false, int replyCount = 0}) {
     final id = message.reference.id;
     final cached = _cardCache[id];
     if (cached != null && identical(cached.record, message)) {
@@ -591,8 +593,10 @@ class _CommunityMessagesState extends State<CommunityMessages> {
       message: message,
       member: widget.member,
       community: widget.community,
+      canInteract: widget.isMember,
       onReply:
           (!isReply && widget.isMember) ? () async => _startReply(ref) : null,
+      replyCount: replyCount,
     );
     if (isReply) {
       card = Padding(
@@ -617,24 +621,7 @@ class _CommunityMessagesState extends State<CommunityMessages> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _cardFor(root),
-          if (isReplying)
-            _ReplyComposer(
-              controller: _replyController,
-              sending: _sendingReply,
-              onSend: () => _sendReply(root),
-              onClose: () {
-                _replyController.clear();
-                setState(() => _replyingTo = null);
-              },
-            ),
-          if (replies != null)
-            for (final reply in replies) _cardFor(reply, isReply: true),
-          Divider(
-            height: 12.0,
-            thickness: 1.0,
-            color: FlutterFlowTheme.of(context).alternate,
-          ),
+          _cardFor(root, replyCount: replies?.length ?? 0),
         ],
       ),
     );
@@ -653,14 +640,42 @@ class _CommunityMessagesState extends State<CommunityMessages> {
 
     final roots = _roots;
     final rootCount = roots.length;
-    if (rootCount == 0) return const SizedBox.shrink();
+    if (rootCount == 0) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 28.0, horizontal: 24.0),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.chat_bubble_outline,
+                size: 32.0,
+                color: FlutterFlowTheme.of(context).secondaryText,
+              ),
+              const SizedBox(height: 8.0),
+              Text(
+                'no messages yet — start the conversation!',
+                textAlign: TextAlign.center,
+                style: FlutterFlowTheme.of(context).bodySmall.override(
+                      fontFamily: FlutterFlowTheme.of(context).bodySmallFamily,
+                      color: FlutterFlowTheme.of(context).secondaryText,
+                      letterSpacing: 0.0,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodySmallIsCustom,
+                    ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return SizedBox(
       width: widget.width ?? double.infinity,
       child: ListView.builder(
         shrinkWrap: true,
         primary: false,
-        physics: const NeverScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(bottom: 8.0),
         // Nothing is ever disposed in a shrink-wrapped list, so keep-alive
         // wrappers are pure overhead; threads already have their own
@@ -698,22 +713,296 @@ class _MessageCardItem extends StatelessWidget {
     required this.message,
     required this.member,
     required this.community,
+    required this.canInteract,
     this.onReply,
+    this.replyCount = 0,
   });
 
   final MessagesRecord message;
   final MembersRecord? member;
   final CommunityRecord community;
+  final bool canInteract;
   final Future<void> Function()? onReply;
+  final int replyCount;
 
   @override
   Widget build(BuildContext context) {
-    return MessageCardWidget(
-      key: ValueKey(message.reference.id),
-      message: message,
-      member: member,
-      communty: community,
-      onReply: onReply != null ? () async => onReply!() : null,
+    final isDeleted = message.text.contains('deleted a message');
+    final isLiked = currentUserReference != null &&
+        message.likedBy.contains(currentUserReference);
+
+    return FutureBuilder<UserRecord>(
+      future: message.userRef != null
+          ? UserRecord.getDocumentOnce(message.userRef!)
+          : null,
+      builder: (context, snapshot) {
+        final user = snapshot.data;
+        final displayName = user?.displayName ?? '';
+        final photoUrl = user?.displayImage ?? '';
+        final initial =
+            displayName.isNotEmpty ? displayName[0].toLowerCase() : '?';
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6.0),
+          child: Container(
+            padding: const EdgeInsets.all(14.0),
+            decoration: BoxDecoration(
+              color: FlutterFlowTheme.of(context).secondaryBackground,
+              borderRadius: BorderRadius.circular(16.0),
+              border: Border.all(
+                color: const Color(0xFFE8E8E8),
+                width: 1.0,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ClipOval(
+                      child: SizedBox(
+                        width: 32.0,
+                        height: 32.0,
+                        child: photoUrl.isNotEmpty
+                            ? ImageViewRadius(
+                                width: 32.0,
+                                height: 32.0,
+                                imagePath: photoUrl,
+                                topRight: 16.0,
+                                bottomRight: 16.0,
+                                bottomLeft: 16.0,
+                                topLeft: 16.0,
+                              )
+                            : Container(
+                                color: FlutterFlowTheme.of(context).alternate,
+                                alignment: Alignment.center,
+                                child: Text(
+                                  initial,
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
+                                        fontWeight: FontWeight.w700,
+                                        letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
+                                      ),
+                                ),
+                              ),
+                      ),
+                    ),
+                    const SizedBox(width: 10.0),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              displayName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
+                                  ),
+                            ),
+                          ),
+                          const SizedBox(width: 8.0),
+                          Text(
+                            dateTimeFormat('relative', message.createdAt),
+                            style: FlutterFlowTheme.of(context)
+                                .bodySmall
+                                .override(
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodySmallFamily,
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryText,
+                                  letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodySmallIsCustom,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (!isDeleted && canInteract)
+                      InkWell(
+                        onTap: () async {
+                          if (user == null) return;
+                          await showDialog(
+                            context: context,
+                            builder: (dialogContext) => Dialog(
+                              elevation: 0,
+                              insetPadding: EdgeInsets.zero,
+                              backgroundColor: Colors.transparent,
+                              alignment: AlignmentDirectional(0.0, 0.0)
+                                  .resolve(Directionality.of(context)),
+                              child: MessagereportWidget(
+                                commentName: message.text,
+                                reportuser: user,
+                              ),
+                            ),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: Icon(
+                            Icons.more_horiz,
+                            size: 20.0,
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10.0),
+                InkWell(
+                  onTap: canInteract
+                      ? () async {
+                          context.pushNamed(
+                            CommunityDiscussionsScreenWidget.routeName,
+                            queryParameters: {
+                              'community': serializeParam(
+                                community,
+                                ParamType.Document,
+                              ),
+                              'messageRef': serializeParam(
+                                message.reference,
+                                ParamType.DocumentReference,
+                              ),
+                            }.withoutNulls,
+                            extra: <String, dynamic>{
+                              'community': community,
+                            },
+                          );
+                        }
+                      : null,
+                  child: Text(
+                    message.text,
+                    style: FlutterFlowTheme.of(context).bodyMedium.override(
+                          fontFamily:
+                              FlutterFlowTheme.of(context).bodyMediumFamily,
+                          color: FlutterFlowTheme.of(context).primaryText,
+                          letterSpacing: 0.0,
+                          useGoogleFonts:
+                              !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                        ),
+                  ),
+                ),
+                if (!isDeleted && canInteract) ...[
+                  const SizedBox(height: 10.0),
+                  Row(
+                    children: [
+                      InkWell(
+                        onTap: () async {
+                          if (currentUserReference == null) return;
+                          await message.reference.update({
+                            'liked_by': isLiked
+                                ? FieldValue.arrayRemove([currentUserReference])
+                                : FieldValue.arrayUnion([currentUserReference]),
+                          });
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              isLiked ? Icons.favorite : Icons.favorite_border,
+                              size: 18.0,
+                              color: isLiked
+                                  ? FlutterFlowTheme.of(context).primary
+                                  : FlutterFlowTheme.of(context).secondaryText,
+                            ),
+                            const SizedBox(width: 4.0),
+                            Text(
+                              '${message.likedBy.length}',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodySmall
+                                  .override(
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodySmallFamily,
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                    letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodySmallIsCustom,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (onReply != null) ...[
+                        const SizedBox(width: 16.0),
+                        InkWell(
+                          onTap: () async {
+                            context.pushNamed(
+                              CommunityDiscussionsScreenWidget.routeName,
+                              queryParameters: {
+                                'communityRef': serializeParam(
+                                  community.reference,
+                                  ParamType.DocumentReference,
+                                ),
+                                'community': serializeParam(
+                                  community,
+                                  ParamType.Document,
+                                ),
+                                'messageRef': serializeParam(
+                                  message.reference,
+                                  ParamType.DocumentReference,
+                                ),
+                              }.withoutNulls,
+                              extra: <String, dynamic>{
+                                'community': community,
+                              },
+                            );
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.chat_bubble_outline,
+                                size: 18.0,
+                                color:
+                                    FlutterFlowTheme.of(context).secondaryText,
+                              ),
+                              if (replyCount > 0) ...[
+                                const SizedBox(width: 4.0),
+                                Text(
+                                  '$replyCount ${replyCount == 1 ? 'reply' : 'replies'}',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodySmall
+                                      .override(
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodySmallFamily,
+                                        color: FlutterFlowTheme.of(context)
+                                            .secondaryText,
+                                        letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodySmallIsCustom,
+                                      ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

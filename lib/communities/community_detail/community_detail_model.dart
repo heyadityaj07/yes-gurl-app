@@ -3,28 +3,25 @@ import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
 import '/backend/schema/enums/enums.dart';
-import '/chat/pausealert/pausealert_widget.dart';
 import '/communities/community_option/community_option_widget.dart';
-import '/communities/confirmation_dialogue/confirmation_dialogue_widget.dart';
 import '/communities/delete_community/delete_community_widget.dart';
 import '/components/empty_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_styled_border.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/link_up/community_report/community_report_widget.dart';
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/request_manager.dart';
-
 import '/index.dart';
 import 'community_detail_widget.dart' show CommunityDetailWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -43,17 +40,13 @@ class CommunityDetailModel extends FlutterFlowModel<CommunityDetailWidget> {
 
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for scrolling_Column widget.
-  ScrollController? scrollingColumnScrollController;
-  double scrollingColumnScrollOffset = 0.0;
-  double scrollingColumnScrollMaxExtent = 0.0;
-  double scrollingColumnScrollOffsetLastRebuilt = 0.0;
-  // Stores action output result for [Alert Dialog - Custom Dialog] action in IconButton widget.
-  String? communityOption;
-  // State field(s) for Row widget.
-  ScrollController? rowController1;
-  // State field(s) for Row widget.
-  ScrollController? rowController2;
+  // State field(s) for TabBar widget.
+  TabController? tabBarController;
+  int get tabBarCurrentIndex =>
+      tabBarController != null ? tabBarController!.index : 0;
+  int get tabBarPreviousIndex =>
+      tabBarController != null ? tabBarController!.previousIndex : 0;
+
   // State field(s) for leaveComponent widget.
   FocusNode? leaveComponentFocusNode;
   TextEditingController? leaveComponentTextController;
@@ -63,41 +56,14 @@ class CommunityDetailModel extends FlutterFlowModel<CommunityDetailWidget> {
   UserRecord? host;
   Completer<List<JoinRequestsRecord>>? firestoreRequestCompleter;
 
-  /// Query cache managers for this widget.
-
-  final _communityMembersManager = FutureRequestManager<List<MembersRecord>>();
-  Future<List<MembersRecord>> communityMembers({
-    String? uniqueQueryKey,
-    bool? overrideCache,
-    required Future<List<MembersRecord>> Function() requestFn,
-  }) =>
-      _communityMembersManager.performRequest(
-        uniqueQueryKey: uniqueQueryKey,
-        overrideCache: overrideCache,
-        requestFn: requestFn,
-      );
-  void clearCommunityMembersCache() => _communityMembersManager.clear();
-  void clearCommunityMembersCacheKey(String? uniqueKey) =>
-      _communityMembersManager.clearRequest(uniqueKey);
-
   @override
-  void initState(BuildContext context) {
-    scrollingColumnScrollController = ScrollController();
-    rowController1 = ScrollController();
-    rowController2 = ScrollController();
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
-    scrollingColumnScrollController?.dispose();
-    rowController1?.dispose();
-    rowController2?.dispose();
+    tabBarController?.dispose();
     leaveComponentFocusNode?.dispose();
     leaveComponentTextController?.dispose();
-
-    /// Dispose query cache managers for this widget.
-
-    clearCommunityMembersCache();
   }
 
   /// Additional helper methods.

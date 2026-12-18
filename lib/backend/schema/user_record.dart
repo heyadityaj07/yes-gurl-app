@@ -436,6 +436,11 @@ class UserRecord extends FirestoreRecord {
   String get hear => _hear ?? '';
   bool hasHear() => _hear != null;
 
+  // "location_updated" field.
+  bool? _locationUpdated;
+  bool get locationUpdated => _locationUpdated ?? false;
+  bool hasLocationUpdated() => _locationUpdated != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _timeCreated = snapshotData['time_created'] as DateTime?;
@@ -522,6 +527,7 @@ class UserRecord extends FirestoreRecord {
     _clubMember = snapshotData['club_member'] as DocumentReference?;
     _isSubscriptionActive = snapshotData['is_subscription_active'] as bool?;
     _hear = snapshotData['hear'] as String?;
+    _locationUpdated = snapshotData['location_updated'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -617,6 +623,7 @@ Map<String, dynamic> createUserRecordData({
   DocumentReference? clubMember,
   bool? isSubscriptionActive,
   String? hear,
+  bool? locationUpdated,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -680,6 +687,7 @@ Map<String, dynamic> createUserRecordData({
       'club_member': clubMember,
       'is_subscription_active': isSubscriptionActive,
       'hear': hear,
+      'location_updated': locationUpdated,
     }.withoutNulls,
   );
 
@@ -778,7 +786,8 @@ class UserRecordDocumentEquality implements Equality<UserRecord> {
         e1?.starSign == e2?.starSign &&
         e1?.clubMember == e2?.clubMember &&
         e1?.isSubscriptionActive == e2?.isSubscriptionActive &&
-        e1?.hear == e2?.hear;
+        e1?.hear == e2?.hear &&
+        e1?.locationUpdated == e2?.locationUpdated;
   }
 
   @override
@@ -865,7 +874,8 @@ class UserRecordDocumentEquality implements Equality<UserRecord> {
         e?.starSign,
         e?.clubMember,
         e?.isSubscriptionActive,
-        e?.hear
+        e?.hear,
+        e?.locationUpdated
       ]);
 
   @override

@@ -147,7 +147,14 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
   String? _selectedImageFilename;
 
   // Quick reaction emojis
-  static const List<String> _quickEmojis = ['❤️', '💕', '😍', '✨', '😂', '🌸'];
+  static const List<String> _quickEmojis = [
+    '\u2764\uFE0F',
+    '\u{1F602}',
+    '\u{1F64C}',
+    '\u{1F44D}',
+    '\u{1F62E}',
+    '\u{1F622}'
+  ];
 
   String get _activeRoomId => 'VaptPPzsVMyO5KYpGYPb';
 
@@ -377,7 +384,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
         // Create initial room doc if absent
         _roomDocRef.set({
           'name': 'Babes Club',
-          'description': 'Private Close Friends Community Chat ♡',
+          'description': 'Private Close Friends Community Chat \u2661',
           'member_count': _memberCount,
           'created_at': FieldValue.serverTimestamp(),
           'active': true,
@@ -624,15 +631,15 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
     final difference = today.difference(messageDate).inDays;
 
     if (difference == 0) {
-      return 'TODAY';
+      return 'today';
     } else if (difference == 1) {
-      return 'YESTERDAY';
+      return 'yesterday';
     } else if (difference < 7) {
-      return DateFormat('EEEE').format(date).toUpperCase();
+      return DateFormat('EEEE').format(date).toLowerCase();
     } else if (date.year == now.year) {
-      return DateFormat('MMMM d').format(date).toUpperCase();
+      return DateFormat('MMMM d').format(date).toLowerCase();
     } else {
-      return DateFormat('MMMM d, yyyy').format(date).toUpperCase();
+      return DateFormat('MMMM d, yyyy').format(date).toLowerCase();
     }
   }
 
@@ -643,16 +650,16 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
         margin: const EdgeInsets.symmetric(vertical: 16),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: FlutterFlowTheme.of(context).primary,
+          color: const Color(0xFFF3F3F5),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(
           _getDateHeaderText(date),
           style: TextStyle(
             fontSize: 12,
-            color: FlutterFlowTheme.of(context).primaryText,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
+            color: FlutterFlowTheme.of(context).secondaryText,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.2,
           ),
         ),
       ),
@@ -740,7 +747,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
         _roomDocRef.update({
           'last_message': sendText.isNotEmpty
               ? sendText
-              : (imageUrl != null ? '📷 Photo' : ''),
+              : (imageUrl != null ? '\u{1F4F7} Photo' : ''),
           'last_message_time': FieldValue.serverTimestamp(),
           'last_message_user': userRef,
         }).catchError((err) {
@@ -797,6 +804,27 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
         reactionUsers[emoji] = usersForEmoji;
       }
     } else {
+      // Enforce max 1 reaction per user per message: remove any previous emoji first
+      for (final otherEmoji in reactionUsers.keys.toList()) {
+        final otherUsers = List<dynamic>.from(reactionUsers[otherEmoji] ?? []);
+        final beforeLen = otherUsers.length;
+        otherUsers.removeWhere((u) =>
+            u == userRef ||
+            (u is DocumentReference && u.id == userRef.id) ||
+            u == userRef.id ||
+            u == userRef.path);
+        if (otherUsers.length < beforeLen) {
+          final otherCount = (reactions[otherEmoji] as num?)?.toInt() ?? 0;
+          final updatedCount = otherCount > 1 ? otherCount - 1 : 0;
+          if (updatedCount == 0) {
+            reactions.remove(otherEmoji);
+            reactionUsers.remove(otherEmoji);
+          } else {
+            reactions[otherEmoji] = updatedCount;
+            reactionUsers[otherEmoji] = otherUsers;
+          }
+        }
+      }
       // Add reaction as DocumentReference (store reference only, no string ID)
       usersForEmoji.add(userRef);
       reactions[emoji] = currentCount + 1;
@@ -1149,7 +1177,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      '${_formatMemberCount(_memberCount)} active ${_memberCount == 1 ? 'babe' : 'babes'} ♡',
+                      '${_formatMemberCount(_memberCount)} active ${_memberCount == 1 ? 'babe' : 'babes'} \u2661',
                       style: TextStyle(
                         color: FlutterFlowTheme.of(context).primary,
                         fontWeight: FontWeight.w600,
@@ -1249,7 +1277,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                 ),
                 onPressed: () => Navigator.of(ctx).pop(),
                 child: const Text(
-                  'Got it, Babe ♡',
+                  'Got it, Babe \u2661',
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -1312,6 +1340,10 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
 
   /// Long-press bottom sheet / options on a message
   void _showMessageOptions(DocumentSnapshot doc) {
+    if (!FFAppState().seenChatTip) {
+      FFAppState().seenChatTip = true;
+      if (mounted) setState(() {});
+    }
     final data = doc.data() as Map<String, dynamic>? ?? {};
     final userRef = currentUserReference;
     final isMe =
@@ -1320,100 +1352,120 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
 
     if (isDeleted) return;
 
-    showModalBottomSheet(
+    showDialog(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        decoration: BoxDecoration(
-          color: FlutterFlowTheme.of(context).secondaryBackground,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Quick emoji reactions bar
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: FlutterFlowTheme.of(context).primaryBackground,
-                borderRadius: BorderRadius.circular(30),
+      barrierColor: Colors.black.withValues(alpha: 0.35),
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+        child: Container(
+          decoration: BoxDecoration(
+            color: FlutterFlowTheme.of(context).secondaryBackground,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Quick emoji reactions bar
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: FlutterFlowTheme.of(context).primaryBackground,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: _quickEmojis.map((emoji) {
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        _toggleReaction(doc, emoji);
+                      },
+                      child: Text(
+                        emoji,
+                        style: const TextStyle(fontSize: 24),
+                      ),
+                    );
+                  }).toList(),
+                ),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: _quickEmojis.map((emoji) {
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      _toggleReaction(doc, emoji);
-                    },
-                    child: Text(
-                      emoji,
-                      style: const TextStyle(fontSize: 26),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-            const SizedBox(height: 16),
-            // Reply directly
-            ListTile(
-              leading: Icon(
-                Icons.reply_sharp,
-                color: FlutterFlowTheme.of(context).primary,
-                size: 24,
-              ),
-              title: Text(
-                'Reply',
-                style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15.0,
-                      letterSpacing: 0.0,
-                      useGoogleFonts:
-                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
-                    ),
-              ),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                safeSetState(() {
-                  _replyingToMessage = data;
-                  _replyingToMessageRef = doc.reference;
-                  _replyingToUserRef = data['user_ref'] as DocumentReference?;
-                });
-                _focusNode.requestFocus();
-              },
-            ),
-            // Delete own message
-            if (isMe)
+              const SizedBox(height: 12),
+              // Reply
               ListTile(
                 leading: Icon(
-                  Icons.delete_outline_rounded,
-                  color: FlutterFlowTheme.of(context).error,
+                  Icons.comment_outlined,
+                  color: FlutterFlowTheme.of(context).accent1,
+                  size: 22,
                 ),
                 title: Text(
-                  'Delete message',
-                  style: TextStyle(color: FlutterFlowTheme.of(context).error),
+                  'reply',
+                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodyMediumFamily,
+                        color: FlutterFlowTheme.of(context).accent1,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15.0,
+                        letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                      ),
                 ),
                 onTap: () {
                   Navigator.of(ctx).pop();
-                  _deleteMessage(doc);
+                  safeSetState(() {
+                    _replyingToMessage = data;
+                    _replyingToMessageRef = doc.reference;
+                    _replyingToUserRef = data['user_ref'] as DocumentReference?;
+                  });
+                  _focusNode.requestFocus();
                 },
               ),
-            // Report message
-            if (!isMe)
-              ListTile(
-                leading: Icon(
-                  Icons.outlined_flag_rounded,
-                  color: FlutterFlowTheme.of(context).secondaryText,
+              // Delete own message
+              if (isMe)
+                ListTile(
+                  leading: Icon(
+                    Icons.delete_outlined,
+                    color: FlutterFlowTheme.of(context).error,
+                    size: 22,
+                  ),
+                  title: Text(
+                    'delete',
+                    style: TextStyle(
+                      color: FlutterFlowTheme.of(context).error,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15.0,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _deleteMessage(doc);
+                  },
                 ),
-                title: const Text('Report message'),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _showReportDialog(doc);
-                },
-              ),
-          ],
+              // Report someone else's message
+              if (!isMe)
+                ListTile(
+                  leading: Icon(
+                    Icons.comment_outlined,
+                    color: FlutterFlowTheme.of(context).accent1,
+                    size: 22,
+                  ),
+                  title: Text(
+                    'report',
+                    style: TextStyle(
+                      color: FlutterFlowTheme.of(context).accent1,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15.0,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    _showReportDialog(doc);
+                  },
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -1514,7 +1566,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                               ),
                             )
                           : const Text(
-                              '👩🏼‍🤝‍👩🏻',
+                              '\u{1F469}\u{1F3FC}\u200D\u{1F91D}\u200D\u{1F469}\u{1F3FB}',
                               style: TextStyle(fontSize: 22),
                             ),
                     ),
@@ -1611,7 +1663,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
             ),
             const SizedBox(height: 14),
             Text(
-              'be the first to say hi ♡',
+              'be the first to say hi \u2661',
               style: FlutterFlowTheme.of(context).bodyLarge.override(
                     fontFamily: FlutterFlowTheme.of(context).bodyLargeFamily,
                     color: FlutterFlowTheme.of(context).primary,
@@ -1675,7 +1727,35 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
           }
         }
 
-        final messageItem = _buildMessageItem(doc);
+        final currUserRef = (doc.data() as Map<String, dynamic>?)?['user_ref']
+            as DocumentReference?;
+        bool isFirstInGroup = showDateHeader;
+        if (!isFirstInGroup) {
+          if (index + 1 < docs.length) {
+            final prevUserRef = (docs[index + 1].data()
+                as Map<String, dynamic>?)?['user_ref'] as DocumentReference?;
+            isFirstInGroup = prevUserRef != currUserRef;
+          } else {
+            isFirstInGroup = true;
+          }
+        }
+        bool isLastInGroup = true;
+        if (index - 1 >= 0) {
+          final nextData = docs[index - 1].data() as Map<String, dynamic>?;
+          final nextUserRef = nextData?['user_ref'] as DocumentReference?;
+          final nextTs = nextData?['created_at'] as Timestamp?;
+          final nextDate = nextTs?.toDate();
+          isLastInGroup = nextUserRef != currUserRef ||
+              (createdAt != null &&
+                  nextDate != null &&
+                  !_isSameDay(createdAt, nextDate));
+        }
+
+        final messageItem = _buildMessageItem(
+          doc,
+          showHeader: isFirstInGroup,
+          showTime: isLastInGroup,
+        );
         if (showDateHeader) {
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -1692,7 +1772,11 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
   }
 
   /// Single Message Bubble Item (Matching MessageBoxWidget & MessageCardWidget)
-  Widget _buildMessageItem(DocumentSnapshot doc) {
+  Widget _buildMessageItem(
+    DocumentSnapshot doc, {
+    bool showHeader = true,
+    bool showTime = true,
+  }) {
     final data = doc.data() as Map<String, dynamic>? ?? {};
     final messageUserRef = data['user_ref'] as DocumentReference?;
     final isMe = currentUserReference != null &&
@@ -1773,13 +1857,14 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             // Other user avatar (on left for incoming messages)
-            if (!isMe) ...[
+            if (!isMe && showTime) ...[
               Padding(
                 padding: const EdgeInsets.only(bottom: 18.0),
                 child: _buildSenderAvatar(senderPhoto, senderName),
               ),
               const SizedBox(width: 8.0),
             ],
+            if (!isMe && !showTime) const SizedBox(width: 44.0),
 
             Flexible(
               child: Column(
@@ -1787,7 +1872,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                     isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                 children: [
                   // Sender name (only for incoming messages, matching MessageCardWidget)
-                  if (!isMe)
+                  if (!isMe && showHeader)
                     Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                           10.0, 0.0, 0.0, 4.0),
@@ -1931,83 +2016,37 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                     },
                   ),
 
-                  // Timestamp & Quick Reply below bubble (Matching MessageBoxWidget & MessageCardWidget)
-                  Padding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      isMe ? 0.0 : 12.0,
-                      3.0,
-                      isMe ? 12.0 : 0.0,
-                      0.0,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _formatMessageTime(createdAt),
-                          textAlign: isMe ? TextAlign.end : TextAlign.start,
-                          style: FlutterFlowTheme.of(context)
-                              .bodyMedium
-                              .override(
-                                fontFamily: FlutterFlowTheme.of(context)
-                                    .bodyMediumFamily,
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                fontSize: 11.5,
-                                letterSpacing: 0.0,
-                                useGoogleFonts: !FlutterFlowTheme.of(context)
-                                    .bodyMediumIsCustom,
-                              ),
-                        ),
-                        if (!isDeleted) ...[
-                          const SizedBox(width: 8.0),
-                          InkWell(
-                            borderRadius: BorderRadius.circular(12.0),
-                            onTap: () {
-                              safeSetState(() {
-                                _replyingToMessage = data;
-                                _replyingToMessageRef = doc.reference;
-                                _replyingToUserRef = messageUserRef;
-                              });
-                              _focusNode.requestFocus();
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 4.0, vertical: 2.0),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.reply_sharp,
-                                    size: 13.0,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
-                                  ),
-                                  const SizedBox(width: 2.0),
-                                  Text(
-                                    'Reply',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodySmall
-                                        .override(
-                                          fontFamily:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodySmallFamily,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryText,
-                                          fontSize: 11.0,
-                                          letterSpacing: 0.0,
-                                          useGoogleFonts:
-                                              !FlutterFlowTheme.of(context)
-                                                  .bodySmallIsCustom,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                  // Timestamp below bubble (only on last message in group)
+                  if (showTime)
+                    Padding(
+                      padding: EdgeInsetsDirectional.fromSTEB(
+                        isMe ? 0.0 : 12.0,
+                        3.0,
+                        isMe ? 12.0 : 0.0,
+                        0.0,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _formatMessageTime(createdAt),
+                            textAlign: isMe ? TextAlign.end : TextAlign.start,
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
+                                  color: FlutterFlowTheme.of(context)
+                                      .secondaryText,
+                                  fontSize: 11.5,
+                                  letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
+                                ),
                           ),
                         ],
-                      ],
+                      ),
                     ),
-                  ),
 
                   // Reaction Pills below bubble
                   if (reactions.isNotEmpty && !isDeleted)
@@ -2165,7 +2204,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Image expired after 24 hours 🌸',
+                'Image expired after 24 hours \u{1F338}',
                 style: TextStyle(
                     fontSize: 12,
                     fontStyle: FontStyle.italic,
@@ -2436,7 +2475,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                 ),
                 const SizedBox(height: 2),
                 const Text(
-                  'Expires in 24 hours 🌸',
+                  'Expires in 24 hours \u{1F338}',
                   style: TextStyle(color: Color(0xFFDC6874), fontSize: 11),
                 ),
               ],
@@ -2472,7 +2511,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
         ),
         child: Center(
           child: Text(
-            'you can’t send messages right now',
+            'you canâ€™t send messages right now',
             style: TextStyle(
               color: Colors.grey.shade600,
               fontWeight: FontWeight.w500,
@@ -2483,185 +2522,244 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
       );
     }
 
-// Generated code for this Container Widget...
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: FlutterFlowTheme.of(context).secondaryBackground,
-        borderRadius: BorderRadius.circular(40),
-        border: Border.all(
-          color: FlutterFlowTheme.of(context).alternate,
-          width: 2,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          GestureDetector(
-            onTap: () async {
-              final selectedMedia = await selectMediaWithSourceBottomSheet(
-                context: context,
-                allowPhoto: true,
-                allowVideo: false,
-                pickerFontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                textColor: FlutterFlowTheme.of(context).primaryText,
-                backgroundColor:
-                    FlutterFlowTheme.of(context).secondaryBackground,
-              );
-              if (!mounted) return;
-              if (selectedMedia != null &&
-                  selectedMedia.every(
-                      (m) => validateFileFormat(m.storagePath, context))) {
-                safeSetState(() => isDataUploading = true);
-                var selectedUploadedFiles = <FFUploadedFile>[];
-                var downloadUrls = <String>[];
-                try {
-                  showUploadMessage(
-                    context,
-                    'Uploading file...',
-                    showLoading: true,
-                  );
-                  selectedUploadedFiles = selectedMedia
-                      .map((m) => FFUploadedFile(
-                            name: m.storagePath.split('/').last,
-                            bytes: m.bytes,
-                            height: m.dimensions?.height,
-                            width: m.dimensions?.width,
-                            blurHash: m.blurHash,
-                            originalFilename: m.originalFilename,
-                          ))
-                      .toList();
-
-                  downloadUrls = (await Future.wait(
-                    selectedMedia.map(
-                      (m) async => await uploadData(m.storagePath, m.bytes),
-                    ),
-                  ))
-                      .where((u) => u != null)
-                      .map((u) => u!)
-                      .toList();
-                } finally {
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                    safeSetState(() => isDataUploading = false);
-                  }
-                }
-                if (!mounted) return;
-                if (selectedUploadedFiles.length == selectedMedia.length &&
-                    downloadUrls.length == selectedMedia.length) {
-                  safeSetState(() {
-                    uploadedLocalFile = selectedUploadedFiles.first;
-                    imagePath = downloadUrls.first;
-                    uploadedFileUrl = downloadUrls.first;
-                    _selectedImageBytes = selectedUploadedFiles.first.bytes;
-                    _selectedImageFilename = selectedUploadedFiles.first.name;
-                  });
-                  showUploadMessage(context, 'Success!');
-                } else {
-                  safeSetState(() {});
-                  showUploadMessage(context, 'Failed to upload data');
-                  return;
-                }
-              }
-            },
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (!FFAppState().seenChatTip)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14.0, 4.0, 14.0, 4.0),
             child: Container(
-              margin: const EdgeInsets.only(left: 4),
-              width: 38,
-              height: 38,
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFF0F3),
-                shape: BoxShape.circle,
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(14.0),
               ),
-              child: Icon(
-                Icons.camera_alt_rounded,
-                color: FlutterFlowTheme.of(context).primary,
-                size: 20,
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.touch_app_outlined,
+                    color: Colors.white,
+                    size: 20.0,
+                  ),
+                  const SizedBox(width: 10.0),
+                  const Expanded(
+                    child: Text(
+                      'tip: press and hold a message to reply, react, report or delete your own message',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12.0,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8.0),
+                  InkWell(
+                    onTap: () {
+                      FFAppState().seenChatTip = true;
+                      if (mounted) setState(() {});
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 5.0),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20.0),
+                      ),
+                      child: const Text(
+                        'got it',
+                        style: TextStyle(
+                          color: Colors.black,
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(15, 0, 8, 0),
-              child: Container(
-                width: 200,
-                child: TextFormField(
-                  controller: _textController,
-                  focusNode: _focusNode,
-                  onFieldSubmitted: (_) => _sendMessage(),
-                  onChanged: (_) => EasyDebounce.debounce(
-                    '_model.textController',
-                    Duration(milliseconds: 10),
-                    () => safeSetState(() {}),
-                  ),
-                  autofocus: false,
-                  enabled: true,
-                  textCapitalization: TextCapitalization.sentences,
-                  textInputAction: TextInputAction.done,
-                  obscureText: false,
-                  decoration: InputDecoration(
-                    isDense: false,
-                    hintText: 'send a message',
-                    hintStyle: FlutterFlowTheme.of(context)
-                        .labelMedium
-                        .override(
-                          fontFamily:
-                              FlutterFlowTheme.of(context).labelMediumFamily,
-                          letterSpacing: 0.0,
-                          useGoogleFonts:
-                              !FlutterFlowTheme.of(context).labelMediumIsCustom,
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: FlutterFlowTheme.of(context).secondaryBackground,
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(
+              color: FlutterFlowTheme.of(context).alternate,
+              width: 2,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              GestureDetector(
+                onTap: () async {
+                  final selectedMedia = await selectMediaWithSourceBottomSheet(
+                    context: context,
+                    allowPhoto: true,
+                    allowVideo: false,
+                    pickerFontFamily:
+                        FlutterFlowTheme.of(context).bodyMediumFamily,
+                    textColor: FlutterFlowTheme.of(context).primaryText,
+                    backgroundColor:
+                        FlutterFlowTheme.of(context).secondaryBackground,
+                  );
+                  if (!mounted) return;
+                  if (selectedMedia != null &&
+                      selectedMedia.every(
+                          (m) => validateFileFormat(m.storagePath, context))) {
+                    safeSetState(() => isDataUploading = true);
+                    var selectedUploadedFiles = <FFUploadedFile>[];
+                    var downloadUrls = <String>[];
+                    try {
+                      showUploadMessage(
+                        context,
+                        'Uploading file...',
+                        showLoading: true,
+                      );
+                      selectedUploadedFiles = selectedMedia
+                          .map((m) => FFUploadedFile(
+                                name: m.storagePath.split('/').last,
+                                bytes: m.bytes,
+                                height: m.dimensions?.height,
+                                width: m.dimensions?.width,
+                                blurHash: m.blurHash,
+                                originalFilename: m.originalFilename,
+                              ))
+                          .toList();
+
+                      downloadUrls = (await Future.wait(
+                        selectedMedia.map(
+                          (m) async => await uploadData(m.storagePath, m.bytes),
                         ),
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    errorBorder: InputBorder.none,
-                    focusedErrorBorder: InputBorder.none,
+                      ))
+                          .where((u) => u != null)
+                          .map((u) => u!)
+                          .toList();
+                    } finally {
+                      if (mounted) {
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                        safeSetState(() => isDataUploading = false);
+                      }
+                    }
+                    if (!mounted) return;
+                    if (selectedUploadedFiles.length == selectedMedia.length &&
+                        downloadUrls.length == selectedMedia.length) {
+                      safeSetState(() {
+                        uploadedLocalFile = selectedUploadedFiles.first;
+                        imagePath = downloadUrls.first;
+                        uploadedFileUrl = downloadUrls.first;
+                        _selectedImageBytes = selectedUploadedFiles.first.bytes;
+                        _selectedImageFilename =
+                            selectedUploadedFiles.first.name;
+                      });
+                      showUploadMessage(context, 'Success!');
+                    } else {
+                      safeSetState(() {});
+                      showUploadMessage(context, 'Failed to upload data');
+                      return;
+                    }
+                  }
+                },
+                child: Container(
+                  margin: const EdgeInsets.only(left: 4),
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF0F3),
+                    shape: BoxShape.circle,
                   ),
-                  style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily:
-                            FlutterFlowTheme.of(context).bodyMediumFamily,
-                        fontSize: 12,
-                        letterSpacing: 0.0,
-                        useGoogleFonts:
-                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
-                      ),
-                  maxLines: 3,
-                  minLines: 1,
-                  cursorColor: FlutterFlowTheme.of(context).primaryText,
-                  enableInteractiveSelection: true,
-                  inputFormatters: [
-                    if (!isAndroid && !isiOS)
-                      TextInputFormatter.withFunction((oldValue, newValue) {
-                        return TextEditingValue(
-                          selection: newValue.selection,
-                          text: newValue.text
-                              .toCapitalization(TextCapitalization.sentences),
-                        );
-                      }),
-                    FilteringTextInputFormatter.allow(RegExp('^[^\\s].*'))
-                  ],
+                  child: Icon(
+                    Icons.camera_alt_rounded,
+                    color: FlutterFlowTheme.of(context).primary,
+                    size: 20,
+                  ),
                 ),
               ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(0, 0, 4, 0),
-            child: FlutterFlowIconButton(
-              borderColor: FlutterFlowTheme.of(context).primary,
-              borderRadius: 30,
-              buttonSize: 40,
-              fillColor: FlutterFlowTheme.of(context).primary,
-              icon: Icon(
-                Icons.send,
-                color: FlutterFlowTheme.of(context).primaryText,
-                size: 20,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(15, 0, 8, 0),
+                  child: Container(
+                    width: 200,
+                    child: TextFormField(
+                      controller: _textController,
+                      focusNode: _focusNode,
+                      onFieldSubmitted: (_) => _sendMessage(),
+                      onChanged: (_) => EasyDebounce.debounce(
+                        '_model.textController',
+                        Duration(milliseconds: 10),
+                        () => safeSetState(() {}),
+                      ),
+                      autofocus: false,
+                      enabled: true,
+                      textCapitalization: TextCapitalization.sentences,
+                      textInputAction: TextInputAction.done,
+                      obscureText: false,
+                      decoration: InputDecoration(
+                        isDense: false,
+                        hintText: 'send a message',
+                        hintStyle:
+                            FlutterFlowTheme.of(context).labelMedium.override(
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .labelMediumFamily,
+                                  letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .labelMediumIsCustom,
+                                ),
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        focusedErrorBorder: InputBorder.none,
+                      ),
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            fontSize: 12,
+                            letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
+                          ),
+                      maxLines: 3,
+                      minLines: 1,
+                      cursorColor: FlutterFlowTheme.of(context).primaryText,
+                      enableInteractiveSelection: true,
+                      inputFormatters: [
+                        if (!isAndroid && !isiOS)
+                          TextInputFormatter.withFunction((oldValue, newValue) {
+                            return TextEditingValue(
+                              selection: newValue.selection,
+                              text: newValue.text.toCapitalization(
+                                  TextCapitalization.sentences),
+                            );
+                          }),
+                        FilteringTextInputFormatter.allow(RegExp('^[^\\s].*'))
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              onPressed: _sendMessage,
-            ),
+              Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(0, 0, 4, 0),
+                child: FlutterFlowIconButton(
+                  borderColor: FlutterFlowTheme.of(context).primary,
+                  borderRadius: 30,
+                  buttonSize: 40,
+                  fillColor: FlutterFlowTheme.of(context).primary,
+                  icon: Icon(
+                    Icons.send,
+                    color: FlutterFlowTheme.of(context).primaryText,
+                    size: 20,
+                  ),
+                  onPressed: _sendMessage,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -2707,7 +2805,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
               ),
               const SizedBox(height: 12),
               Text(
-                'This private community chat is an intimate close-friends circle reserved exclusively for active babes club members ♡',
+                'This private community chat is an intimate close-friends circle reserved exclusively for active babes club members \u2661',
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
@@ -2732,7 +2830,7 @@ class _BabesClubChatWidgetState extends State<BabesClubChatWidget> {
                     context.pushNamed(JoinClubWidget.routeName);
                   },
                   child: const Text(
-                    'Join babes club ♡',
+                    'Join babes club \u2661',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,

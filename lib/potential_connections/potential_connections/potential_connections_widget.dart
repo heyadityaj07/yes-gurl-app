@@ -99,8 +99,10 @@ class _PotentialConnectionsWidgetState extends State<PotentialConnectionsWidget>
           ),
         });
         if (currentUserReference != null) {
-          if (valueOrDefault(currentUserDocument?.updatedTime, '') ==
-              dateTimeFormat("MMM d, yyyy", getCurrentTimestamp)) {
+          if ((valueOrDefault(currentUserDocument?.updatedTime, '') ==
+                  dateTimeFormat("MMM d, yyyy", getCurrentTimestamp)) &&
+              ((currentUserDocument?.todayUserList?.toList() ?? []).length >
+                  0)) {
             logFirebaseEvent('potentialConnections_custom_action');
             _model.todayuserList = await actions.getMatchingTodayUserProfiles(
               (currentUserDocument?.todayUserList?.toList() ?? []).toList(),
@@ -216,10 +218,16 @@ class _PotentialConnectionsWidgetState extends State<PotentialConnectionsWidget>
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).secondaryBackground,
           automaticallyImplyLeading: false,
-          title: wrapWithModel(
-            model: _model.commonAppbarModel,
-            updateCallback: () => safeSetState(() {}),
-            child: CommonAppbarWidget(),
+          title: Container(
+            width: double.infinity,
+            child: Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+              child: wrapWithModel(
+                model: _model.commonAppbarModel,
+                updateCallback: () => safeSetState(() {}),
+                child: CommonAppbarWidget(),
+              ),
+            ),
           ),
           actions: [],
           centerTitle: true,
@@ -993,194 +1001,242 @@ class _PotentialConnectionsWidgetState extends State<PotentialConnectionsWidget>
                                                             (usersIndex) {
                                                           final usersItem =
                                                               users[usersIndex];
-                                                          return Padding(
-                                                            padding:
-                                                                EdgeInsetsDirectional
-                                                                    .fromSTEB(
-                                                                        0.0,
-                                                                        8.0,
-                                                                        0.0,
-                                                                        8.0),
-                                                            child:
-                                                                StreamBuilder<
-                                                                    UserRecord>(
-                                                              stream: UserRecord
-                                                                  .getDocument(
-                                                                      usersItem),
-                                                              builder: (context,
-                                                                  snapshot) {
-                                                                // Customize what your widget looks like when it's loading.
-                                                                if (!snapshot
-                                                                    .hasData) {
-                                                                  return Center(
+                                                          return StreamBuilder<
+                                                              UserRecord>(
+                                                            stream: UserRecord
+                                                                .getDocument(
+                                                                    usersItem),
+                                                            builder: (context,
+                                                                snapshot) {
+                                                              // Customize what your widget looks like when it's loading.
+                                                              if (!snapshot
+                                                                  .hasData) {
+                                                                return Center(
+                                                                  child:
+                                                                      SizedBox(
+                                                                    width: 50,
+                                                                    height: 50,
                                                                     child:
-                                                                        SizedBox(
-                                                                      width: 50,
-                                                                      height:
-                                                                          50,
-                                                                      child:
-                                                                          CircularProgressIndicator(
-                                                                        valueColor:
-                                                                            AlwaysStoppedAnimation<Color>(
+                                                                        CircularProgressIndicator(
+                                                                      valueColor:
+                                                                          AlwaysStoppedAnimation<
+                                                                              Color>(
+                                                                        Colors
+                                                                            .transparent,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              }
+
+                                                              final containerUserRecord =
+                                                                  snapshot
+                                                                      .data!;
+
+                                                              return InkWell(
+                                                                splashColor: Colors
+                                                                    .transparent,
+                                                                focusColor: Colors
+                                                                    .transparent,
+                                                                hoverColor: Colors
+                                                                    .transparent,
+                                                                highlightColor:
+                                                                    Colors
+                                                                        .transparent,
+                                                                onTap:
+                                                                    () async {
+                                                                  logFirebaseEvent(
+                                                                      'POTENTIAL_CONNECTIONS_Container_m4yy73c7');
+                                                                  if (containerUserRecord
+                                                                          .isDeactivated ==
+                                                                      true) {
+                                                                    logFirebaseEvent(
+                                                                        'Container_bottom_sheet');
+                                                                    await showModalBottomSheet(
+                                                                      isScrollControlled:
+                                                                          true,
+                                                                      backgroundColor:
                                                                           Colors
                                                                               .transparent,
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  );
-                                                                }
-
-                                                                final containerUserRecord =
-                                                                    snapshot
-                                                                        .data!;
-
-                                                                return InkWell(
-                                                                  splashColor:
-                                                                      Colors
-                                                                          .transparent,
-                                                                  focusColor: Colors
-                                                                      .transparent,
-                                                                  hoverColor: Colors
-                                                                      .transparent,
-                                                                  highlightColor:
-                                                                      Colors
-                                                                          .transparent,
-                                                                  onTap:
-                                                                      () async {
-                                                                    logFirebaseEvent(
-                                                                        'POTENTIAL_CONNECTIONS_Container_m4yy73c7');
-                                                                    if (containerUserRecord
-                                                                            .isDeactivated ==
-                                                                        true) {
-                                                                      logFirebaseEvent(
-                                                                          'Container_bottom_sheet');
-                                                                      await showModalBottomSheet(
-                                                                        isScrollControlled:
-                                                                            true,
-                                                                        backgroundColor:
-                                                                            Colors.transparent,
-                                                                        enableDrag:
-                                                                            false,
-                                                                        context:
-                                                                            context,
-                                                                        builder:
-                                                                            (context) {
-                                                                          return GestureDetector(
-                                                                            onTap:
-                                                                                () {
-                                                                              FocusScope.of(context).unfocus();
-                                                                              FocusManager.instance.primaryFocus?.unfocus();
-                                                                            },
+                                                                      enableDrag:
+                                                                          false,
+                                                                      context:
+                                                                          context,
+                                                                      builder:
+                                                                          (context) {
+                                                                        return GestureDetector(
+                                                                          onTap:
+                                                                              () {
+                                                                            FocusScope.of(context).unfocus();
+                                                                            FocusManager.instance.primaryFocus?.unfocus();
+                                                                          },
+                                                                          child:
+                                                                              Padding(
+                                                                            padding:
+                                                                                MediaQuery.viewInsetsOf(context),
                                                                             child:
-                                                                                Padding(
-                                                                              padding: MediaQuery.viewInsetsOf(context),
-                                                                              child: LinkUpMessageWidget(
-                                                                                description: 'They\'ve paused their account',
-                                                                                title: '  ',
-                                                                              ),
+                                                                                LinkUpMessageWidget(
+                                                                              description: 'They\'ve paused their account',
+                                                                              title: '  ',
                                                                             ),
-                                                                          );
-                                                                        },
-                                                                      ).then((value) =>
-                                                                          safeSetState(
-                                                                              () {}));
-                                                                    } else {
-                                                                      if ((currentUserDocument?.messageSent?.toList() ??
-                                                                              [])
-                                                                          .contains(
-                                                                              usersItem)) {
-                                                                        logFirebaseEvent(
-                                                                            'Container_show_snack_bar');
-                                                                        ScaffoldMessenger.of(context)
-                                                                            .showSnackBar(
-                                                                          SnackBar(
-                                                                            content:
-                                                                                Text(
-                                                                              'You\'ve already reached out to this profile',
-                                                                              style: TextStyle(
-                                                                                color: FlutterFlowTheme.of(context).primaryText,
-                                                                              ),
-                                                                            ),
-                                                                            duration:
-                                                                                Duration(milliseconds: 4000),
-                                                                            backgroundColor:
-                                                                                FlutterFlowTheme.of(context).secondary,
                                                                           ),
                                                                         );
-                                                                      } else {
-                                                                        logFirebaseEvent(
-                                                                            'Container_navigate_to');
-
-                                                                        context
-                                                                            .pushNamed(
-                                                                          PotentialMatchesProfileWidget
-                                                                              .routeName,
-                                                                          queryParameters:
-                                                                              {
-                                                                            'userRef':
-                                                                                serializeParam(
-                                                                              usersItem,
-                                                                              ParamType.DocumentReference,
+                                                                      },
+                                                                    ).then((value) =>
+                                                                        safeSetState(
+                                                                            () {}));
+                                                                  } else {
+                                                                    if ((currentUserDocument?.messageSent?.toList() ??
+                                                                            [])
+                                                                        .contains(
+                                                                            usersItem)) {
+                                                                      logFirebaseEvent(
+                                                                          'Container_show_snack_bar');
+                                                                      ScaffoldMessenger.of(
+                                                                              context)
+                                                                          .showSnackBar(
+                                                                        SnackBar(
+                                                                          content:
+                                                                              Text(
+                                                                            'You\'ve already reached out to this profile',
+                                                                            style:
+                                                                                TextStyle(
+                                                                              color: FlutterFlowTheme.of(context).primaryText,
                                                                             ),
-                                                                          }.withoutNulls,
-                                                                        );
-                                                                      }
+                                                                          ),
+                                                                          duration:
+                                                                              Duration(milliseconds: 4000),
+                                                                          backgroundColor:
+                                                                              FlutterFlowTheme.of(context).secondary,
+                                                                        ),
+                                                                      );
+                                                                    } else {
+                                                                      logFirebaseEvent(
+                                                                          'Container_navigate_to');
+
+                                                                      context
+                                                                          .pushNamed(
+                                                                        PotentialMatchesProfileWidget
+                                                                            .routeName,
+                                                                        queryParameters:
+                                                                            {
+                                                                          'userRef':
+                                                                              serializeParam(
+                                                                            usersItem,
+                                                                            ParamType.DocumentReference,
+                                                                          ),
+                                                                        }.withoutNulls,
+                                                                      );
                                                                     }
-                                                                  },
+                                                                  }
+                                                                },
+                                                                child: Material(
+                                                                  color: Colors
+                                                                      .transparent,
+                                                                  elevation:
+                                                                      0.0,
+                                                                  shape:
+                                                                      RoundedRectangleBorder(
+                                                                    borderRadius:
+                                                                        BorderRadius.circular(
+                                                                            16.0),
+                                                                  ),
                                                                   child:
-                                                                      Material(
-                                                                    color: Colors
-                                                                        .transparent,
-                                                                    elevation:
-                                                                        0.0,
-                                                                    shape:
-                                                                        RoundedRectangleBorder(
+                                                                      Container(
+                                                                    width: MediaQuery.sizeOf(context)
+                                                                            .width *
+                                                                        1.0,
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .secondaryBackground,
                                                                       borderRadius:
                                                                           BorderRadius.circular(
-                                                                              0.0),
+                                                                              16.0),
                                                                     ),
                                                                     child:
-                                                                        Container(
-                                                                      width: MediaQuery.sizeOf(context)
-                                                                              .width *
-                                                                          1.0,
-                                                                      decoration:
-                                                                          BoxDecoration(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .secondaryBackground,
-                                                                        borderRadius:
-                                                                            BorderRadius.circular(0.0),
-                                                                      ),
+                                                                        Visibility(
+                                                                      visible: (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() ==
+                                                                              '0') ||
+                                                                          (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() ==
+                                                                              '1'),
                                                                       child:
-                                                                          Visibility(
-                                                                        visible: (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() ==
-                                                                                '0') ||
-                                                                            (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() ==
-                                                                                '1'),
+                                                                          Padding(
+                                                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                                                            0.0,
+                                                                            12.0,
+                                                                            0.0,
+                                                                            12.0),
                                                                         child:
-                                                                            Padding(
-                                                                          padding: EdgeInsetsDirectional.fromSTEB(
-                                                                              0.0,
-                                                                              8.0,
-                                                                              0.0,
-                                                                              8.0),
-                                                                          child:
-                                                                              Column(
-                                                                            mainAxisSize:
-                                                                                MainAxisSize.max,
-                                                                            crossAxisAlignment:
-                                                                                CrossAxisAlignment.start,
-                                                                            children: [
-                                                                              if (functions.isValidUrl(containerUserRecord.displayImage) ?? true)
-                                                                                Stack(
-                                                                                  children: [
-                                                                                    if ((currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem))
-                                                                                      Container(
-                                                                                        decoration: BoxDecoration(),
-                                                                                        child: Visibility(
-                                                                                          visible: containerUserRecord.displayImage != null && containerUserRecord.displayImage != '',
-                                                                                          child: Opacity(
-                                                                                            opacity: 0.6,
+                                                                            Column(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          crossAxisAlignment:
+                                                                              CrossAxisAlignment.start,
+                                                                          children: [
+                                                                            if (functions.isValidUrl(containerUserRecord.displayImage) ??
+                                                                                true)
+                                                                              ClipRRect(
+                                                                                borderRadius: BorderRadius.circular(16.0),
+                                                                                child: Container(
+                                                                                  decoration: BoxDecoration(
+                                                                                    borderRadius: BorderRadius.circular(16.0),
+                                                                                  ),
+                                                                                  child: Stack(
+                                                                                    alignment: AlignmentDirectional(-1.0, -1.0),
+                                                                                    children: [
+                                                                                      if ((currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem))
+                                                                                        Container(
+                                                                                          decoration: BoxDecoration(),
+                                                                                          child: Stack(
+                                                                                            alignment: AlignmentDirectional(1.0, -1.0),
+                                                                                            children: [
+                                                                                              if (containerUserRecord.displayImage != null && containerUserRecord.displayImage != '')
+                                                                                                Opacity(
+                                                                                                  opacity: 0.6,
+                                                                                                  child: Container(
+                                                                                                    width: MediaQuery.sizeOf(context).width * 1.0,
+                                                                                                    height: 200.0,
+                                                                                                    child: custom_widgets.ImageView(
+                                                                                                      width: MediaQuery.sizeOf(context).width * 1.0,
+                                                                                                      height: 200.0,
+                                                                                                      imagePath: containerUserRecord.displayImage,
+                                                                                                    ),
+                                                                                                  ),
+                                                                                                ),
+                                                                                              Align(
+                                                                                                alignment: AlignmentDirectional(1.0, -1.0),
+                                                                                                child: Padding(
+                                                                                                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 12.0, 12.0, 0.0),
+                                                                                                  child: Container(
+                                                                                                    decoration: BoxDecoration(
+                                                                                                      color: FlutterFlowTheme.of(context).primaryText,
+                                                                                                      borderRadius: BorderRadius.circular(20.0),
+                                                                                                    ),
+                                                                                                    child: Padding(
+                                                                                                      padding: EdgeInsetsDirectional.fromSTEB(12.0, 6.0, 12.0, 6.0),
+                                                                                                      child: Text(
+                                                                                                        'messaged',
+                                                                                                        style: FlutterFlowTheme.of(context).bodySmall.override(
+                                                                                                              fontFamily: FlutterFlowTheme.of(context).bodySmallFamily,
+                                                                                                              color: FlutterFlowTheme.of(context).secondaryBackground,
+                                                                                                              letterSpacing: 0.0,
+                                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodySmallIsCustom,
+                                                                                                            ),
+                                                                                                      ),
+                                                                                                    ),
+                                                                                                  ),
+                                                                                                ),
+                                                                                              ),
+                                                                                            ],
+                                                                                          ),
+                                                                                        ),
+                                                                                      if (!(currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem))
+                                                                                        Align(
+                                                                                          alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                          child: Container(
+                                                                                            decoration: BoxDecoration(),
                                                                                             child: Container(
                                                                                               width: MediaQuery.sizeOf(context).width * 1.0,
                                                                                               height: 200.0,
@@ -1192,92 +1248,76 @@ class _PotentialConnectionsWidgetState extends State<PotentialConnectionsWidget>
                                                                                             ),
                                                                                           ),
                                                                                         ),
-                                                                                      ),
-                                                                                    if (!(currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem))
-                                                                                      Align(
-                                                                                        alignment: AlignmentDirectional(0.0, 0.0),
-                                                                                        child: Container(
-                                                                                          decoration: BoxDecoration(),
-                                                                                          child: Container(
-                                                                                            width: MediaQuery.sizeOf(context).width * 1.0,
-                                                                                            height: 200.0,
-                                                                                            child: custom_widgets.ImageView(
-                                                                                              width: MediaQuery.sizeOf(context).width * 1.0,
-                                                                                              height: 200.0,
-                                                                                              imagePath: containerUserRecord.displayImage,
-                                                                                            ),
+                                                                                    ],
+                                                                                  ),
+                                                                                ),
+                                                                              ),
+                                                                            Padding(
+                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
+                                                                              child: Text(
+                                                                                containerUserRecord.displayName,
+                                                                                style: FlutterFlowTheme.of(context).headlineSmall.override(
+                                                                                      fontFamily: FlutterFlowTheme.of(context).headlineSmallFamily,
+                                                                                      color: (currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem) ? Color(0x8357636C) : FlutterFlowTheme.of(context).primaryText,
+                                                                                      letterSpacing: 0.0,
+                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).headlineSmallIsCustom,
+                                                                                    ),
+                                                                              ),
+                                                                            ),
+                                                                            Padding(
+                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
+                                                                              child: Row(
+                                                                                mainAxisSize: MainAxisSize.max,
+                                                                                children: [
+                                                                                  Container(
+                                                                                    width: 12.0,
+                                                                                    height: 12.0,
+                                                                                    decoration: BoxDecoration(
+                                                                                      color: () {
+                                                                                        if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '0') {
+                                                                                          return FlutterFlowTheme.of(context).primary;
+                                                                                        } else if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '1') {
+                                                                                          return FlutterFlowTheme.of(context).secondary;
+                                                                                        } else {
+                                                                                          return FlutterFlowTheme.of(context).tertiary;
+                                                                                        }
+                                                                                      }(),
+                                                                                      shape: BoxShape.circle,
+                                                                                    ),
+                                                                                  ),
+                                                                                  Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
+                                                                                    child: Text(
+                                                                                      () {
+                                                                                        if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '0') {
+                                                                                          return 'compatible';
+                                                                                        } else if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '1') {
+                                                                                          return 'possible';
+                                                                                        } else {
+                                                                                          return 'try your luck';
+                                                                                        }
+                                                                                      }(),
+                                                                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                            fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                            color: (currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem) ? Color(0x8357636C) : FlutterFlowTheme.of(context).primaryText,
+                                                                                            letterSpacing: 0.0,
+                                                                                            useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                           ),
-                                                                                        ),
-                                                                                      ),
-                                                                                  ],
-                                                                                ),
-                                                                              Padding(
-                                                                                padding: EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
-                                                                                child: Text(
-                                                                                  containerUserRecord.displayName,
-                                                                                  style: FlutterFlowTheme.of(context).headlineSmall.override(
-                                                                                        fontFamily: FlutterFlowTheme.of(context).headlineSmallFamily,
-                                                                                        color: (currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem) ? Color(0x8357636C) : FlutterFlowTheme.of(context).primaryText,
-                                                                                        letterSpacing: 0.0,
-                                                                                        useGoogleFonts: !FlutterFlowTheme.of(context).headlineSmallIsCustom,
-                                                                                      ),
-                                                                                ),
-                                                                              ),
-                                                                              Padding(
-                                                                                padding: EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
-                                                                                child: Row(
-                                                                                  mainAxisSize: MainAxisSize.max,
-                                                                                  children: [
-                                                                                    Container(
-                                                                                      width: 12.0,
-                                                                                      height: 12.0,
-                                                                                      decoration: BoxDecoration(
-                                                                                        color: () {
-                                                                                          if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '0') {
-                                                                                            return FlutterFlowTheme.of(context).primary;
-                                                                                          } else if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '1') {
-                                                                                            return FlutterFlowTheme.of(context).secondary;
-                                                                                          } else {
-                                                                                            return FlutterFlowTheme.of(context).tertiary;
-                                                                                          }
-                                                                                        }(),
-                                                                                        shape: BoxShape.circle,
-                                                                                      ),
                                                                                     ),
-                                                                                    Padding(
-                                                                                      padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 0.0, 0.0),
-                                                                                      child: Text(
-                                                                                        () {
-                                                                                          if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '0') {
-                                                                                            return 'compatible';
-                                                                                          } else if (functions.getRecommendation(containerUserRecord.personalityType, valueOrDefault(currentUserDocument?.personalityType, '')).toString() == '1') {
-                                                                                            return 'possible';
-                                                                                          } else {
-                                                                                            return 'try your luck';
-                                                                                          }
-                                                                                        }(),
-                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                                                                                              color: (currentUserDocument?.messageSent?.toList() ?? []).contains(usersItem) ? Color(0x8357636C) : FlutterFlowTheme.of(context).primaryText,
-                                                                                              letterSpacing: 0.0,
-                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
-                                                                                            ),
-                                                                                      ),
-                                                                                    ),
-                                                                                  ],
-                                                                                ),
+                                                                                  ),
+                                                                                ],
                                                                               ),
-                                                                            ],
-                                                                          ),
+                                                                            ),
+                                                                          ],
                                                                         ),
                                                                       ),
                                                                     ),
                                                                   ),
-                                                                ).animateOnPageLoad(
-                                                                    animationsMap[
-                                                                        'containerOnPageLoadAnimation2']!);
-                                                              },
-                                                            ),
+                                                                ),
+                                                              ).animateOnPageLoad(
+                                                                  animationsMap[
+                                                                      'containerOnPageLoadAnimation2']!);
+                                                            },
                                                           );
                                                         }),
                                                       );

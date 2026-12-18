@@ -159,7 +159,7 @@ class _MeetAgainWidgetState extends State<MeetAgainWidget>
                             .set(createNotificationRecordData(
                               title: 'We met again',
                               description:
-                                  '${currentUserDisplayName}${' (${currentUserUid})'} does not want to meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
+                                  '${currentUserDisplayName}${' (${currentUserUid})'} does not want to meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference?.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
                               sentBy: currentUserReference,
                               user: currentUserReference,
                               sentAt: getCurrentTimestamp,
@@ -222,7 +222,7 @@ class _MeetAgainWidgetState extends State<MeetAgainWidget>
                             .set(createNotificationRecordData(
                               title: 'We met again',
                               description:
-                                  '${currentUserDisplayName}${' (${currentUserUid})'} is not sure if would meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
+                                  '${currentUserDisplayName}${' (${currentUserUid})'} is not sure if would meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference?.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
                               sentBy: currentUserReference,
                               user: currentUserReference,
                               sentAt: getCurrentTimestamp,
@@ -285,7 +285,7 @@ class _MeetAgainWidgetState extends State<MeetAgainWidget>
                             .set(createNotificationRecordData(
                               title: 'We met again',
                               description:
-                                  '${currentUserDisplayName}${' (${currentUserUid})'} ready to meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
+                                  '${currentUserDisplayName}${' (${currentUserUid})'} ready to meet again with ${_model.userDoc?.displayName}${' (${_model.userDoc?.reference?.id})'} through Chat on ${dateTimeFormat("yMMMd", getCurrentTimestamp)}',
                               sentBy: currentUserReference,
                               user: currentUserReference,
                               sentAt: getCurrentTimestamp,

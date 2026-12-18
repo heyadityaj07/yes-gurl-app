@@ -67,7 +67,7 @@ class _PromptAnswerCardWidgetState extends State<PromptAnswerCardWidget> {
           textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
-              widget!.question!,
+              valueOrDefault<String>(widget!.question, ''),
               style: FlutterFlowTheme.of(context).labelMedium.override(
                     fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                     color: FlutterFlowTheme.of(context).secondaryText,
@@ -77,7 +77,7 @@ class _PromptAnswerCardWidgetState extends State<PromptAnswerCardWidget> {
                   ),
             ),
             Text(
-              widget!.answer!,
+              valueOrDefault<String>(widget!.answer, ''),
               style: FlutterFlowTheme.of(context).bodyMedium.override(
                     fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                     color: FlutterFlowTheme.of(context).primaryText,

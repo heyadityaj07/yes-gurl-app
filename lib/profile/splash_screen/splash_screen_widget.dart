@@ -127,6 +127,11 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget>
                         logFirebaseEvent('SplashScreen_navigate_to');
 
                         context.goNamed(Signup008aWidget.routeName);
+                      } else if (!valueOrDefault<bool>(
+                          currentUserDocument?.locationUpdated, false)) {
+                        logFirebaseEvent('SplashScreen_navigate_to');
+
+                        context.goNamed(SignUp004Widget.routeName);
                       } else {
                         logFirebaseEvent('SplashScreen_navigate_to');
 

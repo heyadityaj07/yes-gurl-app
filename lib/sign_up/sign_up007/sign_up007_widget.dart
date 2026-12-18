@@ -589,7 +589,7 @@ class _SignUp007WidgetState extends State<SignUp007Widget>
                                         .displaySmallFamily,
                                     fontSize: 18.0,
                                     letterSpacing: 0.0,
-                                    fontWeight: FontWeight.w600,
+                                    fontWeight: FontWeight.w500,
                                     useGoogleFonts:
                                         !FlutterFlowTheme.of(context)
                                             .displaySmallIsCustom,
@@ -615,7 +615,7 @@ class _SignUp007WidgetState extends State<SignUp007Widget>
                   alignment: AlignmentDirectional(1.0, -1.0),
                   child: Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 16.0, 0.0),
+                        EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 16.0, 16.0),
                     child: FlutterFlowIconButton(
                       borderColor: Colors.transparent,
                       borderRadius: 30.0,

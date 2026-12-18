@@ -64,6 +64,23 @@ class _SignUp004WidgetState extends State<SignUp004Widget>
           );
         }(),
       );
+      if (valueOrDefault(currentUserDocument?.city, '') != null &&
+          valueOrDefault(currentUserDocument?.city, '') != '') {
+        logFirebaseEvent('signUp004_set_form_field');
+        safeSetState(() {
+          _model.selectCountryValueController?.value =
+              valueOrDefault(currentUserDocument?.city, '');
+          _model.selectCountryValue =
+              valueOrDefault(currentUserDocument?.city, '');
+        });
+        logFirebaseEvent('signUp004_set_form_field');
+        safeSetState(() {
+          _model.regioncountryValueController?.value =
+              valueOrDefault(currentUserDocument?.subCity, '');
+          _model.regioncountryValue =
+              valueOrDefault(currentUserDocument?.subCity, '');
+        });
+      }
     });
 
     animationsMap.addAll({
@@ -364,6 +381,9 @@ class _SignUp004WidgetState extends State<SignUp004Widget>
                                             ?.reset();
                                         _model.regioncountryValue = null;
                                       });
+                                      logFirebaseEvent(
+                                          'selectCountry_rebuild_page');
+                                      safeSetState(() {});
                                     },
                                     width:
                                         MediaQuery.sizeOf(context).width * 0.87,
@@ -420,8 +440,15 @@ class _SignUp004WidgetState extends State<SignUp004Widget>
                                       ),
                                       options: functions.ukLocations('subcity',
                                           'null', _model.selectCountryValue),
-                                      onChanged: (val) => safeSetState(() =>
-                                          _model.regioncountryValue = val),
+                                      onChanged: (val) async {
+                                        safeSetState(() =>
+                                            _model.regioncountryValue = val);
+                                        logFirebaseEvent(
+                                            'SIGN_UP004_regioncountry_ON_FORM_WIDGET_');
+                                        logFirebaseEvent(
+                                            'regioncountry_rebuild_page');
+                                        safeSetState(() {});
+                                      },
                                       width: MediaQuery.sizeOf(context).width *
                                           0.87,
                                       height: 45.0,
@@ -658,6 +685,7 @@ class _SignUp004WidgetState extends State<SignUp004Widget>
                                 .update(createUserRecordData(
                               city: _model.selectCountryValue,
                               subCity: _model.regioncountryValue,
+                              locationUpdated: true,
                             ));
                             logFirebaseEvent('IconButton_navigate_to');
 

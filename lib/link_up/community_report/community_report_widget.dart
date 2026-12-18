@@ -213,7 +213,7 @@ class _CommunityReportWidgetState extends State<CommunityReportWidget>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'You have reported and blocked this user.  We will review this within 24 hours and take action if necessary.',
+                        'You have reported this community to Yes Gurl. We will review it within 24 hours and take action if necessary.',
                         style: TextStyle(
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),
@@ -301,7 +301,7 @@ class _CommunityReportWidgetState extends State<CommunityReportWidget>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'You have reported and blocked this user.  We will review this within 24 hours and take action if necessary.',
+                        'You have reported this community to Yes Gurl. We will review it within 24 hours and take action if necessary.',
                         style: TextStyle(
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),
@@ -389,7 +389,7 @@ class _CommunityReportWidgetState extends State<CommunityReportWidget>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'You have reported and blocked this user.  We will review this within 24 hours and take action if necessary.',
+                        'You have reported this community to Yes Gurl. We will review it within 24 hours and take action if necessary.',
                         style: TextStyle(
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),
@@ -477,7 +477,7 @@ class _CommunityReportWidgetState extends State<CommunityReportWidget>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'You have reported and blocked this user.  We will review this within 24 hours and take action if necessary.',
+                        'You have reported this community to Yes Gurl. We will review it within 24 hours and take action if necessary.',
                         style: TextStyle(
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),
@@ -565,7 +565,7 @@ class _CommunityReportWidgetState extends State<CommunityReportWidget>
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        'You have reported and blocked this user.  We will review this within 24 hours and take action if necessary.',
+                        'You have reported this community to Yes Gurl. We will review it within 24 hours and take action if necessary.',
                         style: TextStyle(
                           color: FlutterFlowTheme.of(context).primaryText,
                         ),

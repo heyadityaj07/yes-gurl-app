@@ -60,8 +60,8 @@ class _SignupProgressWidgetState extends State<SignupProgressWidget> {
         children: [
           Expanded(
             child: LinearPercentIndicator(
-              percent: (((widget!.currentStep!) ?? 0) /
-                  ((widget!.totalSteps!) ?? 0))!,
+              percent: ((valueOrDefault<int>(widget!.currentStep, 0) ?? 0) /
+                  (valueOrDefault<int>(widget!.totalSteps, 0) ?? 0))!,
               lineHeight: 6.0,
               animation: false,
               animateFromLastPercent: true,

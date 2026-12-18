@@ -49,21 +49,21 @@ class _NoDataWidgetState extends State<NoDataWidget> {
         color: Colors.transparent,
       ),
       child: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(20.0, 30.0, 20.0, 30.0),
+        padding: EdgeInsets.all(16.0),
         child: Container(
           decoration: BoxDecoration(
             color: FlutterFlowTheme.of(context).secondaryBackground,
-            borderRadius: BorderRadius.circular(0.0),
+            borderRadius: BorderRadius.circular(16.0),
           ),
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(15.0, 30.0, 15.0, 30.0),
+            padding: EdgeInsets.all(20.0),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 30.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 20.0),
                   child: Container(
                     width: 60.0,
                     height: 60.0,
@@ -110,7 +110,7 @@ class _NoDataWidgetState extends State<NoDataWidget> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                   child: FFButtonWidget(
                     onPressed: () async {
                       logFirebaseEvent('NO_DATA_COMP_showProfile_ON_TAP');
@@ -140,7 +140,7 @@ class _NoDataWidgetState extends State<NoDataWidget> {
                       borderSide: BorderSide(
                         color: FlutterFlowTheme.of(context).primary,
                       ),
-                      borderRadius: BorderRadius.circular(40.0),
+                      borderRadius: BorderRadius.circular(16.0),
                     ),
                   ),
                 ),

@@ -647,6 +647,47 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ProfileEditCopyWidget.routeName,
           path: ProfileEditCopyWidget.routePath,
           builder: (context, params) => ProfileEditCopyWidget(),
+        ),
+        FFRoute(
+          name: CommunitiesCopyWidget.routeName,
+          path: CommunitiesCopyWidget.routePath,
+          builder: (context, params) => CommunitiesCopyWidget(),
+        ),
+        FFRoute(
+          name: CommunitiesCopy2Widget.routeName,
+          path: CommunitiesCopy2Widget.routePath,
+          builder: (context, params) => CommunitiesCopy2Widget(),
+        ),
+        FFRoute(
+          name: CommunityDetailCopyWidget.routeName,
+          path: CommunityDetailCopyWidget.routePath,
+          builder: (context, params) => CommunityDetailCopyWidget(
+            communityRef: params.getParam(
+              'communityRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['community'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CommunityDiscussionsScreenWidget.routeName,
+          path: CommunityDiscussionsScreenWidget.routePath,
+          asyncParams: {
+            'community': getDoc(['community'], CommunityRecord.fromSnapshot),
+          },
+          builder: (context, params) => CommunityDiscussionsScreenWidget(
+            community: params.getParam(
+              'community',
+              ParamType.Document,
+            ),
+            messageRef: params.getParam(
+              'messageRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['community', 'messages'],
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

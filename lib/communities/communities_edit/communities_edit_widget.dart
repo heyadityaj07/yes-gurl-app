@@ -2,6 +2,7 @@ import '/auth/base_auth_user_provider.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/backend/schema/enums/enums.dart';
 import '/communities/community_info/community_info_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
@@ -224,7 +225,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                 children: [
                   Padding(
                     padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 16.0, 0.0),
+                        EdgeInsetsDirectional.fromSTEB(16.0, 20.0, 16.0, 0.0),
                     child: Text(
                       'edit community',
                       style: FlutterFlowTheme.of(context).displaySmall.override(
@@ -255,7 +256,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                                   : widget!.community!.communityImage,
                             ).image,
                           ),
-                          borderRadius: BorderRadius.circular(14.0),
+                          borderRadius: BorderRadius.circular(16.0),
                           border: Border.all(
                             color: FlutterFlowTheme.of(context).secondaryText,
                           ),
@@ -408,28 +409,28 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                             color: FlutterFlowTheme.of(context).alternate,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).primary,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         contentPadding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
@@ -441,7 +442,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                             useGoogleFonts: !FlutterFlowTheme.of(context)
                                 .bodyMediumIsCustom,
                           ),
-                      keyboardType: TextInputType.name,
+                      keyboardType: (FFKeyboardType.text).flutterValue,
                       validator: _model.nameTextControllerValidator
                           .asValidator(context),
                     ),
@@ -461,7 +462,8 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                       enabled: true,
                       obscureText: false,
                       decoration: InputDecoration(
-                        labelText: 'describe your community',
+                        isDense: false,
+                        labelText: 'description',
                         labelStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
                                   fontFamily: FlutterFlowTheme.of(context)
@@ -470,6 +472,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                                   useGoogleFonts: !FlutterFlowTheme.of(context)
                                       .labelMediumIsCustom,
                                 ),
+                        hintText: 'describe your community',
                         hintStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
                                   fontFamily: FlutterFlowTheme.of(context)
@@ -483,31 +486,30 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                             color: FlutterFlowTheme.of(context).alternate,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).primary,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         errorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
                         focusedErrorBorder: OutlineInputBorder(
                           borderSide: BorderSide(
                             color: FlutterFlowTheme.of(context).error,
                             width: 2.0,
                           ),
-                          borderRadius: BorderRadius.circular(40.0),
+                          borderRadius: BorderRadius.circular(16.0),
                         ),
-                        contentPadding:
-                            EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
+                        contentPadding: EdgeInsets.all(10.0),
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             fontFamily:
@@ -516,8 +518,11 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                             useGoogleFonts: !FlutterFlowTheme.of(context)
                                 .bodyMediumIsCustom,
                           ),
+                      maxLines: 5,
+                      minLines: 3,
                       maxLength: 150,
                       maxLengthEnforcement: MaxLengthEnforcement.enforced,
+                      keyboardType: (FFKeyboardType.multiline).flutterValue,
                       validator: _model.descriptionTextControllerValidator
                           .asValidator(context),
                     ),
@@ -591,10 +596,19 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                       ),
                       FlutterFlowRadioButton(
                         options: ['open', 'closed', 'invite only'].toList(),
-                        onChanged: true ? null : (val) => safeSetState(() {}),
+                        onChanged: (val) => safeSetState(() {}),
                         controller: _model.radioButtonValueController ??=
-                            FormFieldController<String>(
-                                widget!.community!.communityType!.name),
+                            FormFieldController<String>(() {
+                          if (widget!.community?.communityType ==
+                              CommunityType.invite) {
+                            return 'invite only';
+                          } else if (widget!.community?.communityType ==
+                              CommunityType.invite) {
+                            return 'open';
+                          } else {
+                            return 'closed';
+                          }
+                        }()),
                         optionHeight: 32.0,
                         textStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
@@ -629,8 +643,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                       animationsMap['columnOnPageLoadAnimation2']!),
                   FFButtonWidget(
                     onPressed: ((_model.image == null || _model.image == '') ||
-                            (_model.nameTextController.text == null ||
-                                _model.nameTextController.text == '') ||
+                            ((_model.nameTextController.text.trim()) == '') ||
                             (_model.descriptionTextController.text == null ||
                                 _model.descriptionTextController.text == '') ||
                             (_model.radioButtonValue == null ||
@@ -639,19 +652,50 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                         : () async {
                             logFirebaseEvent(
                                 'COMMUNITIES_EDIT_SAVE_CHANGES_BTN_ON_TAP');
-                            logFirebaseEvent('Button_backend_call');
+                            if ((_model.nameTextController.text.trim()) == '') {
+                              logFirebaseEvent('Button_show_snack_bar');
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Enter a community name',
+                                    style: TextStyle(),
+                                  ),
+                                  duration: Duration(milliseconds: 4000),
+                                ),
+                              );
+                            } else if (_model.radioButtonValue == null ||
+                                _model.radioButtonValue == '') {
+                              logFirebaseEvent('Button_show_snack_bar');
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Choose a privacy setting',
+                                    style: TextStyle(),
+                                  ),
+                                  duration: Duration(milliseconds: 4000),
+                                ),
+                              );
+                            } else {
+                              logFirebaseEvent('Button_backend_call');
 
-                            await widget!.community!.reference
-                                .update(createCommunityRecordData(
-                              name: _model.nameTextController.text,
-                              description:
-                                  _model.descriptionTextController.text,
-                              communityImage: _model.image,
-                              createdBy: currentUserReference,
-                            ));
-                            logFirebaseEvent('Button_navigate_to');
+                              await widget!.community!.reference
+                                  .update(createCommunityRecordData(
+                                name: _model.nameTextController.text.trim(),
+                                description:
+                                    _model.descriptionTextController.text,
+                                communityImage: _model.image,
+                                createdBy: currentUserReference,
+                                communityType:
+                                    _model.radioButtonValue == 'invite only'
+                                        ? CommunityType.invite
+                                        : (_model.radioButtonValue == 'open'
+                                            ? CommunityType.open
+                                            : CommunityType.closed),
+                              ));
+                              logFirebaseEvent('Button_navigate_to');
 
-                            context.goNamed(CommunitiesWidget.routeName);
+                              context.goNamed(CommunitiesWidget.routeName);
+                            }
                           },
                     text: 'save changes',
                     options: FFButtonOptions(
@@ -673,7 +717,7 @@ class _CommunitiesEditWidgetState extends State<CommunitiesEditWidget>
                                 .titleSmallIsCustom,
                           ),
                       elevation: 0.0,
-                      borderRadius: BorderRadius.circular(25.0),
+                      borderRadius: BorderRadius.circular(16.0),
                       disabledColor: FlutterFlowTheme.of(context).warning,
                     ),
                   ).animateOnPageLoad(

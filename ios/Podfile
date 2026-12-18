@@ -58,7 +58,6 @@ post_install do |installer|
         'PERMISSION_NOTIFICATIONS=1',
       ]
     end
-
   end
 end
 

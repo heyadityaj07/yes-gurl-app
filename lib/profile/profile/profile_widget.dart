@@ -4,11 +4,13 @@ import '/backend/backend.dart';
 import '/components/common_appbar_widget.dart';
 import '/components/navbar_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/profile/logout/logout_widget.dart';
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
@@ -18,6 +20,7 @@ import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:provider/provider.dart';
@@ -34,10 +37,13 @@ class ProfileWidget extends StatefulWidget {
   State<ProfileWidget> createState() => _ProfileWidgetState();
 }
 
-class _ProfileWidgetState extends State<ProfileWidget> {
+class _ProfileWidgetState extends State<ProfileWidget>
+    with TickerProviderStateMixin {
   late ProfileModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
@@ -176,6 +182,21 @@ class _ProfileWidgetState extends State<ProfileWidget> {
       }
     });
 
+    animationsMap.addAll({
+      'columnOnPageLoadAnimation': AnimationInfo(
+        trigger: AnimationTrigger.onPageLoad,
+        effectsBuilder: () => [
+          FadeEffect(
+            curve: Curves.easeInOut,
+            delay: 100.0.ms,
+            duration: 600.0.ms,
+            begin: 0.0,
+            end: 1.0,
+          ),
+        ],
+      ),
+    });
+
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
@@ -270,20 +291,20 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                   );
                                 },
                                 child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(20.0),
+                                  borderRadius: BorderRadius.circular(16.0),
                                   child: Container(
-                                    width: 140.0,
-                                    height: 140.0,
+                                    width: 100.0,
+                                    height: 100.0,
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20.0),
+                                      borderRadius: BorderRadius.circular(16.0),
                                     ),
                                     child: AuthUserStreamWidget(
                                       builder: (context) => Container(
-                                        width: 140.0,
-                                        height: 140.0,
+                                        width: 100.0,
+                                        height: 100.0,
                                         child: custom_widgets.ImageView(
-                                          width: 140.0,
-                                          height: 140.0,
+                                          width: 100.0,
+                                          height: 100.0,
                                           imagePath: valueOrDefault(
                                               currentUserDocument?.displayImage,
                                               ''),
@@ -354,9 +375,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                       child: Container(
                                         decoration: BoxDecoration(
                                           color: FlutterFlowTheme.of(context)
-                                              .tertiary,
+                                              .primary,
                                           borderRadius:
-                                              BorderRadius.circular(20.0),
+                                              BorderRadius.circular(16.0),
                                         ),
                                         child: Padding(
                                           padding:
@@ -442,13 +463,30 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                             ),
                           ].divide(SizedBox(width: 8.0)),
                         ),
-                        if ((valueOrDefault<bool>(
-                                    currentUserDocument?.isPromptPass, false) !=
-                                true) ||
-                            (valueOrDefault<bool>(
-                                    currentUserDocument?.isInterestPass,
-                                    false) !=
-                                true))
+                        if (!((valueOrDefault<bool>(
+                                        currentUserDocument?.isPromptPass,
+                                        false) ==
+                                    true) ||
+                                ((valueOrDefault(currentUserDocument?.prompt1answer, '') !=
+                                            null &&
+                                        valueOrDefault(currentUserDocument?.prompt1answer, '') !=
+                                            '') &&
+                                    (valueOrDefault(
+                                            currentUserDocument?.prompt1answer,
+                                            '') !=
+                                        ''))) ||
+                            !((valueOrDefault<bool>(
+                                        currentUserDocument?.isInterestPass,
+                                        false) ==
+                                    true) ||
+                                ((valueOrDefault(currentUserDocument?.interest1, '') !=
+                                            null &&
+                                        valueOrDefault(
+                                                currentUserDocument?.interest1,
+                                                '') !=
+                                            '') &&
+                                    (valueOrDefault(currentUserDocument?.interest1, '') !=
+                                        ''))))
                           AuthUserStreamWidget(
                             builder: (context) => InkWell(
                               splashColor: Colors.transparent,
@@ -466,7 +504,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                 width: double.infinity,
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context).secondary,
-                                  borderRadius: BorderRadius.circular(20.0),
+                                  borderRadius: BorderRadius.circular(16.0),
                                   border: Border.all(
                                     color:
                                         FlutterFlowTheme.of(context).secondary,
@@ -573,16 +611,34 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                           ),
                                         ].divide(SizedBox(width: 12.0)),
                                       ),
-                                      if ((valueOrDefault<bool>(
-                                                  currentUserDocument
-                                                      ?.isPromptPass,
-                                                  false) ==
-                                              true) ||
-                                          (valueOrDefault<bool>(
-                                                  currentUserDocument
-                                                      ?.isInterestPass,
-                                                  false) ==
-                                              true))
+                                      if (!((valueOrDefault<bool>(
+                                                      currentUserDocument
+                                                          ?.isPromptPass,
+                                                      false) ==
+                                                  true) ||
+                                              ((valueOrDefault(currentUserDocument?.prompt1answer, '') != null &&
+                                                      valueOrDefault(
+                                                              currentUserDocument
+                                                                  ?.prompt1answer,
+                                                              '') !=
+                                                          '') &&
+                                                  (valueOrDefault(
+                                                          currentUserDocument
+                                                              ?.prompt1answer,
+                                                          '') !=
+                                                      ''))) ||
+                                          !((valueOrDefault<bool>(
+                                                      currentUserDocument
+                                                          ?.isInterestPass,
+                                                      false) ==
+                                                  true) ||
+                                              ((valueOrDefault(currentUserDocument?.interest1, '') != null &&
+                                                      valueOrDefault(
+                                                              currentUserDocument
+                                                                  ?.interest1,
+                                                              '') !=
+                                                          '') &&
+                                                  (valueOrDefault(currentUserDocument?.interest1, '') != ''))))
                                         LinearPercentIndicator(
                                           percent: () {
                                             if (((valueOrDefault<bool>(currentUserDocument?.isPromptPass, false) == true) ||
@@ -606,9 +662,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                     ((valueOrDefault(currentUserDocument?.interest1, '') != null &&
                                                             valueOrDefault(currentUserDocument?.interest1, '') != '') &&
                                                         (valueOrDefault(currentUserDocument?.interest1, '') != '')))) {
-                                              return 0.8;
+                                              return 0.9;
                                             } else {
-                                              return 0.0;
+                                              return 0.8;
                                             }
                                           }(),
                                           animation: false,
@@ -654,9 +710,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                       ((valueOrDefault(currentUserDocument?.interest1, '') != null &&
                                                               valueOrDefault(currentUserDocument?.interest1, '') != '') &&
                                                           (valueOrDefault(currentUserDocument?.interest1, '') != '')))) {
-                                                return 50;
+                                                return 90;
                                               } else {
-                                                return 0;
+                                                return 80;
                                               }
                                             }().toString()}% done',
                                             style: FlutterFlowTheme.of(context)
@@ -692,7 +748,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                             .titleSmallFamily,
                                                     color: FlutterFlowTheme.of(
                                                             context)
-                                                        .accent2,
+                                                        .accent4,
                                                     letterSpacing: 0.0,
                                                     useGoogleFonts:
                                                         !FlutterFlowTheme.of(
@@ -709,19 +765,37 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                               ),
                             ),
                           ),
-                        if ((valueOrDefault<bool>(
-                                    currentUserDocument?.isPromptPass, false) ==
-                                true) &&
-                            (valueOrDefault<bool>(
-                                    currentUserDocument?.isInterestPass,
-                                    false) ==
-                                true))
+                        if (((valueOrDefault<bool>(
+                                        currentUserDocument?.isPromptPass,
+                                        false) ==
+                                    true) ||
+                                ((valueOrDefault(currentUserDocument?.prompt1answer, '') !=
+                                            null &&
+                                        valueOrDefault(currentUserDocument?.prompt1answer, '') !=
+                                            '') &&
+                                    (valueOrDefault(
+                                            currentUserDocument?.prompt1answer,
+                                            '') !=
+                                        ''))) &&
+                            ((valueOrDefault<bool>(
+                                        currentUserDocument?.isInterestPass,
+                                        false) ==
+                                    true) ||
+                                ((valueOrDefault(currentUserDocument?.interest1, '') !=
+                                            null &&
+                                        valueOrDefault(
+                                                currentUserDocument?.interest1,
+                                                '') !=
+                                            '') &&
+                                    (valueOrDefault(currentUserDocument?.interest1, '') !=
+                                        ''))))
                           AuthUserStreamWidget(
                             builder: (context) => Container(
                               width: double.infinity,
                               decoration: BoxDecoration(
-                                color: Color(0xFFF6F1F2),
-                                borderRadius: BorderRadius.circular(20.0),
+                                color:
+                                    FlutterFlowTheme.of(context).customColor1,
+                                borderRadius: BorderRadius.circular(16.0),
                                 border: Border.all(
                                   color: Colors.transparent,
                                   width: 0.0,
@@ -775,6 +849,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                           context)
                                                       .primaryText,
                                                   letterSpacing: 0.0,
+                                                  fontWeight: FontWeight.bold,
                                                   useGoogleFonts:
                                                       !FlutterFlowTheme.of(
                                                               context)
@@ -866,7 +941,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                       .secondaryBackground,
                                               fontSize: 14.0,
                                               letterSpacing: 0.0,
-                                              fontWeight: FontWeight.normal,
+                                              fontWeight: FontWeight.w500,
                                               useGoogleFonts:
                                                   !FlutterFlowTheme.of(context)
                                                       .titleSmallIsCustom,
@@ -1207,7 +1282,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                 ),
               ),
             ],
-          ),
+          ).animateOnPageLoad(animationsMap['columnOnPageLoadAnimation']!),
         ),
       ),
     );

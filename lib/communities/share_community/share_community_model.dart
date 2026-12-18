@@ -18,6 +18,7 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'share_community_widget.dart' show ShareCommunityWidget;
+import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -38,6 +39,8 @@ class ShareCommunityModel extends FlutterFlowModel<ShareCommunityWidget> {
   String? Function(BuildContext, String?)? textControllerValidator;
   // Stores action output result for [Backend Call - Create Document] action in Column widget.
   ChatMessageRecord? eventImageChats;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  List<MembersRecord>? existingMembers;
   // Model for NoShareConnection component.
   late NoShareConnectionModel noShareConnectionModel;
 

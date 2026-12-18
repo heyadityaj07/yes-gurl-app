@@ -28,6 +28,8 @@ import 'package:provider/provider.dart';
 class JoinClubModel extends FlutterFlowModel<JoinClubWidget> {
   ///  State fields for stateful widgets in this page.
 
+  // Stores action output result for [Custom Action - getClubPrice] action in joinClub widget.
+  String? price;
   // Stores action output result for [Firestore Query - Query a collection] action in joinClub widget.
   ClubFeaturesRecord? clubFeature;
   // Stores action output result for [Custom Action - joinOrRestoreBabesClub] action in Container widget.

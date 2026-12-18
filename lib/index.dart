@@ -120,3 +120,11 @@ export '/sign_up/signup008a/signup008a_widget.dart' show Signup008aWidget;
 export '/profile/profile_copy/profile_copy_widget.dart' show ProfileCopyWidget;
 export '/profile/profile_edit_copy/profile_edit_copy_widget.dart'
     show ProfileEditCopyWidget;
+export '/communities/communities_copy/communities_copy_widget.dart'
+    show CommunitiesCopyWidget;
+export '/communities/communities_copy2/communities_copy2_widget.dart'
+    show CommunitiesCopy2Widget;
+export '/communities/community_detail_copy/community_detail_copy_widget.dart'
+    show CommunityDetailCopyWidget;
+export '/communities/community_discussions_screen/community_discussions_screen_widget.dart'
+    show CommunityDiscussionsScreenWidget;

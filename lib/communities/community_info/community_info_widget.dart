@@ -132,39 +132,23 @@ class _CommunityInfoWidgetState extends State<CommunityInfoWidget>
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: 'anyone can join ',
-                          style: TextStyle(),
-                        ),
-                        TextSpan(
-                          text: 'open ',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        TextSpan(
-                          text: 'groups, women need to request access to join ',
-                          style: TextStyle(),
-                        ),
-                        TextSpan(
-                          text: 'closed ',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        TextSpan(
-                          text: 'groups and ',
-                          style: TextStyle(),
-                        ),
-                        TextSpan(
-                          text: 'invite only ',
+                          text:
+                              'Open communities: anyone can join when they tap Join. ',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         TextSpan(
                           text:
-                              'groups are only visible to members you or others in the group invite. ',
+                              'Closed communities: people request to join, and the host can accept or decline each request. ',
                           style: TextStyle(),
+                        ),
+                        TextSpan(
+                          text:
+                              'Invite-only communities: people can join only through an invite link. ',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
                         )
                       ],
                       style: FlutterFlowTheme.of(context).bodyMedium.override(

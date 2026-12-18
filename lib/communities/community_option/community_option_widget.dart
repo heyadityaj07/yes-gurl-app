@@ -298,7 +298,8 @@ class _CommunityOptionWidgetState extends State<CommunityOptionWidget>
                         ).animateOnPageLoad(
                             animationsMap['containerOnPageLoadAnimation3']!),
                       ),
-                    if (!widget!.memberDoc!.notificationsEnabled)
+                    if (!valueOrDefault<bool>(
+                        widget!.memberDoc?.notificationsEnabled, false))
                       Padding(
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 16.0),

@@ -344,69 +344,72 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                 ),
               ),
             ),
-            Expanded(
-              child: InkWell(
-                splashColor: Colors.transparent,
-                focusColor: Colors.transparent,
-                hoverColor: Colors.transparent,
-                highlightColor: Colors.transparent,
-                onTap: () async {
-                  logFirebaseEvent('NAVBAR_COMP_Column_07dr6uu5_ON_TAP');
-                  if (widget!.index != 3) {
-                    logFirebaseEvent('Column_navigate_to');
+            if (false)
+              Expanded(
+                child: InkWell(
+                  splashColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  onTap: () async {
+                    logFirebaseEvent('NAVBAR_COMP_Column_07dr6uu5_ON_TAP');
+                    if (widget!.index != 3) {
+                      logFirebaseEvent('Column_navigate_to');
 
-                    context.goNamed(LinkUpWidget.routeName);
-                  }
-                },
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      splashColor: Colors.transparent,
-                      focusColor: Colors.transparent,
-                      hoverColor: Colors.transparent,
-                      highlightColor: Colors.transparent,
-                      onTap: () async {
-                        logFirebaseEvent('NAVBAR_COMP_Stack_e6b9db82_ON_TAP');
-                        logFirebaseEvent('Stack_navigate_to');
+                      context.goNamed(LinkUpWidget.routeName);
+                    }
+                  },
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        splashColor: Colors.transparent,
+                        focusColor: Colors.transparent,
+                        hoverColor: Colors.transparent,
+                        highlightColor: Colors.transparent,
+                        onTap: () async {
+                          logFirebaseEvent('NAVBAR_COMP_Stack_e6b9db82_ON_TAP');
+                          logFirebaseEvent('Stack_navigate_to');
 
-                        context.goNamed(LinkUpWidget.routeName);
-                      },
-                      child: Container(
-                        width: 26.0,
-                        child: Stack(
-                          children: [
-                            FaIcon(
-                              FaIconData(const IconData(
-                                  /* solidCalendarAlt */ 0xf073,
-                                  fontFamily: 'FontAwesomeSolid',
-                                  fontPackage: 'font_awesome_flutter')),
-                              color: widget!.index == 3
-                                  ? FlutterFlowTheme.of(context).primary
-                                  : FlutterFlowTheme.of(context).secondaryText,
-                              size: 22.0,
-                            ),
-                            if (_model.linkup && (widget!.index != 3))
-                              Align(
-                                alignment: AlignmentDirectional(1.0, -1.0),
-                                child: Container(
-                                  width: 10.0,
-                                  height: 10.0,
-                                  decoration: BoxDecoration(
-                                    color: FlutterFlowTheme.of(context).primary,
-                                    shape: BoxShape.circle,
+                          context.goNamed(LinkUpWidget.routeName);
+                        },
+                        child: Container(
+                          width: 26.0,
+                          child: Stack(
+                            children: [
+                              FaIcon(
+                                FaIconData(const IconData(
+                                    /* solidCalendarAlt */ 0xf073,
+                                    fontFamily: 'FontAwesomeSolid',
+                                    fontPackage: 'font_awesome_flutter')),
+                                color: widget!.index == 3
+                                    ? FlutterFlowTheme.of(context).primary
+                                    : FlutterFlowTheme.of(context)
+                                        .secondaryText,
+                                size: 22.0,
+                              ),
+                              if (_model.linkup && (widget!.index != 3))
+                                Align(
+                                  alignment: AlignmentDirectional(1.0, -1.0),
+                                  child: Container(
+                                    width: 10.0,
+                                    height: 10.0,
+                                    decoration: BoxDecoration(
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      shape: BoxShape.circle,
+                                    ),
                                   ),
                                 ),
-                              ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
             Expanded(
               child: InkWell(
                 splashColor: Colors.transparent,

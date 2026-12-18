@@ -422,7 +422,6 @@ class _CommunitiesSeeAllWidgetState extends State<CommunitiesSeeAllWidget>
                                                                   () {}));
                                                     },
                                                   ),
-                                                  autofocus: false,
                                                   obscureText: false,
                                                   decoration: InputDecoration(
                                                     isDense: false,
@@ -515,6 +514,51 @@ class _CommunitiesSeeAllWidgetState extends State<CommunitiesSeeAllWidget>
                                                     fillColor: FlutterFlowTheme
                                                             .of(context)
                                                         .secondaryBackground,
+                                                    suffixIcon:
+                                                        _model.textController!
+                                                                .text.isNotEmpty
+                                                            ? InkWell(
+                                                                onTap:
+                                                                    () async {
+                                                                  _model
+                                                                      .textController
+                                                                      ?.clear();
+                                                                  logFirebaseEvent(
+                                                                      'COMMUNITIES_SEE_ALL_TextField_9c0hu0rk_O');
+                                                                  logFirebaseEvent(
+                                                                      'TextField_simple_search');
+                                                                  await queryCommunityRecordOnce()
+                                                                      .then(
+                                                                        (records) =>
+                                                                            _model.simpleSearchResults =
+                                                                                TextSearch(
+                                                                          records
+                                                                              .map(
+                                                                                (record) => TextSearchItem.fromTerms(record, [
+                                                                                  record.name!,
+                                                                                  record.description!
+                                                                                ]),
+                                                                              )
+                                                                              .toList(),
+                                                                        ).search(_model.textController.text).map((r) => r.object).toList(),
+                                                                      )
+                                                                      .onError((_,
+                                                                              __) =>
+                                                                          _model.simpleSearchResults =
+                                                                              [])
+                                                                      .whenComplete(() =>
+                                                                          safeSetState(
+                                                                              () {}));
+
+                                                                  safeSetState(
+                                                                      () {});
+                                                                },
+                                                                child: Icon(
+                                                                  Icons.clear,
+                                                                  size: 22,
+                                                                ),
+                                                              )
+                                                            : null,
                                                   ),
                                                   style:
                                                       FlutterFlowTheme.of(

@@ -1,6 +1,7 @@
 import '/auth/base_auth_user_provider.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/schema/enums/enums.dart';
 import '/components/common_appbar_widget.dart';
 import '/components/navbar_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
@@ -14,8 +15,10 @@ import 'dart:math';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -90,12 +93,24 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
           ),
         ],
       ),
-      'containerOnPageLoadAnimation': AnimationInfo(
+      'containerOnPageLoadAnimation1': AnimationInfo(
         trigger: AnimationTrigger.onPageLoad,
         effectsBuilder: () => [
           FadeEffect(
             curve: Curves.easeInOut,
             delay: 200.0.ms,
+            duration: 600.0.ms,
+            begin: 0.0,
+            end: 1.0,
+          ),
+        ],
+      ),
+      'containerOnPageLoadAnimation2': AnimationInfo(
+        trigger: AnimationTrigger.onPageLoad,
+        effectsBuilder: () => [
+          FadeEffect(
+            curve: Curves.easeInOut,
+            delay: 170.0.ms,
             duration: 600.0.ms,
             begin: 0.0,
             end: 1.0,
@@ -187,7 +202,7 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  15.0, 12.0, 15.0, 0.0),
+                                  16.0, 12.0, 16.0, 0.0),
                               child: Row(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
@@ -253,7 +268,7 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                                 )
                                                 .orderBy('joined_at',
                                                     descending: true),
-                                        limit: 5,
+                                        limit: 9,
                                       ),
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
@@ -279,8 +294,9 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                         return Container(
                                           decoration: BoxDecoration(),
                                           child: Visibility(
-                                            visible: containerMembersRecordList
-                                                .isNotEmpty,
+                                            visible: (containerMembersRecordList
+                                                    .isNotEmpty) !=
+                                                null,
                                             child: Padding(
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(
@@ -459,7 +475,7 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                                                         BoxDecoration(
                                                                       borderRadius:
                                                                           BorderRadius.circular(
-                                                                              8.0),
+                                                                              16.0),
                                                                     ),
                                                                     child:
                                                                         Column(
@@ -473,28 +489,78 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                                                           TextBaseline
                                                                               .alphabetic,
                                                                       children: [
-                                                                        Container(
-                                                                          width:
-                                                                              130.0,
-                                                                          height:
-                                                                              100.0,
-                                                                          child:
-                                                                              custom_widgets.ImageViewRadius(
-                                                                            width:
-                                                                                130.0,
-                                                                            height:
-                                                                                100.0,
-                                                                            imagePath:
-                                                                                containerCommunityRecord.communityImage,
-                                                                            topRight:
-                                                                                16.0,
-                                                                            bottomRight:
-                                                                                0.0,
-                                                                            bottomLeft:
-                                                                                0.0,
-                                                                            topLeft:
-                                                                                16.0,
-                                                                          ),
+                                                                        Stack(
+                                                                          alignment: AlignmentDirectional(
+                                                                              1.0,
+                                                                              -1.0),
+                                                                          children: [
+                                                                            Container(
+                                                                              width: 130.0,
+                                                                              height: 100.0,
+                                                                              child: custom_widgets.ImageViewRadius(
+                                                                                width: 130.0,
+                                                                                height: 100.0,
+                                                                                imagePath: containerCommunityRecord.communityImage,
+                                                                                topRight: 16.0,
+                                                                                bottomRight: 0.0,
+                                                                                bottomLeft: 0.0,
+                                                                                topLeft: 16.0,
+                                                                              ),
+                                                                            ),
+                                                                            if (containerCommunityRecord.createdBy ==
+                                                                                currentUserReference)
+                                                                              Align(
+                                                                                alignment: AlignmentDirectional(1.0, -1.0),
+                                                                                child: Padding(
+                                                                                  padding: EdgeInsets.all(10.0),
+                                                                                  child: FutureBuilder<List<JoinRequestsRecord>>(
+                                                                                    future: queryJoinRequestsRecordOnce(
+                                                                                      parent: containerCommunityRecord.reference,
+                                                                                      queryBuilder: (joinRequestsRecord) => joinRequestsRecord.where(
+                                                                                        'status',
+                                                                                        isEqualTo: InvitationStatus.pending.serialize(),
+                                                                                      ),
+                                                                                      singleRecord: true,
+                                                                                    ),
+                                                                                    builder: (context, snapshot) {
+                                                                                      // Customize what your widget looks like when it's loading.
+                                                                                      if (!snapshot.hasData) {
+                                                                                        return Center(
+                                                                                          child: SizedBox(
+                                                                                            width: 50,
+                                                                                            height: 50,
+                                                                                            child: CircularProgressIndicator(
+                                                                                              valueColor: AlwaysStoppedAnimation<Color>(
+                                                                                                Colors.transparent,
+                                                                                              ),
+                                                                                            ),
+                                                                                          ),
+                                                                                        );
+                                                                                      }
+                                                                                      List<JoinRequestsRecord> containerJoinRequestsRecordList = snapshot.data!;
+                                                                                      // Return an empty Container when the item does not exist.
+                                                                                      if (snapshot.data!.isEmpty) {
+                                                                                        return Container();
+                                                                                      }
+                                                                                      final containerJoinRequestsRecord = containerJoinRequestsRecordList.isNotEmpty ? containerJoinRequestsRecordList.first : null;
+
+                                                                                      return Container(
+                                                                                        width: 10.0,
+                                                                                        height: 10.0,
+                                                                                        decoration: BoxDecoration(
+                                                                                          color: FlutterFlowTheme.of(context).primary,
+                                                                                          shape: BoxShape.circle,
+                                                                                          border: Border.all(
+                                                                                            color: FlutterFlowTheme.of(context).primary,
+                                                                                            width: 0.0,
+                                                                                          ),
+                                                                                        ),
+                                                                                      );
+                                                                                    },
+                                                                                  ),
+                                                                                ),
+                                                                              ),
+                                                                          ],
                                                                         ),
                                                                         Padding(
                                                                           padding:
@@ -527,12 +593,392 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                                     },
                                                   ),
                                                 ].divide(
-                                                    SizedBox(height: 10.0)),
+                                                    SizedBox(height: 16.0)),
                                               ),
                                             ),
                                           ),
                                         ).animateOnPageLoad(animationsMap[
-                                            'containerOnPageLoadAnimation']!);
+                                            'containerOnPageLoadAnimation1']!);
+                                      },
+                                    ),
+                                    StreamBuilder<List<EventsRecord>>(
+                                      stream: queryEventsRecord(
+                                        queryBuilder: (eventsRecord) =>
+                                            eventsRecord.where(
+                                          'start_time',
+                                          isGreaterThanOrEqualTo:
+                                              getCurrentTimestamp,
+                                        ),
+                                        singleRecord: true,
+                                      ),
+                                      builder: (context, snapshot) {
+                                        // Customize what your widget looks like when it's loading.
+                                        if (!snapshot.hasData) {
+                                          return Center(
+                                            child: SizedBox(
+                                              width: 50,
+                                              height: 50,
+                                              child: CircularProgressIndicator(
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                        Color>(
+                                                  Colors.transparent,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        List<EventsRecord>
+                                            containerEventsRecordList =
+                                            snapshot.data!;
+                                        // Return an empty Container when the item does not exist.
+                                        if (snapshot.data!.isEmpty) {
+                                          return Container();
+                                        }
+                                        final containerEventsRecord =
+                                            containerEventsRecordList.isNotEmpty
+                                                ? containerEventsRecordList
+                                                    .first
+                                                : null;
+
+                                        return Container(
+                                          decoration: BoxDecoration(),
+                                          child: Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    16.0, 24.0, 16.0, 0.0),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  (FFMainAxisAlignment.start)
+                                                      .flutterValue,
+                                              crossAxisAlignment:
+                                                  (FFCrossAxisAlignment.start)
+                                                      .flutterValue,
+                                              textBaseline:
+                                                  TextBaseline.alphabetic,
+                                              children: [
+                                                if (containerEventsRecord !=
+                                                    null)
+                                                  Text(
+                                                    'yes gurl events',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .titleLarge
+                                                        .override(
+                                                          fontFamily:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .titleLargeFamily,
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                          letterSpacing: 0.0,
+                                                          useGoogleFonts:
+                                                              !FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .titleLargeIsCustom,
+                                                        ),
+                                                  ),
+                                                StreamBuilder<
+                                                    List<EventsRecord>>(
+                                                  stream: queryEventsRecord(
+                                                    queryBuilder:
+                                                        (eventsRecord) =>
+                                                            eventsRecord
+                                                                .where(
+                                                                  'start_time',
+                                                                  isGreaterThanOrEqualTo:
+                                                                      getCurrentTimestamp,
+                                                                )
+                                                                .orderBy(
+                                                                    'start_time'),
+                                                  ),
+                                                  builder: (context, snapshot) {
+                                                    // Customize what your widget looks like when it's loading.
+                                                    if (!snapshot.hasData) {
+                                                      return Center(
+                                                        child: SizedBox(
+                                                          width: 50,
+                                                          height: 50,
+                                                          child:
+                                                              CircularProgressIndicator(
+                                                            valueColor:
+                                                                AlwaysStoppedAnimation<
+                                                                    Color>(
+                                                              Colors
+                                                                  .transparent,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      );
+                                                    }
+                                                    List<EventsRecord>
+                                                        rowEventsRecordList =
+                                                        snapshot.data!;
+
+                                                    return SingleChildScrollView(
+                                                      scrollDirection:
+                                                          Axis.horizontal,
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        children: List.generate(
+                                                            rowEventsRecordList
+                                                                .length,
+                                                            (rowIndex) {
+                                                          final rowEventsRecord =
+                                                              rowEventsRecordList[
+                                                                  rowIndex];
+                                                          return Visibility(
+                                                            visible: !(currentUserDocument
+                                                                        ?.reporteventlist
+                                                                        ?.toList() ??
+                                                                    [])
+                                                                .contains(
+                                                                    rowEventsRecord
+                                                                        .reference),
+                                                            child: InkWell(
+                                                              splashColor: Colors
+                                                                  .transparent,
+                                                              focusColor: Colors
+                                                                  .transparent,
+                                                              hoverColor: Colors
+                                                                  .transparent,
+                                                              highlightColor:
+                                                                  Colors
+                                                                      .transparent,
+                                                              onTap: () async {
+                                                                logFirebaseEvent(
+                                                                    'COMMUNITIES_Container_nddegbkz_ON_TAP');
+                                                                logFirebaseEvent(
+                                                                    'Container_navigate_to');
+
+                                                                context
+                                                                    .pushNamed(
+                                                                  AdminLinkUpDetailsWidget
+                                                                      .routeName,
+                                                                  queryParameters:
+                                                                      {
+                                                                    'eventDoc':
+                                                                        serializeParam(
+                                                                      rowEventsRecord,
+                                                                      ParamType
+                                                                          .Document,
+                                                                    ),
+                                                                  }.withoutNulls,
+                                                                  extra: <String,
+                                                                      dynamic>{
+                                                                    'eventDoc':
+                                                                        rowEventsRecord,
+                                                                  },
+                                                                );
+                                                              },
+                                                              child: Container(
+                                                                width: MediaQuery.sizeOf(
+                                                                            context)
+                                                                        .width *
+                                                                    0.8,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
+                                                                ),
+                                                                child: Column(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  crossAxisAlignment:
+                                                                      CrossAxisAlignment
+                                                                          .start,
+                                                                  children: [
+                                                                    Container(
+                                                                      height:
+                                                                          200.0,
+                                                                      child:
+                                                                          Stack(
+                                                                        children: [
+                                                                          Container(
+                                                                            width:
+                                                                                double.infinity,
+                                                                            height:
+                                                                                200.0,
+                                                                            child:
+                                                                                custom_widgets.ImageViewRadius(
+                                                                              width: double.infinity,
+                                                                              height: 200.0,
+                                                                              imagePath: rowEventsRecord.coverImage,
+                                                                              topRight: 16.0,
+                                                                              bottomRight: 0.0,
+                                                                              bottomLeft: 0.0,
+                                                                              topLeft: 16.0,
+                                                                            ),
+                                                                          ),
+                                                                          Column(
+                                                                            mainAxisSize:
+                                                                                MainAxisSize.max,
+                                                                            children: [
+                                                                              if (rowEventsRecord.attending.contains(currentUserReference))
+                                                                                Align(
+                                                                                  alignment: AlignmentDirectional(1.0, -1.0),
+                                                                                  child: Padding(
+                                                                                    padding: EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 25.0, 0.0),
+                                                                                    child: Container(
+                                                                                      width: 35.0,
+                                                                                      height: 35.0,
+                                                                                      decoration: BoxDecoration(
+                                                                                        color: FlutterFlowTheme.of(context).primary,
+                                                                                        shape: BoxShape.circle,
+                                                                                      ),
+                                                                                      child: Padding(
+                                                                                        padding: EdgeInsets.all(2.0),
+                                                                                        child: InkWell(
+                                                                                          splashColor: Colors.transparent,
+                                                                                          focusColor: Colors.transparent,
+                                                                                          hoverColor: Colors.transparent,
+                                                                                          highlightColor: Colors.transparent,
+                                                                                          onTap: () async {
+                                                                                            logFirebaseEvent('COMMUNITIES_PAGE_Icon_lmehe9wp_ON_TAP');
+                                                                                            logFirebaseEvent('Icon_update_app_state');
+                                                                                            FFAppState().sharabelImage = rowEventsRecord.coverImage;
+                                                                                            FFAppState().sharedEvent = rowEventsRecord.reference;
+                                                                                            FFAppState().invitationText = 'Come to ${rowEventsRecord.name}';
+                                                                                            safeSetState(() {});
+                                                                                            logFirebaseEvent('Icon_navigate_to');
+
+                                                                                            context.pushNamed(ShareWidget.routeName);
+                                                                                          },
+                                                                                          child: Icon(
+                                                                                            Icons.share,
+                                                                                            color: FlutterFlowTheme.of(context).primaryText,
+                                                                                            size: 24.0,
+                                                                                          ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                            ],
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),
+                                                                    Align(
+                                                                      alignment:
+                                                                          AlignmentDirectional(
+                                                                              0.0,
+                                                                              0.0),
+                                                                      child:
+                                                                          Container(
+                                                                        width: double
+                                                                            .infinity,
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).accent3,
+                                                                          borderRadius:
+                                                                              BorderRadius.only(
+                                                                            bottomLeft:
+                                                                                Radius.circular(12.0),
+                                                                            bottomRight:
+                                                                                Radius.circular(12.0),
+                                                                          ),
+                                                                        ),
+                                                                        alignment: AlignmentDirectional(
+                                                                            0.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          mainAxisAlignment:
+                                                                              MainAxisAlignment.spaceBetween,
+                                                                          children: [
+                                                                            Expanded(
+                                                                              child: Padding(
+                                                                                padding: EdgeInsets.all(12.0),
+                                                                                child: Column(
+                                                                                  mainAxisSize: MainAxisSize.max,
+                                                                                  mainAxisAlignment: MainAxisAlignment.center,
+                                                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                                                  children: [
+                                                                                    Padding(
+                                                                                      padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 5.0),
+                                                                                      child: AutoSizeText(
+                                                                                        '${rowEventsRecord.name}',
+                                                                                        maxLines: 1,
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                              fontSize: 16.0,
+                                                                                              letterSpacing: 0.0,
+                                                                                              fontWeight: FontWeight.w600,
+                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                            ),
+                                                                                        overflow: TextOverflow.ellipsis,
+                                                                                      ),
+                                                                                    ),
+                                                                                    Padding(
+                                                                                      padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 5.0),
+                                                                                      child: Text(
+                                                                                        '${functions.generateDateFormateForLinkup(rowEventsRecord.startTime)} · ${dateTimeFormat("jm", rowEventsRecord.startTime)}',
+                                                                                        style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                              letterSpacing: 0.0,
+                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                            ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ],
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                            Padding(
+                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 12.0, 0.0),
+                                                                              child: ClipRRect(
+                                                                                borderRadius: BorderRadius.circular(100.0),
+                                                                                child: Image.asset(
+                                                                                  'assets/images/yes_gurl_logo_socials_(3).png',
+                                                                                  width: 60.0,
+                                                                                  height: 60.0,
+                                                                                  fit: BoxFit.cover,
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ).animateOnPageLoad(
+                                                                animationsMap[
+                                                                    'containerOnPageLoadAnimation2']!),
+                                                          );
+                                                        }).divide(
+                                                          SizedBox(width: 16.0),
+                                                          filterFn: (rowIndex) {
+                                                            final rowEventsRecord =
+                                                                rowEventsRecordList[
+                                                                    rowIndex];
+                                                            return !(currentUserDocument
+                                                                        ?.reporteventlist
+                                                                        ?.toList() ??
+                                                                    [])
+                                                                .contains(
+                                                                    rowEventsRecord
+                                                                        .reference);
+                                                          },
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                ),
+                                              ].divide(SizedBox(height: 16.0)),
+                                            ),
+                                          ),
+                                        );
                                       },
                                     ),
                                     Column(
@@ -544,26 +990,77 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                           padding:
                                               EdgeInsetsDirectional.fromSTEB(
                                                   16.0, 0.0, 16.0, 0.0),
-                                          child: Text(
-                                            'discover',
-                                            textAlign: TextAlign.start,
-                                            style: FlutterFlowTheme.of(context)
-                                                .titleLarge
-                                                .override(
-                                                  fontFamily:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleLargeFamily,
-                                                  color: FlutterFlowTheme.of(
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                (FFMainAxisAlignment
+                                                        .spaceBetween)
+                                                    .flutterValue,
+                                            children: [
+                                              Text(
+                                                'discover',
+                                                textAlign: TextAlign.start,
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .titleLarge
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleLargeFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primaryText,
+                                                      fontSize: 20.0,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleLargeIsCustom,
+                                                    ),
+                                              ),
+                                              InkWell(
+                                                splashColor: Colors.transparent,
+                                                focusColor: Colors.transparent,
+                                                hoverColor: Colors.transparent,
+                                                highlightColor:
+                                                    Colors.transparent,
+                                                onTap: () async {
+                                                  logFirebaseEvent(
+                                                      'COMMUNITIES_PAGE_Text_rdh2bmhd_ON_TAP');
+                                                  logFirebaseEvent(
+                                                      'Text_navigate_to');
+
+                                                  context.pushNamed(
+                                                      CommunitiesSeeAllWidget
+                                                          .routeName);
+                                                },
+                                                child: Text(
+                                                  'view all',
+                                                  style: FlutterFlowTheme.of(
                                                           context)
-                                                      .primaryText,
-                                                  fontSize: 20.0,
-                                                  letterSpacing: 0.0,
-                                                  useGoogleFonts:
-                                                      !FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleLargeIsCustom,
+                                                      .bodyMedium
+                                                      .override(
+                                                        fontFamily:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMediumFamily,
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .accent4,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        useGoogleFonts:
+                                                            !FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMediumIsCustom,
+                                                      ),
                                                 ),
+                                              ),
+                                            ],
                                           ),
                                         ),
                                         Container(
@@ -576,7 +1073,7 @@ class _CommunitiesWidgetState extends State<CommunitiesWidget>
                                             search: false,
                                           ),
                                         ),
-                                      ].divide(SizedBox(height: 10.0)),
+                                      ].divide(SizedBox(height: 16.0)),
                                     ).animateOnPageLoad(animationsMap[
                                         'columnOnPageLoadAnimation']!),
                                   ]
